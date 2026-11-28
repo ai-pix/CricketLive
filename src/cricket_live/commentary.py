@@ -207,10 +207,11 @@ async def polish_audio_mp3(raw_bytes: bytes, speaker: str = "host", input_format
 
     af_chain = (
         f"{timbre}"
-        "apad=pad_dur=0.06,"
-        "afade=t=in:st=0:d=0.03,"
-        "areverse,afade=t=in:st=0:d=0.08,areverse,"
-        "loudnorm=I=-16:TP=-1.5:LRA=8"
+        "apad=pad_dur=0.04,"
+        "afade=t=in:st=0:d=0.02,"
+        "areverse,afade=t=in:st=0:d=0.05,areverse,"
+        "loudnorm=I=-16:TP=-1.5:LRA=8,"
+        "silenceremove=stop_periods=-1:stop_duration=0.12:stop_threshold=-45dB"
     )
     proc = await asyncio.create_subprocess_exec(
         ffmpeg,
@@ -698,6 +699,7 @@ def _format_spoken_prosody(text: str, speaker: str, mood: str) -> str:
 
     out = _expand_numbers_to_hindi(out)
     out = re.sub(r"\s*,\s*,+", ", ", out)
+    out = re.sub(r",\s+(है|हैं|था|थे|थी|होगा|होंगे)([।!?]?)\s*$", r" \1\2", out)
     out = re.sub(r"\s+([,।!?])", r"\1", out)
     out = re.sub(r"\s{2,}", " ", out).strip(" ,")
 
@@ -727,7 +729,7 @@ async def synthesize_fish_audio(
 
     if speaker == "expert":
         reference_id = os.getenv("FISH_EXPERT_REFERENCE_ID", "").strip() or os.getenv("FISH_REFERENCE_ID", "").strip()
-        prosody_speed = 1.08 if mood == "excited" else 1.04
+        prosody_speed = 1.10 if mood == "excited" else 1.07
     else:
         reference_id = os.getenv("FISH_REFERENCE_ID", "").strip()
         if mood == "excited":

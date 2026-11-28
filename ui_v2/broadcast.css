@@ -40,6 +40,11 @@ body.transparent-mode .stadium-backdrop {
   display: none !important;
 }
 
+body.transparent-mode .top-bar {
+  background: transparent;
+  backdrop-filter: none;
+}
+
 .stage {
   width: 100%;
   height: 100%;
@@ -179,6 +184,8 @@ body.transparent-mode .stadium-backdrop {
   align-items: stretch;
   padding: 6px 0 4px;
   gap: 0;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(10px);
 }
 
 /* Dark V-shaped central bridge behind INNINGS ONE with glowing red diagonal edges */
@@ -461,7 +468,7 @@ body.transparent-mode .stadium-backdrop {
   z-index: 3;
   width: 100%;
   height: 50px;
-  background: linear-gradient(90deg, rgba(10, 20, 48, 0.96) 0%, rgba(22, 34, 68, 0.9) 50%, rgba(10, 20, 48, 0.96) 100%);
+  background: linear-gradient(90deg, rgba(10, 20, 48, 0.99) 0%, rgba(18, 28, 56, 0.98) 50%, rgba(10, 20, 48, 0.99) 100%);
   border-top: 1.5px solid rgba(96, 165, 250, 0.7);
   border-bottom: 1.5px solid rgba(239, 68, 68, 0.8);
   display: flex;
@@ -1346,6 +1353,23 @@ body.transparent-mode .stadium-backdrop {
   background: radial-gradient(circle at 50% 42%, rgba(239, 68, 68, 0.32) 0%, rgba(127, 29, 29, 0.12) 65%, transparent 100%);
 }
 
+.wo-jersey {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 420px;
+  height: 185px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.wo-jersey svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .wo-portrait {
   position: relative;
   z-index: 2;
@@ -1354,6 +1378,15 @@ body.transparent-mode .stadium-backdrop {
   object-fit: cover;
   object-position: center top;
   display: block;
+}
+
+.wo-portrait.cartoon-wo-portrait {
+  width: 310px;
+  height: 310px;
+  margin-bottom: 120px;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
 }
 
 .wo-portrait:not([src]),
@@ -1639,6 +1672,17 @@ body.transparent-mode .stadium-backdrop {
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
 }
 
+.pm-portrait.cartoon-pm-portrait {
+  inset: auto;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  width: 245px;
+  height: 255px;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
 .pm-portrait[src=""], .pm-portrait:not([src]) { display: none; }
 .pm-initials { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 92px; color: #fff; margin-bottom: 140px; }
 .pm-portrait[src]:not([src=""]) + .pm-initials { display: none; }
@@ -1656,6 +1700,11 @@ body.transparent-mode .stadium-backdrop {
   letter-spacing: 0.08em;
   color: #fff;
   margin-bottom: 8px;
+}
+
+.pm-role-pill.is-out {
+  background: linear-gradient(90deg, #7f1d1d, #dc2626);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45);
 }
 
 .pm-name { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 56px; line-height: 0.95; color: #ffffff; }
@@ -3161,8 +3210,8 @@ body.prematch-mode .bottom-ticker {
 .prematch-captain-art {
   position: absolute;
   bottom: 0;
-  width: 480px;
-  height: 360px;
+  width: 520px;
+  height: 470px;
   pointer-events: none;
   z-index: 6;
   display: flex;
@@ -3175,14 +3224,39 @@ body.prematch-mode .bottom-ticker {
   filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.85));
 }
 
-.prematch-captain-art.left { left: -10px; }
-.prematch-captain-art.right { right: -10px; }
+.prematch-captain-art.left { left: -88px; }
+.prematch-captain-art.right { right: -88px; }
 
 .prematch-captain-art img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: bottom center;
+  position: relative;
+  z-index: 2;
+}
+
+.prematch-captain-art img.cartoon-cap-portrait {
+  width: 280px;
+  height: 280px;
+  margin-bottom: 104px;
+}
+
+.pm-captain-jersey {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 310px;
+  height: 132px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pm-captain-jersey svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .prematch-matchup {
@@ -3306,8 +3380,9 @@ body.prematch-mode .bottom-ticker {
 
 .prematch-venue-card {
   position: relative;
-  z-index: 3;
-  padding: 12px 30px 14px;
+  z-index: 8;
+  max-width: 560px;
+  padding: 11px 22px 13px;
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(10, 22, 52, 0.94), rgba(15, 28, 66, 0.94));
   border: 1.5px solid rgba(147, 197, 253, 0.45);
@@ -3317,16 +3392,16 @@ body.prematch-mode .bottom-ticker {
 
 .prematch-match-title {
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #fde047;
 }
 
 .prematch-venue-name {
   margin-top: 2px;
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: 0.05em;
   color: #ffffff;
@@ -3336,11 +3411,11 @@ body.prematch-mode .bottom-ticker {
   margin-top: 8px;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   font-family: "Barlow Condensed", sans-serif;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #f8fafc;
 }
 

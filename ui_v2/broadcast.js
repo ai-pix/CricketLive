@@ -74,7 +74,7 @@ const IND_NZ_PREVIEW_STATE = {
   prev_over: { over_number: 45, balls: ["0", "0", "0", "0", "0", "0"], total: 0 },
   curr_over: { over_number: 46, balls: ["0", "0", "0", "0", "0", "W"], total: 0 },
   striker: { name: "DHRUV JUREL", runs: 7, balls: 45, fours: 1, sixes: 0, strike_rate: 15.56, on_strike: true, dismissal: "Batting" },
-  non_striker: { name: "WASHINGTON SUNDAR", runs: 10, balls: 60, fours: 0, sixes: 0, strike_rate: 16.67, on_strike: false, dismissal: "Batting" },
+  non_striker: { name: "WASHINGTON SUNDAR", runs: 10, balls: 60, fours: 0, sixes: 0, strike_rate: 16.67, on_strike: false, dismissal: "c Latham b Smith" },
   bowler: { name: "NATHAN SMITH", wickets: 1, runs_conceded: 29, overs: "12.0", maidens: 3, economy: 2.42 },
   first_innings: { team: "NZ", score: "356-10", overs: "116.3", batters: [], bowlers: [] },
   batters_list: [
@@ -83,7 +83,7 @@ const IND_NZ_PREVIEW_STATE = {
     { name: "DEVDUTT PADIKKAL", runs: 21, balls: 20, fours: 1, sixes: 1, strike_rate: 105.0, on_strike: false, dismissal: "c Blundell b Jamieson" },
     { name: "SHUBMAN GILL", runs: 17, balls: 29, fours: 3, sixes: 0, strike_rate: 58.62, on_strike: false, dismissal: "c Latham b Jamieson" },
     { name: "RISHABH PANT", runs: 23, balls: 39, fours: 1, sixes: 1, strike_rate: 58.97, on_strike: false, dismissal: "c Jamieson b Duffy" },
-    { name: "WASHINGTON SUNDAR", runs: 10, balls: 60, fours: 0, sixes: 0, strike_rate: 16.67, on_strike: false, dismissal: "Batting" },
+    { name: "WASHINGTON SUNDAR", runs: 10, balls: 60, fours: 0, sixes: 0, strike_rate: 16.67, on_strike: false, dismissal: "c Latham b Smith" },
     { name: "DHRUV JUREL", runs: 7, balls: 45, fours: 1, sixes: 0, strike_rate: 15.56, on_strike: true, dismissal: "Batting" },
   ],
   bowlers_list: [
@@ -176,16 +176,55 @@ const BUILTIN_PLAYER_IMAGES = {
   "KUMAR KUSHAGRA": "/assets/players/k_kushagra__177.png",
   "J LIYANAGE": "/assets/players/janith_liyanage__7NM.png",
   "JANITH LIYANAGE": "/assets/players/janith_liyanage__7NM.png",
-  "L SAMARAKOON": "/assets/players/lahiru_samarakoon__4XW.png",
-  "L CROOSPULLE": "/assets/players/lasith_croospulle__6UP.png",
-  "N DHANANJAYA": "/assets/players/nipun_dhananjaya__179.png",
-  "N MADUSHKA": "/assets/players/nishan_madushka__4XU.png",
   "P RATHNAYAKE": "/assets/players/pavan_rathnayake__6UY.png",
-  "R SINGH": "/assets/players/r_singh__DR.png",
+  "PAVAN RATHNAYAKE": "/assets/players/pavan_rathnayake__6UY.png",
+  "L SAMARAKOON": "/assets/players/lahiru_samarakoon__4XW.png",
+  "LAHIRU SAMARAKOON": "/assets/players/lahiru_samarakoon__4XW.png",
+  "L CROOSPULLE": "/assets/players/lasith_croospulle__6UP.png",
+  "LASITH CROOSPULLE": "/assets/players/lasith_croospulle__6UP.png",
+  "N DHANANJAYA": "/assets/players/nipun_dhananjaya__179.png",
+  "NIPUN DHANANJAYA": "/assets/players/nipun_dhananjaya__179.png",
+  "N MADUSHKA": "/assets/players/nishan_madushka__4XU.png",
+  "NISHAN MADUSHKA": "/assets/players/nishan_madushka__4XU.png",
   "S JAYAWARDENA": "/assets/players/sineth_jayawardena__D1N.png",
+  "SINETH JAYAWARDENA": "/assets/players/sineth_jayawardena__D1N.png",
   "V VIYASKANTH": "/assets/players/vijayakanth_viyaskanth__5G5.png",
+  "VIJAYAKANTH VIYASKANTH": "/assets/players/vijayakanth_viyaskanth__5G5.png",
   "W SAHAN": "/assets/players/wanuja_sahan__7XV.png",
+  "WANUJA SAHAN": "/assets/players/wanuja_sahan__7XV.png",
   "G SANKETH": "/assets/players/garuka_sanketh__D1V.png",
+  "GARUKA SANKETH": "/assets/players/garuka_sanketh__D1V.png",
+  "SHAMYL HUSSAIN": "/assets/players/shamyl_hussain__9MH.png",
+  "S HUSSAIN": "/assets/players/shamyl_hussain__9MH.png",
+  "MAAZ SADAQAT": "/assets/players/maaz_sadaqat__7MY.png",
+  "M SADAQAT": "/assets/players/maaz_sadaqat__7MY.png",
+  "SHAHZAIB KHAN": "/assets/players/shahzaib_khan__9N2.png",
+  "S KHAN": "/assets/players/shahzaib_khan__9N2.png",
+  "ROHAIL NAZIR": "/assets/players/rohail_nazir__18U.png",
+  "R NAZIR": "/assets/players/rohail_nazir__18U.png",
+  "HASAN NAWAZ": "/assets/players/hasan_nawaz__4NA.png",
+  "H NAWAZ": "/assets/players/hasan_nawaz__4NA.png",
+  "ABDUL SAMAD": "/assets/players/abdul_samad__CMY.png",
+  "A SAMAD": "/assets/players/abdul_samad__CMY.png",
+  "FARHAN YOUSAF": "/assets/players/farhan_yousaf__9LW.png",
+  "F YOUSAF": "/assets/players/farhan_yousaf__9LW.png",
+  "MUHAMMAD IMRAN RANDHAWA": "/assets/players/muhammad_imran_randhawa__6C7.png",
+  "M I RANDHAWA": "/assets/players/muhammad_imran_randhawa__6C7.png",
+  "AHMED DANIYAL": "/assets/players/ahmed_daniyal__5ZZ.png",
+  "A DANIYAL": "/assets/players/ahmed_daniyal__5ZZ.png",
+  "SUFYAN MOQIM": "/assets/players/sufyan_moqim__AZ8.png",
+  "S MOQIM": "/assets/players/sufyan_moqim__AZ8.png",
+  "ALI RAZA": "/assets/players/ali_raza__DA7.png",
+  "A RAZA": "/assets/players/ali_raza__DA7.png",
+  "HAIDER ALI": "/assets/players/haider_ali__17L.png",
+  "H ALI": "/assets/players/haider_ali__17L.png",
+  "DANISH AZIZ": "/assets/players/danish_aziz__3EL.png",
+  "D AZIZ": "/assets/players/danish_aziz__3EL.png",
+  "SAAD MASOOD": "/assets/players/saad_masood__9MG.png",
+  "S MASOOD": "/assets/players/saad_masood__9MG.png",
+  "MOHAMMAD HASNAIN": "/assets/players/mohammad_hasnain__ZP.png",
+  "AKIF JAVED": "/assets/players/akif_javed__1CX.png",
+  "R SINGH": "/assets/players/r_singh__DR.png",
   "A KHAN": "/assets/players/a_khan__5SH.png",
   "ARSHAD KHAN": "/assets/players/a_khan__5SH.png",
   "RINKU SINGH": "/assets/players/r_singh__DR.png",
@@ -215,25 +254,25 @@ const REAL_PLAYER_IMAGES = {
   "FARHAN YOUSAF": "/assets/players/real/farhan_yousaf.png",
   "F YOUSAF": "/assets/players/real/farhan_yousaf.png",
   "ALI RAZA": "/assets/players/real/ali_raza.png",
-  "H ALI": "/assets/players/real/haider_ali.png",
-  "D AZIZ": "/assets/players/real/danish_aziz.png",
-  "DANISH AZIZ": "/assets/players/real/danish_aziz.png",
-  "S MASOOD": "/assets/players/real/saad_masood.png",
-  "SAAD MASOOD": "/assets/players/real/saad_masood.png",
-  "H NAWAZ": "/assets/players/real/hasan_nawaz.png",
-  "HASAN NAWAZ": "/assets/players/real/hasan_nawaz.png",
-  "S HUSSAIN": "/assets/players/real/shamyl_hussain.png",
-  "SHAMYL HUSSAIN": "/assets/players/real/shamyl_hussain.png",
-  "S KHAN": "/assets/players/real/shahzaib_khan.png",
-  "SHAHZAIB KHAN": "/assets/players/real/shahzaib_khan.png",
-  "M SADAQAT": "/assets/players/real/maaz_sadaqat.png",
-  "MAAZ SADAQAT": "/assets/players/real/maaz_sadaqat.png",
-  "M I RANDHAWA": "/assets/players/real/mohammad_imran_randhawa.png",
-  "S MOQIM": "/assets/players/real/sufyan_moqim.png",
-  "SUFYAN MOQIM": "/assets/players/real/sufyan_moqim.png",
-  "A DANIYAL": "/assets/players/real/ahmed_daniyal.png",
-  "AHMED DANIYAL": "/assets/players/real/ahmed_daniyal.png",
   "A RAZA": "/assets/players/real/ali_raza.png",
+  "ABDUL SAMAD": "/assets/players/real/abdul_samad.png",
+  "A SAMAD": "/assets/players/real/abdul_samad.png",
+  "HASAN NAWAZ": "/assets/players/real/hasan_nawaz.png",
+  "H NAWAZ": "/assets/players/real/hasan_nawaz.png",
+  "SHAMYL HUSSAIN": "/assets/players/real/shamyl_hussain.png",
+  "S HUSSAIN": "/assets/players/real/shamyl_hussain.png",
+  "SHAHZAIB KHAN": "/assets/players/real/shahzaib_khan.png",
+  "S KHAN": "/assets/players/real/shahzaib_khan.png",
+  "MAAZ SADAQAT": "/assets/players/real/maaz_sadaqat.png",
+  "M SADAQAT": "/assets/players/real/maaz_sadaqat.png",
+  "MUHAMMAD IMRAN RANDHAWA": "/assets/players/real/mohammad_imran_randhawa.png",
+  "M I RANDHAWA": "/assets/players/real/mohammad_imran_randhawa.png",
+  "M IMRAN RANDHAWA": "/assets/players/real/mohammad_imran_randhawa.png",
+  "AHMED DANIYAL": "/assets/players/real/ahmed_daniyal.png",
+  "A DANIYAL": "/assets/players/real/ahmed_daniyal.png",
+  "SUFYAN MOQIM": "/assets/players/real/sufyan_moqim.png",
+  "S MOQIM": "/assets/players/real/sufyan_moqim.png",
+  "H ALI": "/assets/players/real/haider_ali.png",
   "HAIDER ALI": "/assets/players/real/haider_ali.png",
   "MOHAMMAD HASNAIN": "/assets/players/real/mohammad_hasnain.png",
   "TOM LATHAM": "/assets/players/real/tom_latham.png",
@@ -302,28 +341,28 @@ const REAL_PLAYER_IMAGES = {
   "HARSHIT RANA": "/assets/players/real/harshit_rana.jpg",
   "A KHAN": "/assets/players/real/arshad_khan.png",
   "ARSHAD KHAN": "/assets/players/real/arshad_khan.png",
-  "N MADUSHKA": "/assets/players/real/nishan_madushka.jpg",
-  "NISHAN MADUSHKA": "/assets/players/real/nishan_madushka.jpg",
+  "N MADUSHKA": "/assets/players/real/nishan_madushka.png",
+  "NISHAN MADUSHKA": "/assets/players/real/nishan_madushka.png",
   "L CROOSPULLE": "/assets/players/real/lasith_croospulle.png",
   "LASITH CROOSPULLE": "/assets/players/real/lasith_croospulle.png",
-  "N DHANANJAYA": "/assets/players/real/nipun_dhananjaya.jpg",
-  "NIPUN DHANANJAYA": "/assets/players/real/nipun_dhananjaya.jpg",
-  "P RATHNAYAKE": "/assets/players/real/pavan_rathnayake.jpg",
-  "PAVAN RATHNAYAKE": "/assets/players/real/pavan_rathnayake.jpg",
-  "J LIYANAGE": "/assets/players/real/janith_liyanage.jpg",
-  "JANITH LIYANAGE": "/assets/players/real/janith_liyanage.jpg",
-  "W SAHAN": "/assets/players/real/wanuja_sahan.jpg",
-  "WANUJA SAHAN": "/assets/players/real/wanuja_sahan.jpg",
-  "L SAMARAKOON": "/assets/players/real/lahiru_samarakoon.jpg",
-  "LAHIRU SAMARAKOON": "/assets/players/real/lahiru_samarakoon.jpg",
-  "R FERNANDO": "/assets/players/real/ravindu_fernando.jpg",
-  "RAVINDU FERNANDO": "/assets/players/real/ravindu_fernando.jpg",
-  "V VIYASKANTH": "/assets/players/real/vijayakanth_viyaskanth.jpg",
-  "VIJAYAKANTH VIYASKANTH": "/assets/players/real/vijayakanth_viyaskanth.jpg",
+  "N DHANANJAYA": "/assets/players/real/nipun_dhananjaya.png",
+  "NIPUN DHANANJAYA": "/assets/players/real/nipun_dhananjaya.png",
+  "P RATHNAYAKE": "/assets/players/real/pavan_rathnayake.png",
+  "PAVAN RATHNAYAKE": "/assets/players/real/pavan_rathnayake.png",
+  "J LIYANAGE": "/assets/players/real/janith_liyanage.png",
+  "JANITH LIYANAGE": "/assets/players/real/janith_liyanage.png",
+  "W SAHAN": "/assets/players/real/wanuja_sahan.png",
+  "WANUJA SAHAN": "/assets/players/real/wanuja_sahan.png",
+  "L SAMARAKOON": "/assets/players/real/lahiru_samarakoon.png",
+  "LAHIRU SAMARAKOON": "/assets/players/real/lahiru_samarakoon.png",
+  "R FERNANDO": "/assets/players/real/ravindu_fernando.png",
+  "RAVINDU FERNANDO": "/assets/players/real/ravindu_fernando.png",
+  "V VIYASKANTH": "/assets/players/real/vijayakanth_viyaskanth.png",
+  "VIJAYAKANTH VIYASKANTH": "/assets/players/real/vijayakanth_viyaskanth.png",
   "G SANKETH": "/assets/players/real/garuka_sanketh.png",
   "GARUKA SANKETH": "/assets/players/real/garuka_sanketh.png",
-  "S JAYAWARDENA": "/assets/players/real/sineth_jayawardena.jpg",
-  "SINETH JAYAWARDENA": "/assets/players/real/sineth_jayawardena.jpg",
+  "S JAYAWARDENA": "/assets/players/real/sineth_jayawardena.png",
+  "SINETH JAYAWARDENA": "/assets/players/real/sineth_jayawardena.png",
 };
 
 let currentState = null;
@@ -451,6 +490,16 @@ function getInitials(name) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
+const PLAYER_ASSET_CACHE_VER = "65";
+
+function withPlayerAssetVersion(url) {
+  const u = String(url || "");
+  if (u.startsWith("/assets/players/")) {
+    return `${u.split("?")[0]}?v=${PLAYER_ASSET_CACHE_VER}`;
+  }
+  return u;
+}
+
 function resolvePlayerPhoto(name) {
   const clean = String(name || "")
     .replace(/\((?:c|wk|vc)\)/gi, "")
@@ -459,12 +508,12 @@ function resolvePlayerPhoto(name) {
     .toUpperCase()
     .replace(/\s+/g, " ");
   if (!clean) return "";
-  if (playerImageDb[clean]) return playerImageDb[clean];
+  if (playerImageDb[clean]) return withPlayerAssetVersion(playerImageDb[clean]);
   const parts = clean.split(" ");
   if (parts.length >= 2) {
     const alias = `${parts[0][0]} ${parts[parts.length - 1]}`;
-    if (playerImageDb[alias]) return playerImageDb[alias];
-    if (playerImageDb[parts[parts.length - 1]]) return playerImageDb[parts[parts.length - 1]];
+    if (playerImageDb[alias]) return withPlayerAssetVersion(playerImageDb[alias]);
+    if (playerImageDb[parts[parts.length - 1]]) return withPlayerAssetVersion(playerImageDb[parts[parts.length - 1]]);
   }
   return "";
 }
@@ -509,16 +558,19 @@ function getJerseyColors(teamName) {
   return { main: "#1e3a8a", dark: "#0f172a", trim: "#60a5fa" };
 }
 
+let jerseySvgUid = 0;
+
 function getJerseySvg(teamName) {
   const c = getJerseyColors(teamName);
+  const gid = `jGrad_${c.main.slice(1)}_${++jerseySvgUid}`;
   return `<svg viewBox="0 0 126 54" width="126" height="54" aria-hidden="true">
     <defs>
-      <linearGradient id="jGrad_${c.main.slice(1)}" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="${c.main}"/>
         <stop offset="100%" stop-color="${c.dark}"/>
       </linearGradient>
     </defs>
-    <path d="M8 54 C10 26 26 14 44 10 L52 22 L74 22 L82 10 C100 14 116 26 118 54 Z" fill="url(#jGrad_${c.main.slice(1)})" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+    <path d="M8 54 C10 26 26 14 44 10 L52 22 L74 22 L82 10 C100 14 116 26 118 54 Z" fill="url(#${gid})" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
     <path d="M44 10 L54 24 L63 24 L72 24 L82 10" fill="none" stroke="${c.trim}" stroke-width="3" stroke-linecap="round"/>
     <path d="M18 32 L36 22 M108 32 L90 22" stroke="${c.trim}" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
   </svg>`;
@@ -532,13 +584,24 @@ function resolveRealPlayerPhoto(name) {
     .toUpperCase()
     .replace(/\s+/g, " ");
   if (!clean) return "";
-  if (REAL_PLAYER_IMAGES[clean]) return `${REAL_PLAYER_IMAGES[clean]}?v=58`;
+  if (REAL_PLAYER_IMAGES[clean]) return `${REAL_PLAYER_IMAGES[clean]}?v=65`;
   const parts = clean.split(" ");
   if (parts.length >= 2) {
     const alias = `${parts[0][0]} ${parts[parts.length - 1]}`;
-    if (REAL_PLAYER_IMAGES[alias]) return `${REAL_PLAYER_IMAGES[alias]}?v=58`;
+    if (REAL_PLAYER_IMAGES[alias]) return `${REAL_PLAYER_IMAGES[alias]}?v=65`;
   }
-  return resolvePlayerPhoto(name);
+  return "";
+}
+
+function isFullBustAsset(src) {
+  const u = String(src || "");
+  if (!u) return false;
+  if (/\/assets\/players\/real\//.test(u)) return true;
+  if (/__(?:O5|F0|4W1|EW|4W3|K5|KN|MP|4X2|13F|AS|4X4|15K|AK|EI|CL|16J|LQ|8C5|AJ|5KW|7O3|9MH|7MY|9N2|18U|4NA|CMY|9LW|6C7|5ZZ|AZ8|DA7|6UP|4XU|179|6UY|7NM|D1N|7XV|7NT|4XW|D1V|5G5)\./i.test(u)) return true;
+  if (/\/assets\/players\/cutout\/(?:tom_latham|devon_conway|henry_nicholls|rachin_ravindra|daryl_mitchell|tom_blundell|glenn_phillips|nathan_smith|kyle_jamieson|matt_henry|jacob_duffy|yashasvi_jaiswal|kl_rahul|devdutt_padikkal|shubman_gill|rishabh_pant|dhruv_jurel|washington_sundar|anshul_kamboj|jasprit_bumrah|akash_deep|gurnoor_brar|abhishek_sharma|vaibhav_sooryavanshi|tilak_varma|kumar_kushagra|rinku_singh|shahbaz_ahmed|suryansh_shedge|tanush_kotian|harsh_dubey|harshit_rana|arshad_khan|shamyl_hussain|maaz_sadaqat|shahzaib_khan|rohail_nazir|hasan_nawaz|abdul_samad|farhan_yousaf|mohammad_imran_randhawa|muhammad_imran_randhawa|ahmed_daniyal|sufyan_moqim|ali_raza|lasith_croospulle|nishan_madushka|nipun_dhananjaya|pavan_rathnayake|janith_liyanage|sineth_jayawardena|wanuja_sahan|ravindu_fernando|lahiru_samarakoon|garuka_sanketh|vijayakanth_viyaskanth)\./i.test(u)) {
+    return true;
+  }
+  return false;
 }
 
 function isIndNzTestMatch() {
@@ -550,14 +613,14 @@ function isIndNzTestMatch() {
 }
 
 function setPortrait(imgEl, initialsEl, name, jerseyEl, teamName) {
-  const useOriginal = isIndNzTestMatch();
-  const photo = useOriginal ? resolveRealPlayerPhoto(name) : resolvePlayerPhoto(name);
+  const photo = resolvePlayerPhoto(name);
+  const fullBust = isFullBustAsset(photo);
   if (initialsEl) initialsEl.textContent = getInitials(name);
   if (jerseyEl) {
-    jerseyEl.innerHTML = (photo && !useOriginal) ? getJerseySvg(teamName) : "";
+    jerseyEl.innerHTML = (photo && !fullBust) ? getJerseySvg(teamName) : "";
   }
   if (imgEl) {
-    imgEl.classList.toggle("real-bust-portrait", Boolean(photo && useOriginal));
+    imgEl.classList.toggle("real-bust-portrait", Boolean(photo && fullBust));
     if (photo) {
       imgEl.src = photo;
       imgEl.alt = name || "";
@@ -889,13 +952,19 @@ function showWicketOutCard(batter, teamName) {
   document.getElementById("woPlayerName").textContent = String(batter.name).toUpperCase();
   document.getElementById("woDismissal").textContent = dismissal;
 
-  const realPhoto = resolveRealPlayerPhoto(batter.name);
+  const photo = resolvePlayerPhoto(batter.name);
+  const fullBust = isFullBustAsset(photo);
   const imgEl = document.getElementById("woImg");
   const initEl = document.getElementById("woInitials");
+  const jerseyEl = document.getElementById("woJersey");
   if (initEl) initEl.textContent = getInitials(batter.name);
+  if (jerseyEl) {
+    jerseyEl.innerHTML = (photo && !fullBust) ? getJerseySvg(teamName) : "";
+  }
   if (imgEl) {
-    if (realPhoto) {
-      imgEl.src = realPhoto;
+    imgEl.classList.toggle("cartoon-wo-portrait", Boolean(photo && !fullBust));
+    if (photo) {
+      imgEl.src = photo;
       imgEl.alt = batter.name;
     } else {
       imgEl.removeAttribute("src");
@@ -1007,8 +1076,65 @@ function updateBatterCardWithWicketTransition(side, cardEl, prevBatter, nextBatt
   renderBatterCardDom(side, nextBatter, teamName);
 }
 
-function applyState(data) {
-  if (!data) return;
+function normalizeDisplayState(rawData) {
+  if (!rawData) return rawData;
+  const data = { ...rawData };
+
+  // Deduplicate striker & non_striker if CREX emits full name + initial alias for same batter
+  if (data.striker?.name && data.non_striker?.name && playerNamesMatch(data.striker.name, data.non_striker.name)) {
+    const partner = (data.batters_list || []).find(
+      (b) => b?.name && !playerNamesMatch(b.name, data.striker.name) && /batting|not out/i.test(b.dismissal || "")
+    ) || (data.batters_list || []).slice().reverse().find(
+      (b) => b?.name && !playerNamesMatch(b.name, data.striker.name)
+    );
+    if (partner) {
+      data.non_striker = { ...partner, on_strike: false };
+    }
+  }
+
+  // Propagate authoritative scorecard dismissal onto striker/non_striker if CREX header still lists Batting
+  const syncDismissalFromList = (b) => {
+    if (!b?.name || isBatterDismissed(b)) return b;
+    const rec = (data.batters_list || []).find((item) => item?.name && playerNamesMatch(item.name, b.name));
+    return (rec && isBatterDismissed(rec)) ? { ...b, ...rec, on_strike: b.on_strike } : b;
+  };
+  if (data.striker) data.striker = syncDismissalFromList(data.striker);
+  if (data.non_striker) data.non_striker = syncDismissalFromList(data.non_striker);
+
+  if (data.match_status !== "prematch") return data;
+  const batXi = getFallbackXiForTeam(data.batting_team, data.batting_xi);
+  const bowlXi = getFallbackXiForTeam(data.bowling_team, data.bowling_xi);
+  if ((!Array.isArray(data.batting_xi) || !data.batting_xi.length) && batXi.length) {
+    data.batting_xi = batXi;
+  }
+  if ((!Array.isArray(data.bowling_xi) || !data.bowling_xi.length) && bowlXi.length) {
+    data.bowling_xi = bowlXi;
+  }
+  const isPlaceholderName = (nm, team) => {
+    const u = String(nm || "").trim().toUpperCase();
+    return !u || u === String(team || "").trim().toUpperCase() || /^(OPENER [12]|BATSMAN [12]|LEAD BOWLER|BOWLER|PLAYER)$/i.test(u);
+  };
+  const cleanBat = batXi.map(expandPlayerName);
+  const cleanBowl = bowlXi.map(expandPlayerName);
+  if (isPlaceholderName(data.striker?.name, data.batting_team) && cleanBat[0]) {
+    data.striker = { ...(data.striker || {}), name: cleanBat[0], runs: 0, balls: 0, fours: 0, sixes: 0, strike_rate: 0, on_strike: true };
+  }
+  if (isPlaceholderName(data.non_striker?.name, data.batting_team) && cleanBat[1]) {
+    data.non_striker = { ...(data.non_striker || {}), name: cleanBat[1], runs: 0, balls: 0, fours: 0, sixes: 0, strike_rate: 0, on_strike: false };
+  }
+  if (isPlaceholderName(data.bowler?.name, data.bowling_team) && cleanBowl.length) {
+    data.bowler = { ...(data.bowler || {}), name: cleanBowl[cleanBowl.length - 1], wickets: 0, runs_conceded: 0, overs: "0.0", maidens: 0, economy: 0 };
+  }
+  if (Number(data.runs ?? 0) === 0 && String(data.overs || "0.0") === "0.0") {
+    data.prev_over = { over_number: 0, balls: [], total: 0 };
+    data.curr_over = { over_number: 1, balls: [], total: 0 };
+  }
+  return data;
+}
+
+function applyState(rawData) {
+  if (!rawData) return;
+  const data = normalizeDisplayState(rawData);
   const prevState = currentState;
   const prevOversRaw = prevState ? String(prevState.overs || "0.0") : null;
   currentState = data;
@@ -1016,8 +1142,19 @@ function applyState(data) {
     if (!prematchShowBaseline) {
       prematchShowBaseline = captureShowBaseline(data);
     } else if (didLivePlayStart(prematchShowBaseline, data)) {
-      stopPrematchShow({ switchToScoreboard: true });
+      stopPrematchShow({ switchToScoreboard: true, userInitiated: true });
     }
+  } else if (
+    !previewMode &&
+    !prematchShowActive &&
+    !prematchShowUserStopped &&
+    isTopLevelWindow &&
+    new URLSearchParams(location.search).get("prematch_show") !== "0" &&
+    (data.match_status === "prematch" || /stumps/i.test(data.callout || ""))
+  ) {
+    setTimeout(() => {
+      if (!prematchShowActive && !prematchShowUserStopped) startPrematchShow();
+    }, 50);
   }
   maybeTriggerOverBreakShowcase(prevOversRaw, data);
 
@@ -1291,10 +1428,18 @@ function expandPlayerName(rawName) {
 
 function findBatterRecord(name) {
   if (!currentState) return null;
-  if (playerNamesMatch(currentState.striker?.name, name)) return currentState.striker;
-  if (playerNamesMatch(currentState.non_striker?.name, name)) return currentState.non_striker;
-  const fromCurr = (currentState.batters_list || []).find((b) => playerNamesMatch(b.name, name));
-  if (fromCurr) return fromCurr;
+  const fromList = (currentState.batters_list || []).find((b) => playerNamesMatch(b.name, name)) || null;
+  if (playerNamesMatch(currentState.striker?.name, name)) {
+    return (fromList && isBatterDismissed(fromList) && !isBatterDismissed(currentState.striker))
+      ? { ...currentState.striker, ...fromList }
+      : currentState.striker;
+  }
+  if (playerNamesMatch(currentState.non_striker?.name, name)) {
+    return (fromList && isBatterDismissed(fromList) && !isBatterDismissed(currentState.non_striker))
+      ? { ...currentState.non_striker, ...fromList }
+      : currentState.non_striker;
+  }
+  if (fromList) return fromList;
   return (currentState.first_innings?.batters || []).find((b) => playerNamesMatch(b.name, name)) || null;
 }
 
@@ -1306,12 +1451,58 @@ function findBowlerRecord(name) {
   return (currentState.first_innings?.bowlers || []).find((b) => playerNamesMatch(b.name, name)) || null;
 }
 
+const PROBABLE_XI_BY_TEAM = {
+  PAK: [
+    "SHAMYL HUSSAIN", "MAAZ SADAQAT", "SHAHZAIB KHAN", "ROHAIL NAZIR (WK)",
+    "HASAN NAWAZ", "ABDUL SAMAD (C)", "FARHAN YOUSAF", "MUHAMMAD IMRAN RANDHAWA",
+    "AHMED DANIYAL", "SUFYAN MOQIM", "ALI RAZA",
+  ],
+  SL: [
+    "LASITH CROOSPULLE", "NISHAN MADUSHKA (WK)", "NIPUN DHANANJAYA", "PAVAN RATHNAYAKE (C)",
+    "JANITH LIYANAGE", "SINETH JAYAWARDENA", "WANUJA SAHAN", "RAVINDU FERNANDO",
+    "LAHIRU SAMARAKOON", "GARUKA SANKETH", "VIJAYAKANTH VIYASKANTH",
+  ],
+};
+
+const PLAYER_ROLE_HINTS = {
+  "SHAMYL HUSSAIN": "BATTER",
+  "MAAZ SADAQAT": "ALL-ROUNDER",
+  "SHAHZAIB KHAN": "BATTER",
+  "ROHAIL NAZIR": "WICKET-KEEPER",
+  "HASAN NAWAZ": "BATTER",
+  "ABDUL SAMAD": "CAPTAIN • BATTER",
+  "FARHAN YOUSAF": "BATTER",
+  "MUHAMMAD IMRAN RANDHAWA": "ALL-ROUNDER",
+  "AHMED DANIYAL": "BOWLER",
+  "SUFYAN MOQIM": "BOWLER",
+  "ALI RAZA": "BOWLER",
+  "LASITH CROOSPULLE": "BATTER",
+  "NISHAN MADUSHKA": "WICKET-KEEPER",
+  "NIPUN DHANANJAYA": "BATTER",
+  "PAVAN RATHNAYAKE": "CAPTAIN • BATTER",
+  "JANITH LIYANAGE": "ALL-ROUNDER",
+  "SINETH JAYAWARDENA": "BATTER",
+  "WANUJA SAHAN": "ALL-ROUNDER",
+  "RAVINDU FERNANDO": "ALL-ROUNDER",
+  "LAHIRU SAMARAKOON": "BOWLER",
+  "GARUKA SANKETH": "BOWLER",
+  "VIJAYAKANTH VIYASKANTH": "BOWLER",
+};
+
+function getFallbackXiForTeam(teamName, existingXi) {
+  if (Array.isArray(existingXi) && existingXi.length) return existingXi;
+  const t = String(teamName || "").toUpperCase();
+  if (/\bPAK/.test(t)) return PROBABLE_XI_BY_TEAM.PAK;
+  if (/\bSL\b|SRI/.test(t)) return PROBABLE_XI_BY_TEAM.SL;
+  return [];
+}
+
 function getTeamXiEntries(side, data = currentState) {
   if (!data) return { teamName: "", names: [] };
   const isBatting = side === "batting";
   const teamName = isBatting ? data.batting_team : data.bowling_team;
-  let xiNames = isBatting ? data.batting_xi : data.bowling_xi;
-  if (!Array.isArray(xiNames) || !xiNames.length) {
+  let xiNames = getFallbackXiForTeam(teamName, isBatting ? data.batting_xi : data.bowling_xi);
+  if (!xiNames.length) {
     if (isBatting) {
       const fromList = (data.batters_list || []).map((b) => b.name);
       xiNames = Array.from(new Set([data.striker?.name, data.non_striker?.name, ...fromList].filter(Boolean)));
@@ -1331,9 +1522,12 @@ function buildTeamXiCardPayload(side, rawName, teamName) {
   const fullName = expandPlayerName(cleanName);
   const bat = findBatterRecord(fullName) || findBatterRecord(cleanName);
   const bowl = findBowlerRecord(fullName) || findBowlerRecord(cleanName);
-  let role = isBatting ? (bat ? "BATTER" : (bowl ? "BOWLER" : "SQUAD PLAYER")) : (bowl ? "BOWLER" : (bat ? "BATTER" : "SQUAD PLAYER"));
-  if (isWk && !bowl) role = "WICKET-KEEPER";
-  if (isCapt && role === "SQUAD PLAYER") role = "CAPTAIN";
+  const hintedRole = PLAYER_ROLE_HINTS[fullName.toUpperCase()];
+  let role = hintedRole || (isBatting ? (bat ? "BATTER" : (bowl ? "BOWLER" : "SQUAD PLAYER")) : (bowl ? "BOWLER" : (bat ? "BATTER" : "SQUAD PLAYER")));
+  if (!hintedRole) {
+    if (isWk && !bowl) role = "WICKET-KEEPER";
+    if (isCapt && role === "SQUAD PLAYER") role = "CAPTAIN";
+  }
   return {
     cleanName,
     fullName,
@@ -1371,16 +1565,14 @@ function openPlayingXI(side) {
     const firstName = parts.length > 1 ? parts.slice(0, -1).join(" ") : "";
     const lastName = parts.length > 0 ? parts[parts.length - 1] : cleanName;
 
-    const useOriginal = isIndNzTestMatch();
-    const photo = useOriginal
-      ? (resolveRealPlayerPhoto(fullName) || resolveRealPlayerPhoto(cleanName))
-      : (resolvePlayerPhoto(fullName) || resolvePlayerPhoto(cleanName));
-    let sub = isBatting ? "BATTER" : "BOWLER";
-    if (isWk) sub = "WICKET-KEEPER";
-    if (bat) {
+    const photo = resolvePlayerPhoto(fullName) || resolvePlayerPhoto(cleanName);
+    const fullBust = isFullBustAsset(photo);
+    let sub = PLAYER_ROLE_HINTS[fullName.toUpperCase()] || (isBatting ? "BATTER" : "BOWLER");
+    if (isWk && !PLAYER_ROLE_HINTS[fullName.toUpperCase()]) sub = "WICKET-KEEPER";
+    if (bat && (Number(bat.runs || 0) > 0 || Number(bat.balls || 0) > 0)) {
       const star = playerNamesMatch(currentState.striker?.name, fullName) ? " \u2605" : "";
       sub = `${bat.runs} (${bat.balls})${star}`;
-    } else if (bowl) {
+    } else if (bowl && (Number(bowl.wickets || 0) > 0 || Number(bowl.runs_conceded || 0) > 0 || String(bowl.overs || "0.0") !== "0.0")) {
       sub = `${bowl.wickets}-${bowl.runs_conceded} (${bowl.overs})`;
     }
 
@@ -1394,7 +1586,7 @@ function openPlayingXI(side) {
     btn.innerHTML = `
       <div class="xi-card-top">
         ${badgeHtml}
-        ${photo ? `${useOriginal ? "" : `<div class="xi-jersey">${getJerseySvg(teamName)}</div>`}<img class="xi-portrait${useOriginal ? " real-bust-portrait" : ""}" src="${photo}" alt="${escapeHtml(fullName)}" />` : `<div class="xi-initials">${getInitials(fullName)}</div>`}
+        ${photo ? `${fullBust ? "" : `<div class="xi-jersey">${getJerseySvg(teamName)}</div>`}<img class="xi-portrait${fullBust ? " real-bust-portrait" : ""}" src="${photo}" alt="${escapeHtml(fullName)}" />` : `<div class="xi-initials">${getInitials(fullName)}</div>`}
       </div>
       <div class="xi-card-bottom">
         <div class="xi-fname">${escapeHtml(firstName || " ")}</div>
@@ -1414,10 +1606,30 @@ function openPlayingXI(side) {
 function openPlayerCard({ name, team, role, batter, bowler }) {
   closeAllModals();
 
+  // Player Card modal always stays in full color (only the bottom batter card turns B&W while out and unreplaced).
+  const isCurrentBattingTeam = !team || playerNamesMatch(team, currentState?.batting_team);
+  const currentInnBatter = isCurrentBattingTeam
+    ? ([
+        currentState?.striker,
+        currentState?.non_striker,
+        ...(currentState?.batters_list || []),
+      ].find((b) => b?.name && playerNamesMatch(b.name, batter?.name || name)) || null)
+    : null;
+  const effectiveBatter = (!bowler && batter)
+    ? (currentInnBatter || batter)
+    : batter;
+  const isOutBatter = Boolean(isCurrentBattingTeam && !bowler && effectiveBatter && isBatterDismissed(effectiveBatter));
+  const roleEl = document.getElementById("pmRole");
   document.getElementById("pmFlag").innerHTML = getFlagSvg(team);
-  document.getElementById("pmRole").textContent = role || "PLAYER";
+  if (roleEl) {
+    const baseRole = role || "PLAYER";
+    roleEl.textContent = isOutBatter && !/^OUT\b/i.test(baseRole) ? `OUT \u2022 ${baseRole}` : baseRole;
+    roleEl.classList.toggle("is-out", isOutBatter);
+  }
   document.getElementById("pmName").textContent = name || "PLAYER";
   document.getElementById("pmTeam").textContent = team || "";
+  const portraitBox = document.querySelector(".pm-portrait-box");
+  if (portraitBox) portraitBox.classList.remove("player-out-bw");
   const realPhoto = resolveRealPlayerPhoto(name);
   const pmImg = document.getElementById("pmImg");
   const pmInit = document.getElementById("pmInitials");
@@ -1426,11 +1638,24 @@ function openPlayerCard({ name, team, role, batter, bowler }) {
     if (pmJersey) pmJersey.innerHTML = "";
     if (pmInit) pmInit.textContent = getInitials(name);
     if (pmImg) {
+      pmImg.classList.remove("cartoon-pm-portrait");
       pmImg.src = realPhoto;
       pmImg.alt = name || "";
     }
   } else {
-    setPortrait(pmImg, pmInit, name, pmJersey, team);
+    const cartoonPhoto = resolvePlayerPhoto(name);
+    const fullBust = isFullBustAsset(cartoonPhoto);
+    if (pmInit) pmInit.textContent = getInitials(name);
+    if (pmJersey) pmJersey.innerHTML = (cartoonPhoto && !fullBust) ? getJerseySvg(team) : "";
+    if (pmImg) {
+      pmImg.classList.toggle("cartoon-pm-portrait", Boolean(cartoonPhoto && !fullBust));
+      if (cartoonPhoto) {
+        pmImg.src = cartoonPhoto;
+        pmImg.alt = name || "";
+      } else {
+        pmImg.removeAttribute("src");
+      }
+    }
   }
 
   const statsGrid = document.getElementById("pmStatsGrid");
@@ -1450,7 +1675,7 @@ function openPlayerCard({ name, team, role, batter, bowler }) {
       ? "CURRENTLY BOWLING"
       : "BOWLING SPELL RECORDED";
   } else {
-    const b = batter || { runs: 0, balls: 0, fours: 0, sixes: 0, strike_rate: 0, dismissal: "" };
+    const b = effectiveBatter || { runs: 0, balls: 0, fours: 0, sixes: 0, strike_rate: 0, dismissal: "" };
     tiles = [
       ["RUNS", b.runs ?? 0],
       ["BALLS", b.balls ?? 0],
@@ -1459,10 +1684,10 @@ function openPlayerCard({ name, team, role, batter, bowler }) {
       ["SIXES (6s)", b.sixes ?? 0],
       ["BOUNDARY RUNS", (b.fours || 0) * 4 + (b.sixes || 0) * 6],
     ];
-    const isOut = Boolean(b.dismissal && !/batting|not out|yet to bat/i.test(b.dismissal));
+    const isOut = isBatterDismissed(b);
     statusBar.textContent = isOut
       ? `OUT \u2022 ${b.dismissal.toUpperCase()}`
-      : (batter ? "AT THE CREASE \u2022 NOT OUT" : "IN PLAYING XI \u2022 YET TO BAT");
+      : (effectiveBatter ? "AT THE CREASE \u2022 NOT OUT" : "IN PLAYING XI \u2022 YET TO BAT");
   }
 
   statsGrid.innerHTML = tiles
@@ -1477,21 +1702,23 @@ document.getElementById("btnBowlingFlag").addEventListener("click", () => openPl
 
 document.getElementById("cardStriker").addEventListener("click", () => {
   if (!currentState) return;
+  const bRec = findBatterRecord(currentState.striker?.name) || currentState.striker;
   openPlayerCard({
-    name: currentState.striker?.name,
+    name: bRec?.name || currentState.striker?.name,
     team: currentState.batting_team,
     role: "STRIKER",
-    batter: currentState.striker,
+    batter: bRec,
   });
 });
 
 document.getElementById("cardNonStriker").addEventListener("click", () => {
   if (!currentState) return;
+  const bRec = findBatterRecord(currentState.non_striker?.name) || currentState.non_striker;
   openPlayerCard({
-    name: currentState.non_striker?.name,
+    name: bRec?.name || currentState.non_striker?.name,
     team: currentState.batting_team,
     role: "NON-STRIKER",
-    batter: currentState.non_striker,
+    batter: bRec,
   });
 });
 
@@ -1516,8 +1743,11 @@ function updateTossDecisionText() {
   const winnerTeam = tossConfig.winnerSide === "left" ? left : right;
   const decisionEl = document.getElementById("tossDecisionText");
   const choiceBtn = document.getElementById("btnToggleTossChoice");
+  const hasRealToss = /won the toss|elected|chose|opted/i.test(String(currentState?.toss || ""));
   if (decisionEl) {
-    decisionEl.textContent = `${winnerTeam} WON THE TOSS & ELECTED TO ${tossConfig.choice} FIRST`;
+    decisionEl.textContent = (currentState?.match_status === "prematch" && !hasRealToss)
+      ? "TOSS AT 3:00 PM IST \u2022 COIN FLIP PREVIEW"
+      : `${winnerTeam} WON THE TOSS & ELECTED TO ${tossConfig.choice} FIRST`;
   }
   if (choiceBtn) {
     choiceBtn.textContent = `Choice: ${tossConfig.choice}`;
@@ -1765,6 +1995,20 @@ const CAPTAIN_CUTOUT_IMAGES = {
   "LASITH CROOSPULLE": "/assets/players/cutout/lasith_croospulle.png",
   "P RATHNAYAKE": "/assets/players/cutout/pavan_rathnayake.png",
   "PAVAN RATHNAYAKE": "/assets/players/cutout/pavan_rathnayake.png",
+  "N MADUSHKA": "/assets/players/cutout/nishan_madushka.png",
+  "NISHAN MADUSHKA": "/assets/players/cutout/nishan_madushka.png",
+  "N DHANANJAYA": "/assets/players/cutout/nipun_dhananjaya.png",
+  "NIPUN DHANANJAYA": "/assets/players/cutout/nipun_dhananjaya.png",
+  "S JAYAWARDENA": "/assets/players/cutout/sineth_jayawardena.png",
+  "SINETH JAYAWARDENA": "/assets/players/cutout/sineth_jayawardena.png",
+  "W SAHAN": "/assets/players/cutout/wanuja_sahan.png",
+  "WANUJA SAHAN": "/assets/players/cutout/wanuja_sahan.png",
+  "R FERNANDO": "/assets/players/cutout/ravindu_fernando.png",
+  "RAVINDU FERNANDO": "/assets/players/cutout/ravindu_fernando.png",
+  "G SANKETH": "/assets/players/cutout/garuka_sanketh.png",
+  "GARUKA SANKETH": "/assets/players/cutout/garuka_sanketh.png",
+  "V VIYASKANTH": "/assets/players/cutout/vijayakanth_viyaskanth.png",
+  "VIJAYAKANTH VIYASKANTH": "/assets/players/cutout/vijayakanth_viyaskanth.png",
   "TOM LATHAM": "/assets/players/cutout/tom_latham.png",
   "T LATHAM": "/assets/players/cutout/tom_latham.png",
   "DEVON CONWAY": "/assets/players/cutout/devon_conway.png",
@@ -1829,18 +2073,24 @@ const CAPTAIN_CUTOUT_IMAGES = {
   "A RAZA": "/assets/players/cutout/ali_raza.png",
   "SAIF HASSAN": "/assets/players/saif_hassan__13U.png",
   "S HASSAN": "/assets/players/saif_hassan__13U.png",
-  "ABDUL SAMAD": "/assets/players/real/abdul_samad.png",
-  "A SAMAD": "/assets/players/real/abdul_samad.png",
-  "HASAN NAWAZ": "/assets/players/real/hasan_nawaz.png",
-  "H NAWAZ": "/assets/players/real/hasan_nawaz.png",
-  "HAIDER ALI": "/assets/players/real/haider_ali.png",
-  "H ALI": "/assets/players/real/haider_ali.png",
-  "SHAHZAIB KHAN": "/assets/players/real/shahzaib_khan.png",
-  "S KHAN": "/assets/players/real/shahzaib_khan.png",
-  "SHAMYL HUSSAIN": "/assets/players/real/shamyl_hussain.png",
-  "S HUSSAIN": "/assets/players/real/shamyl_hussain.png",
-  "SUFYAN MOQIM": "/assets/players/real/sufyan_moqim.png",
-  "S MOQIM": "/assets/players/real/sufyan_moqim.png",
+  "ABDUL SAMAD": "/assets/players/cutout/abdul_samad.png",
+  "A SAMAD": "/assets/players/cutout/abdul_samad.png",
+  "HASAN NAWAZ": "/assets/players/cutout/hasan_nawaz.png",
+  "H NAWAZ": "/assets/players/cutout/hasan_nawaz.png",
+  "HAIDER ALI": "/assets/players/cutout/haider_ali.png",
+  "H ALI": "/assets/players/cutout/haider_ali.png",
+  "SHAHZAIB KHAN": "/assets/players/cutout/shahzaib_khan.png",
+  "S KHAN": "/assets/players/cutout/shahzaib_khan.png",
+  "SHAMYL HUSSAIN": "/assets/players/cutout/shamyl_hussain.png",
+  "S HUSSAIN": "/assets/players/cutout/shamyl_hussain.png",
+  "MAAZ SADAQAT": "/assets/players/cutout/maaz_sadaqat.png",
+  "M SADAQAT": "/assets/players/cutout/maaz_sadaqat.png",
+  "MUHAMMAD IMRAN RANDHAWA": "/assets/players/cutout/mohammad_imran_randhawa.png",
+  "M I RANDHAWA": "/assets/players/cutout/mohammad_imran_randhawa.png",
+  "AHMED DANIYAL": "/assets/players/cutout/ahmed_daniyal.png",
+  "A DANIYAL": "/assets/players/cutout/ahmed_daniyal.png",
+  "SUFYAN MOQIM": "/assets/players/cutout/sufyan_moqim.png",
+  "S MOQIM": "/assets/players/cutout/sufyan_moqim.png",
 };
 
 function resolveCaptainCutout(name) {
@@ -1851,11 +2101,11 @@ function resolveCaptainCutout(name) {
     .toUpperCase()
     .replace(/\s+/g, " ");
   if (!clean) return "";
-  if (CAPTAIN_CUTOUT_IMAGES[clean]) return `${CAPTAIN_CUTOUT_IMAGES[clean]}?v=58`;
+  if (CAPTAIN_CUTOUT_IMAGES[clean]) return `${CAPTAIN_CUTOUT_IMAGES[clean]}?v=65`;
   const parts = clean.split(" ");
   if (parts.length >= 2) {
     const alias = `${parts[0][0]} ${parts[parts.length - 1]}`;
-    if (CAPTAIN_CUTOUT_IMAGES[alias]) return `${CAPTAIN_CUTOUT_IMAGES[alias]}?v=58`;
+    if (CAPTAIN_CUTOUT_IMAGES[alias]) return `${CAPTAIN_CUTOUT_IMAGES[alias]}?v=65`;
   }
   return "";
 }
@@ -1882,13 +2132,26 @@ function updatePrematchOverlay() {
 
   const imgLeft = document.getElementById("pmCaptainImgLeft");
   const imgRight = document.getElementById("pmCaptainImgRight");
-  const srcLeft = resolveCaptainCutout(capLeft) || resolvePlayerPhoto(capLeft);
-  const srcRight = resolveCaptainCutout(capRight) || resolvePlayerPhoto(capRight);
+  const jerseyLeft = document.getElementById("pmCaptainJerseyLeft");
+  const jerseyRight = document.getElementById("pmCaptainJerseyRight");
+  const resolvePreCap = (cap) => {
+    const cartoon = resolvePlayerPhoto(cap);
+    if (cartoon) return cartoon;
+    return resolveCaptainCutout(cap);
+  };
+  const srcLeft = resolvePreCap(capLeft);
+  const srcRight = resolvePreCap(capRight);
+  const fullLeft = isFullBustAsset(srcLeft);
+  const fullRight = isFullBustAsset(srcRight);
+  if (jerseyLeft) jerseyLeft.innerHTML = (srcLeft && !fullLeft) ? getJerseySvg(leftTeam) : "";
+  if (jerseyRight) jerseyRight.innerHTML = (srcRight && !fullRight) ? getJerseySvg(rightTeam) : "";
   if (imgLeft) {
+    imgLeft.classList.toggle("cartoon-cap-portrait", Boolean(srcLeft && !fullLeft));
     imgLeft.src = srcLeft || "";
     imgLeft.style.display = srcLeft ? "block" : "none";
   }
   if (imgRight) {
+    imgRight.classList.toggle("cartoon-cap-portrait", Boolean(srcRight && !fullRight));
     imgRight.src = srcRight || "";
     imgRight.style.display = srcRight ? "block" : "none";
   }
@@ -1906,9 +2169,13 @@ function updatePrematchOverlay() {
   }
   if (data.match_date) {
     const dtEl = document.getElementById("pmDateTime");
-    if (dtEl) dtEl.textContent = String(data.match_date).toUpperCase();
-    const startTop = document.getElementById("pmStartTimeTop");
     const mTime = String(data.match_date).match(/(\d{1,2}:\d{2}\s*(?:AM|PM))/i);
+    if (dtEl) {
+      dtEl.textContent = (/stumps/i.test(data.callout || "") && mTime)
+        ? `DAY 3 RESUMES \u2022 ${mTime[1].toUpperCase()} IST`
+        : String(data.match_date).toUpperCase();
+    }
+    const startTop = document.getElementById("pmStartTimeTop");
     if (startTop && mTime) startTop.textContent = mTime[1].toUpperCase();
     if (mTime && window._prematchCountdownTime !== mTime[1].toUpperCase()) {
       const tm = mTime[1].match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
@@ -1918,8 +2185,13 @@ function updatePrematchOverlay() {
         const mn = parseInt(tm[2], 10);
         const now = new Date();
         const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hr, mn, 0);
-        if (target <= now) target.setDate(target.getDate() + 1);
-        prematchSecondsLeft = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
+        const diffMs = target.getTime() - now.getTime();
+        if (diffMs <= 0 && diffMs >= -90 * 60 * 1000) {
+          prematchSecondsLeft = 0;
+        } else {
+          if (diffMs < -90 * 60 * 1000) target.setDate(target.getDate() + 1);
+          prematchSecondsLeft = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
+        }
         window._prematchCountdownTime = mTime[1].toUpperCase();
       }
     }
@@ -1964,20 +2236,106 @@ function setPrematchMode(enabled) {
 }
 
 const PREMATCH_SHOW_TIMINGS = {
-  prematch: 12000,
-  toss: 5000,
-  pitch: 8000,
-  weather: 8000,
-  scorecard: 10000,
-  xi: 5000,
-  player: 3000,
-  scoreboard: 12000,
+  prematch: 24000,
+  toss: 14000,
+  pitch: 20000,
+  weather: 20000,
+  scorecard: 24000,
+  xi: 18000,
+  player: 12000,
+  scoreboard: 24000,
 };
 
 let prematchShowActive = false;
+let prematchShowUserStopped = false;
 let prematchShowTimer = null;
 let prematchShowStepIdx = 0;
 let prematchShowBaseline = null;
+let commentaryGraphicSyncActive = false;
+let commentarySyncExpiryTimer = null;
+let lastGraphicCueSig = "";
+
+function applyGraphicCue(graphic) {
+  if (!graphic || !graphic.view) return;
+  if (prematchShowUserStopped && graphic.view !== "scoreboard") return;
+  commentaryGraphicSyncActive = true;
+  if (prematchShowTimer) {
+    clearTimeout(prematchShowTimer);
+    prematchShowTimer = null;
+  }
+  if (commentarySyncExpiryTimer) clearTimeout(commentarySyncExpiryTimer);
+  commentarySyncExpiryTimer = setTimeout(() => {
+    commentaryGraphicSyncActive = false;
+    commentarySyncExpiryTimer = null;
+    if (prematchShowActive && !prematchShowTimer) {
+      runNextPrematchShowStep();
+    }
+  }, 65000);
+
+  const view = String(graphic.view).toLowerCase();
+  const sig = JSON.stringify({
+    view,
+    side: graphic.side || "",
+    player: graphic.player || "",
+  });
+  if (sig === lastGraphicCueSig) return;
+  lastGraphicCueSig = sig;
+  window._currentPrematchShowStep = graphic.player ? `${view}:${graphic.player}` : view;
+
+  if (view === "prematch") {
+    closeAllModals();
+    setPrematchMode(true);
+    return;
+  }
+  if (view === "toss") {
+    setPrematchMode(false);
+    triggerTossFromPayload({ toss: currentState?.toss });
+    return;
+  }
+  if (view === "pitch") {
+    setPrematchMode(false);
+    openPitchModal();
+    return;
+  }
+  if (view === "weather") {
+    setPrematchMode(false);
+    openWeatherModal();
+    return;
+  }
+  if (view === "scorecard") {
+    setPrematchMode(false);
+    openScorecardModal();
+    return;
+  }
+  if (view === "xi") {
+    setPrematchMode(false);
+    openPlayingXI(graphic.side === "bowling" ? "bowling" : "batting");
+    return;
+  }
+  if (view === "player") {
+    setPrematchMode(false);
+    const pName = String(graphic.player || "").trim();
+    const bat = findBatterRecord(pName);
+    const bowl = findBowlerRecord(pName);
+    const role = graphic.role || (bowl && !bat ? "BOWLER" : "BATTER");
+    const teamName =
+      graphic.team ||
+      (graphic.team_side === "bowling" || role === "BOWLER"
+        ? currentState?.bowling_team
+        : currentState?.batting_team) ||
+      "";
+    openPlayerCard({
+      name: bat?.name || bowl?.name || expandPlayerName(pName),
+      team: teamName,
+      role,
+      batter: !bowl || bat ? bat : null,
+      bowler: bowl && (!bat || role === "BOWLER") ? bowl : null,
+    });
+    return;
+  }
+  closeAllModals();
+  setPrematchMode(false);
+}
 
 function captureShowBaseline(data) {
   if (!data) return null;
@@ -2100,7 +2458,7 @@ function buildPrematchShowSteps(data) {
 }
 
 function runNextPrematchShowStep() {
-  if (!prematchShowActive) return;
+  if (!prematchShowActive || commentaryGraphicSyncActive) return;
   const steps = buildPrematchShowSteps(currentState);
   if (!steps.length) return;
   const idx = prematchShowStepIdx % steps.length;
@@ -2118,19 +2476,29 @@ function startPrematchShow() {
     prematchShowTimer = null;
   }
   clearOverBreakTimers();
+  prematchShowUserStopped = false;
   prematchShowActive = true;
   prematchShowStepIdx = 0;
   prematchShowBaseline = captureShowBaseline(currentState);
   syncPrematchShowUi();
-  runNextPrematchShowStep();
+  if (!commentaryGraphicSyncActive) {
+    runNextPrematchShowStep();
+  }
 }
 
-function stopPrematchShow({ switchToScoreboard = true } = {}) {
+function stopPrematchShow({ switchToScoreboard = true, userInitiated = false } = {}) {
   if (prematchShowTimer) {
     clearTimeout(prematchShowTimer);
     prematchShowTimer = null;
   }
+  if (commentarySyncExpiryTimer) {
+    clearTimeout(commentarySyncExpiryTimer);
+    commentarySyncExpiryTimer = null;
+  }
+  commentaryGraphicSyncActive = false;
+  lastGraphicCueSig = "";
   prematchShowActive = false;
+  if (userInitiated) prematchShowUserStopped = true;
   prematchShowBaseline = null;
   window._currentPrematchShowStep = "";
   if (switchToScoreboard) {
@@ -2142,7 +2510,7 @@ function stopPrematchShow({ switchToScoreboard = true } = {}) {
 
 function togglePrematchShow() {
   if (prematchShowActive) {
-    stopPrematchShow({ switchToScoreboard: true });
+    stopPrematchShow({ switchToScoreboard: true, userInitiated: true });
   } else {
     startPrematchShow();
   }
@@ -2478,7 +2846,11 @@ fetch("/api/player-images")
   })
   .catch(() => {});
 
-fetch("/api/state")
+const _qsInit = new URLSearchParams(location.search);
+const matchChannelParam = (_qsInit.get("match") || "").trim().toLowerCase();
+const API_STATE_URL = matchChannelParam ? `/api/state?match=${encodeURIComponent(matchChannelParam)}` : "/api/state";
+
+fetch(API_STATE_URL)
   .then((r) => (r.ok ? r.json() : null))
   .then((d) => {
     if (d) {
@@ -2520,11 +2892,30 @@ function triggerTossFromPayload(payload) {
 const isTopLevelWindow = window.self === window.top;
 const CROWD_BASE_VOLUME = 0.5;
 const CROWD_DUCK_VOLUME = 0.3;
-let crowdEnabled = false;
+const _crowdParam = _qsInit.get("crowd");
+let crowdEnabled = _crowdParam === "0" ? false : true;
 const commentaryAudioQueue = [];
 let isPlayingCommentary = false;
 
 const crowdBgAudio = isTopLevelWindow ? new Audio("/assets/crowd_bg.mp3") : null;
+function syncCrowdButtonUi() {
+  const btn = document.getElementById("btnToggleCrowd");
+  if (btn) btn.textContent = `Crowd Noise: ${crowdEnabled ? "ON" : "OFF"}`;
+}
+syncCrowdButtonUi();
+
+function setCrowdEnabled(enabled) {
+  crowdEnabled = Boolean(enabled);
+  syncCrowdButtonUi();
+  if (!crowdBgAudio) return;
+  if (crowdEnabled) {
+    crowdBgAudio.volume = isPlayingCommentary ? CROWD_DUCK_VOLUME : CROWD_BASE_VOLUME;
+    crowdBgAudio.play().catch(() => {});
+  } else {
+    crowdBgAudio.pause();
+  }
+}
+
 if (crowdBgAudio) {
   crowdBgAudio.loop = true;
   crowdBgAudio.volume = CROWD_BASE_VOLUME;
@@ -2539,19 +2930,16 @@ if (crowdBgAudio) {
       playNextCommentaryAudio();
     }
   };
-  window.addEventListener("pointerdown", unlockAudio, { once: true });
-  window.addEventListener("keydown", unlockAudio, { once: true });
+  window.addEventListener("pointerdown", unlockAudio);
+  window.addEventListener("keydown", unlockAudio);
 }
 
+document.getElementById("btnToggleCrowd")?.addEventListener("click", () => {
+  setCrowdEnabled(!crowdEnabled);
+});
+
 function toggleCrowdAudio() {
-  if (!crowdBgAudio) return;
-  crowdEnabled = !crowdEnabled;
-  if (crowdEnabled) {
-    crowdBgAudio.volume = isPlayingCommentary ? CROWD_DUCK_VOLUME : CROWD_BASE_VOLUME;
-    crowdBgAudio.play().catch(() => {});
-  } else {
-    crowdBgAudio.pause();
-  }
+  setCrowdEnabled(!crowdEnabled);
 }
 
 let commentaryNextTimer = null;
@@ -2598,7 +2986,9 @@ function playNextCommentaryAudio() {
   const entry = commentaryAudioQueue.shift();
   const url = typeof entry === "string" ? entry : entry?.url;
   const syncedState = typeof entry === "object" ? entry?.state : null;
+  const graphicCue = typeof entry === "object" ? entry?.graphic : null;
   if (!url) {
+    if (graphicCue) applyGraphicCue(graphicCue);
     playNextCommentaryAudio();
     return;
   }
@@ -2621,13 +3011,16 @@ function playNextCommentaryAudio() {
     isPlayingCommentary = false;
     playNextCommentaryAudio();
   };
-  safetyTimer = setTimeout(finish, 30000);
+  safetyTimer = setTimeout(finish, 45000);
   audio.addEventListener("ended", finish);
   audio.addEventListener("error", finish);
   audio.play().then(() => {
     if (syncedState && !previewMode) {
       liveStateCache = syncedState;
       applyState(syncedState);
+    }
+    if (graphicCue && !previewMode) {
+      applyGraphicCue(graphicCue);
     }
   }).catch((err) => {
     if (err && err.name === "NotAllowedError") {
@@ -2641,13 +3034,16 @@ function playNextCommentaryAudio() {
         liveStateCache = syncedState;
         applyState(syncedState);
       }
+      if (graphicCue && !previewMode) {
+        applyGraphicCue(graphicCue);
+      }
       return;
     }
     finish();
   });
 }
 
-function enqueueCommentaryAudio(url, syncedState = null) {
+function enqueueCommentaryAudio(url, syncedState = null, graphicCue = null) {
   if (!isTopLevelWindow || !url) return;
   if (url === lastEnqueuedAudioUrl) return;
   lastEnqueuedAudioUrl = url;
@@ -2656,13 +3052,14 @@ function enqueueCommentaryAudio(url, syncedState = null) {
   preloaded.preload = "auto";
   try { preloaded.load(); } catch (_) {}
   if (commentaryAudioQueue.length >= 2) commentaryAudioQueue.shift();
-  commentaryAudioQueue.push({ url, state: syncedState, audio: preloaded });
+  commentaryAudioQueue.push({ url, state: syncedState, graphic: graphicCue, audio: preloaded });
   playNextCommentaryAudio();
 }
 
 function connectWebSocket() {
   const proto = location.protocol === "https:" ? "wss:" : "ws:";
-  const ws = new WebSocket(`${proto}//${location.host}/ws`);
+  const wsQuery = matchChannelParam ? `?match=${encodeURIComponent(matchChannelParam)}` : "";
+  const ws = new WebSocket(`${proto}//${location.host}/ws${wsQuery}`);
   ws.addEventListener("message", (evt) => {
     try {
       const payload = JSON.parse(evt.data);
@@ -2673,7 +3070,11 @@ function connectWebSocket() {
         return;
       }
       if (payload.type === "commentary") {
-        if (payload.audio_url) enqueueCommentaryAudio(payload.audio_url, payload.state || null);
+        if (payload.audio_url) {
+          enqueueCommentaryAudio(payload.audio_url, payload.state || null, payload.graphic || null);
+        } else if (payload.graphic && isTopLevelWindow && !previewMode) {
+          applyGraphicCue(payload.graphic);
+        }
         return;
       }
       if (payload.type === "event_fx" || payload.type === "fx") {
@@ -2690,6 +3091,10 @@ function connectWebSocket() {
       }
       if (payload.type === "crowd_toggle" || (payload.type === "control" && payload.action === "crowd_toggle")) {
         toggleCrowdAudio();
+        return;
+      }
+      if (payload.type === "crowd_set") {
+        setCrowdEnabled(Boolean(payload.enabled));
         return;
       }
       if (payload.type === "toss_trigger") {
@@ -2942,7 +3347,7 @@ if (_qsPreview.get("preview") === "1" || _qsPreview.get("preview") === "indnz") 
   setInterval(async () => {
     if (Date.now() - lastCommentaryReceivedAt < 12000) return;
     try {
-      const resp = await fetch("/api/state", { cache: "no-store" });
+      const resp = await fetch(API_STATE_URL, { cache: "no-store" });
       if (!resp.ok) return;
       const d = await resp.json();
       if (!d || !d.batting_team) return;
@@ -2977,6 +3382,8 @@ window.addEventListener("message", (ev) => {
   if (ev.data?.type === "prematch_show") {
     if (ev.data.enabled) startPrematchShow();
     else stopPrematchShow({ switchToScoreboard: true });
+  } else if (ev.data?.type === "apply_graphic" && ev.data.graphic) {
+    applyGraphicCue(ev.data.graphic);
   }
 });
 if (autoStartPrematchShow) {

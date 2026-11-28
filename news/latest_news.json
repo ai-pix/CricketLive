@@ -1,16 +1,26 @@
 {
-  "fetched_at": "2026-11-28T17:06:42+00:00",
+  "fetched_at": "2026-11-28T22:37:10+00:00",
   "sources": {
-    "Match Wire": 17,
+    "Match Wire": 10,
     "ESPNcricinfo": 25,
     "BBC Sport": 25,
     "NDTV Cricket": 20,
     "TOI Cricket": 20,
-    "Cricket Wire": 19
+    "Cricket Wire": 13
   },
   "total": 50,
-  "db_added": 1,
+  "db_added": 0,
   "items": [
+    {
+      "title": "PAK-A vs SL-A Final Preview: Shaheens Chase Record 4th Title",
+      "summary": "Tapmad",
+      "source": "Tapmad",
+      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdEViTXRMVExuTFVJbGVRYjNaS0h1TUgtM2NIbFliQTNRSGZXdDhsQ1lHaGlwckxQQ3RzejJlU2NqR0JHUThOQzdWelNUc0F1NUM5MjhqMUZ3WTFaRFdLb2pGNVQ3Y28tQWtjVVFMTU9ramVEZ3pmSXVJaTNiMnAzZG02OG44c1lycW1nT2ZVSGdLdl85cVNJMGZjUnU?oc=5",
+      "image_url": "",
+      "published": "Sat, 28 Nov 2026 18:37:07 GMT",
+      "published_ts": 1795891027.0,
+      "category": "match_news"
+    },
     {
       "title": "SL A vs PAK A Rising Stars 2026 final live in India: TV & stream",
       "summary": "Cricket Winner",
@@ -22,13 +32,13 @@
       "category": "match_news"
     },
     {
-      "title": "Pakistan-A enter Asia Cup Rising Stars final vs SL-A: Hasan, Nawaz star as Shaheens defeat BAN A by 5 wickets",
-      "summary": "Bhaskar English",
-      "source": "Bhaskar English",
-      "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNWUFxS0EzU3gtRWFBM0VCUlZ2dG00aldEcl9IeENhUnBBSWM4T1hzZ0FtVXJfbnkzeWxlSTl4T01CbDhmUHVWT29rM2hGdlFMWmFZM2Q0YmlYVWxIRFpDTHRVVkJfejR5Yzc0LU5OZXM5RVppT09qak1KTnpqQ0RuN3NJQkIxb3NxZUtfeEFwU3FCVVNabFJ2RHJ3UWlVeklKNTRVdXVJb25penIzZkxYSVR4bTZkU3FJTk9xeUI5TG1TcUkxc2wybEhlNlU3NWZEZGNVenZ3SFZ1Wi02TElwNGFjcks5eWJwNUpHTjhLMNIB9AFBVV95cUxQVC0tNXQyOXNLcGliajFOeG9UMHdvTVpBZ0R0Tm56djk0NzduM1J4XzE3WVEwMWlMNXRCX2NQbExtV2ZsclBBNXo2bkNIRHVQbURwZExaLWRZUGNxRW5lVktmM1FtbzhHLU5kZHZ4aUhNd3JyQTNQSThKbHA2dVpIMmdRNk9ET2pqam5Jb2VNN3c5NTAtVXFTaFRwLWxqMTNSaGJwLVpxY2JMTG5KMzBPMjJ3T0hQTU43Z3RUNGZlV2l4ZXJQTlh3MnQ3MTVVZ3N4LU4zUWV0a24zM29YaUlidW1MX0FFRERXS0N5dm9QTnhQalFz?oc=5",
+      "title": "INDU19 339/9 (50) vs PAKU19 337/9 (Mohit Ulva 49(26) Chigurupati Venkata 11(8)) | Pakistan U19 vs India U19, Final, ACC Men's U19 Asia Cup 2026 Live Cricket Stream, live scores, ball-by-ball commentary, highlights, videos, news, and more in USA & Ca",
+      "summary": "Cricbuzz",
+      "source": "Cricbuzz",
+      "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQOTdlZS1jMGJqelhHLUVrTk84U2tMclJHU1hjRVM3aUJhQk4wY3otektPemJfRFNxbGx0MTNUbURTZXdEUkpGbmM0cFhtVWctRnVnUmZTeVVGNWNXM3Exd0NLa2dWT0VyQ0YwMm9fV3JUUEhreVV6OEw3aEc5aTQ5WGZGNThzSVFXVkI2WHFpSXA3Z3RLYjAxajF0bUVKampCVlFz?oc=5",
       "image_url": "",
-      "published": "Fri, 27 Nov 2026 14:33:08 GMT",
-      "published_ts": 1795789988.0,
+      "published": "Sat, 28 Nov 2026 21:31:11 GMT",
+      "published_ts": 1795901471.0,
       "category": "match_news"
     },
     {
@@ -39,16 +49,6 @@
       "image_url": "https://c.ndtvimg.com/2026-11/jvzwzkh32_rishabh-pant_625x300_28_November_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
       "published": "Sat, 28 Nov 2026 19:17:52 +0530",
       "published_ts": 1795873672.0,
-      "category": "match_news"
-    },
-    {
-      "title": "INDU19 339/9 (50) vs PAKU19 337/9 (Mohit Ulva 49(26) Chigurupati Venkata 11(8)) | Pakistan U19 vs India U19, Final, ACC Men's U19 Asia Cup 2026 Live Cricket Stream, live scores, ball-by-ball commentary, highlights, videos, news, and more in USA & Ca",
-      "summary": "Cricbuzz",
-      "source": "Cricbuzz",
-      "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQOTdlZS1jMGJqelhHLUVrTk84U2tMclJHU1hjRVM3aUJhQk4wY3otektPemJfRFNxbGx0MTNUbURTZXdEUkpGbmM0cFhtVWctRnVnUmZTeVVGNWNXM3Exd0NLa2dWT0VyQ0YwMm9fV3JUUEhreVV6OEw3aEc5aTQ5WGZGNThzSVFXVkI2WHFpSXA3Z3RLYjAxajF0bUVKampCVlFz?oc=5",
-      "image_url": "",
-      "published": "Sat, 28 Nov 2026 12:19:25 GMT",
-      "published_ts": 1795868365.0,
       "category": "match_news"
     },
     {
@@ -72,16 +72,6 @@
       "category": "match_news"
     },
     {
-      "title": "Sunil Gavaskar Spots What Mohammed Siraj Is Doing Despite Being Left Out Of India's XI",
-      "summary": "Despite growing calls for his inclusion following India's bowling struggles in the opening Test, Siraj was overlooked once again for the second Test against New Zealand",
-      "source": "NDTV Cricket",
-      "source_url": "https://sports.ndtv.com/new-zealand-vs-india-2026-27/mohammed-siraj-is-always-happy-sunil-gavaskars-ultimate-praise-for-snubbed-star-as-he-carries-drinks-for-india-teammates-during-2nd-test-12388436#publisher=newsstand",
-      "image_url": "https://c.ndtvimg.com/2026-11/v6a28c38_mohammed-siraj-shubman-gill-sunil-gavaskar_625x300_19_November_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-      "published": "Sat, 28 Nov 2026 14:29:42 +0530",
-      "published_ts": 1795856382.0,
-      "category": "match_news"
-    },
-    {
       "title": "Duffy bounces back from one of his 'worst weeks' with New Zealand",
       "summary": "After conceding 201 in 33 overs in Wellington, the New Zealand quick took two wickets on the second day in Christchurch",
       "source": "ESPNcricinfo",
@@ -102,6 +92,16 @@
       "category": "match_news"
     },
     {
+      "title": "Cricket match squads | SLA vs PAKA, Final, ACC Men's Asia Cup Rising Stars 2026",
+      "summary": "Cricbuzz",
+      "source": "Cricbuzz",
+      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbkF1SXA0Mjdjb1NfY2xXWEM1UTF1REU5R2p6XzdLZUFIMlBFYU4yX3RUakpIRG0zdDMyOEN3MlVoUF91NS1ZbndzNkdpcnBDbFBGdVRobk55MHdDQXpmeXE2VkR6RGJmcjIzNXg2bzdZU0FQcTM5OC1VX1RNY19qYnIwREowbmZCRkx0YkxodEtscWZjQ2Nja2JsazhPMjJQVm16Sng5S0l3dw?oc=5",
+      "image_url": "",
+      "published": "Sat, 28 Nov 2026 06:05:26 GMT",
+      "published_ts": 1795845926.0,
+      "category": "match_news"
+    },
+    {
       "title": "Outclassed Australia search for answers to keep series alive",
       "summary": "England have shown why they are the No.1-ranked team over the last two matches and could secure the series in Sydney",
       "source": "ESPNcricinfo",
@@ -119,16 +119,6 @@
       "image_url": "",
       "published": "Sat, 28 Nov 2026 00:45:55 GMT",
       "published_ts": 1795826755.0,
-      "category": "match_news"
-    },
-    {
-      "title": "Cricket match squads | SLA vs PAKA, Final, ACC Men's Asia Cup Rising Stars 2026",
-      "summary": "Cricbuzz",
-      "source": "Cricbuzz",
-      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbkF1SXA0Mjdjb1NfY2xXWEM1UTF1REU5R2p6XzdLZUFIMlBFYU4yX3RUakpIRG0zdDMyOEN3MlVoUF91NS1ZbndzNkdpcnBDbFBGdVRobk55MHdDQXpmeXE2VkR6RGJmcjIzNXg2bzdZU0FQcTM5OC1VX1RNY19qYnIwREowbmZCRkx0YkxodEtscWZjQ2Nja2JsazhPMjJQVm16Sng5S0l3dw?oc=5",
-      "image_url": "",
-      "published": "Fri, 27 Nov 2026 21:08:24 GMT",
-      "published_ts": 1795813704.0,
       "category": "match_news"
     },
     {
@@ -222,13 +212,13 @@
       "category": "match_news"
     },
     {
-      "title": "'Siraj needs help': Ashwin urges India team to show compassion after repeated snubs",
-      "summary": "R Ashwin emphasized the importance of supporting Mohammed Siraj during his recent team exclusions. He believes that Siraj requires emotional understanding and a guiding figure in the dressing room. Ashwin suggested that a sports psychologis",
-      "source": "TOI Cricket",
-      "source_url": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-new-zealand/siraj-needs-help-r-ashwin-urges-india-team-to-show-compassion-after-pacers-repeated-snubs/articleshow/136235497.cms",
-      "image_url": "https://static.toiimg.com/photo/msid-136235513,imgsize-56634.cms",
-      "published": "2026-11-28T04:56:19+05:30",
-      "published_ts": 0.0,
+      "title": "Ex-India Star Decodes Shubman Gill's \"Mental\" Issue After Dismissal In 2nd NZ Test: \"Not Technical\"",
+      "summary": "India captain Shubman Gill departed in the final over before Tea on Day 2 of the second Test against New Zealand.",
+      "source": "NDTV Cricket",
+      "source_url": "https://sports.ndtv.com/new-zealand-vs-india-2026-27/ex-india-star-decodes-shubman-gills-mental-issue-after-dismissal-in-2nd-nz-test-not-technical-12388594#publisher=newsstand",
+      "image_url": "https://c.ndtvimg.com/2026-11/sgcijgvby_shubman-gill-afp_625x300_28_November_26.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720",
+      "published": "Sat, 28 Nov 2026 22:50:25 +0530",
+      "published_ts": 1795886425.0,
       "category": "match_news"
     },
     {
@@ -239,16 +229,6 @@
       "image_url": "http://p.imgci.com/db/PICTURES/CMS/425500/425595.jpg",
       "published": "Sat, 28 Nov 2026 17:01:46 GMT",
       "published_ts": 1795885306.0,
-      "category": "match_news"
-    },
-    {
-      "title": "Match summary: Melbourne Renegades Women v Melbourne Stars Women - ABC News & Headlines – Australian Broadcasting Corporation",
-      "summary": "Latest match report via ABC News & Headlines – Australian Broadcasting Corporation.",
-      "source": "ABC News & Headlines – Australian Broadcasting Corporation",
-      "source_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONkNTcFd6X3YzUDJ4TTVFeDg2S1pLamFxSldnUFUzWDFOeWRlazZQaE02Zkk4UWVXZTZMRFlMZlBVZHlPcUJnWEM5eDE5VEs3OHNMZXpERmpkZXE4S0RCaDhQZzAyUndkSFNXTlI1ZHBjRWRPYjVNWEtUUmN4Q1BxdnV2alVQQQ?oc=5",
-      "image_url": "",
-      "published": "Sat, 28 Nov 2026 15:13:56 GMT",
-      "published_ts": 1795878836.0,
       "category": "match_news"
     },
     {
@@ -412,16 +392,6 @@
       "category": "match_news"
     },
     {
-      "title": "INDW vs ENGW, 11th Match, ICC Womens T20 World Cup Warm-up Matches 2026 - Commentary",
-      "summary": "Cricbuzz",
-      "source": "Cricbuzz",
-      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOdFp4OEYtNHFLUkYtWExSSmJhclhXOW0wSzlYaG13TVhpaDloNjhpOXZtR01sVHFhdVdqRnYzRUNJcUg2NV9jMUp0eTVQTDdvZ2R2UkNHNDBwWnJ4VnZWNllJNHJqcUVDNGZMRmtBVXEwRVFKYzNmQ2hqbHhJU0FIUHRmZWFPU0lPQlRmWGRlcURKWGNwLXpKTFRIUTB6RjNBQVQxSmFLOVM4OG53dnFpaUtzY3JRbXk1dXhYa3NB?oc=5",
-      "image_url": "",
-      "published": "Sat, 28 Nov 2026 11:39:18 GMT",
-      "published_ts": 1795865958.0,
-      "category": "match_news"
-    },
-    {
       "title": "India Coach Makes Strong Remark After Jasprit Bumrah Goes Wicketless In 2nd NZ Test",
       "summary": "India's spin-bowling coach Sairaj Bahutule backed pace spearhead Jasprit Bumrah after a wicketless outing in the first innings of the Christchurch Test.",
       "source": "NDTV Cricket",
@@ -482,26 +452,6 @@
       "category": "match_news"
     },
     {
-      "title": "United Arab Emirates Women Cricket Team matches, scorecards, news and statistics",
-      "summary": "Cricbuzz",
-      "source": "Cricbuzz",
-      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNeXgzOE03eF9tc0h4b01kWjhUV3QzRHlzNnI1U09fdlFlaHplNThRM3dCaXRWM2NlX0pDcE05RG1OQUdoREdhS0VmNEVDM0dKRHFSYXhUVjRVOTZUYTdOeF9NY2VhMWlwS2RFQktwVkozM2xOMlVhT2FucGd2cW1CbS1B?oc=5",
-      "image_url": "",
-      "published": "Sat, 28 Nov 2026 09:16:04 GMT",
-      "published_ts": 1795857364.0,
-      "category": "match_news"
-    },
-    {
-      "title": "Aakash Tigers MWS Cricket Team matches, scorecards, news and statistics",
-      "summary": "Cricbuzz",
-      "source": "Cricbuzz",
-      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9INGw5TklMWXBCT2ZwYWgwYmctNkRiRnVFZ1YweHcyejhoN2ZsMlRqd0JjQk5hcmpWYzgxa3A4OG9yNURrU1ROWHVMa2FNeldHZ0d3eXlGa2I2R3FMQTBQUlNfLTAzcDh3ZlpiTVNRUTRCM1ZxZUE?oc=5",
-      "image_url": "",
-      "published": "Sat, 28 Nov 2026 07:31:12 GMT",
-      "published_ts": 1795851072.0,
-      "category": "match_news"
-    },
-    {
       "title": "Kemp helps Perth Scorchers lock in top two finish",
       "summary": "Scorchers still have a chance of finishing top, and hosting the grand final, if Sydney Sixers lose their final game",
       "source": "ESPNcricinfo",
@@ -509,6 +459,56 @@
       "image_url": "http://p.imgci.com/db/PICTURES/CMS/425400/425471.jpg",
       "published": "Sat, 28 Nov 2026 06:27:49 GMT",
       "published_ts": 1795847269.0,
+      "category": "match_news"
+    },
+    {
+      "title": "Clayton reveals Labuschagne backing amid Test switch",
+      "summary": "The left hander is set to bat at either No. 3 or No. 4 in the first Test in Perth after being rewarded for consistent Sheffield Shield returns",
+      "source": "ESPNcricinfo",
+      "source_url": "https://www.cricinfo.com/ci/content/story/1564510.html?ex_cid=OTC-RSS",
+      "image_url": "http://p.imgci.com/db/PICTURES/CMS/425100/425108.jpg",
+      "published": "Sat, 28 Nov 2026 03:58:57 GMT",
+      "published_ts": 1795838337.0,
+      "category": "match_news"
+    },
+    {
+      "title": "Sri Lanka A Cricket Team matches, scorecards, news and statistics",
+      "summary": "Cricbuzz",
+      "source": "Cricbuzz",
+      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE41WTZ1UjF0UURNZnM2T2N4ck9fQ19HTC1uMV84Q2lIYTdKYXNQUzBza0xQdWxUNGNoZkhMSDJ3Q21WN3FsR1dpMXgzSERUM3hGQk5tWk12Y1NlVzk5NmpNSVdSS2V2UVhETHNVSnl3?oc=5",
+      "image_url": "",
+      "published": "Sat, 28 Nov 2026 03:17:09 GMT",
+      "published_ts": 1795835829.0,
+      "category": "match_news"
+    },
+    {
+      "title": "O'Rourke returns to New Zealand Test squad for Australia tour",
+      "summary": "Tom Latham, the New Zealand captain, is set to play his 100th Test at the MCG",
+      "source": "ESPNcricinfo",
+      "source_url": "https://www.cricinfo.com/ci/content/story/1564489.html?ex_cid=OTC-RSS",
+      "image_url": "http://p.imgci.com/db/PICTURES/CMS/417800/417893.jpg",
+      "published": "Sat, 28 Nov 2026 01:32:25 GMT",
+      "published_ts": 1795829545.0,
+      "category": "match_news"
+    },
+    {
+      "title": "Sixers beat Thunder in Sydney derby - WBBL scorecard",
+      "summary": "Latest scorecard from the Women's Big Bash League match between Sydney Thunder and Sydney Sixers at Sydney's Drummoyne Oval.",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/cricket/scorecard/e-242452?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5089/live/992572d0-e70f-11f1-99b6-a35a62fa4264.png",
+      "published": "Sat, 28 Nov 2026 00:00:00 GMT",
+      "published_ts": 1795824000.0,
+      "category": "match_news"
+    },
+    {
+      "title": "Renegades into finals after beating Stars - WBBL scorecard",
+      "summary": "Latest scorecard from the Women's Big Bash League match between Melbourne Renegades and Melbourne Stars at Melbourne's Junction Oval.",
+      "source": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/cricket/scorecard/e-242451?at_medium=RSS&at_campaign=rss",
+      "image_url": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9613/live/58a99330-e70f-11f1-a094-5fdc692f3e33.png",
+      "published": "Sat, 28 Nov 2026 00:00:00 GMT",
+      "published_ts": 1795824000.0,
       "category": "match_news"
     }
   ]

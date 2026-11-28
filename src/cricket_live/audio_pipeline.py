@@ -16,6 +16,8 @@ from .commentary_director import (
     build_live_ball_turns_async,
     build_next_segment,
     build_next_segment_async,
+    normalize_hindi_numbers,
+    resolve_graphic_cue,
 )
 from .llm_director import is_llm_configured
 from .models import ScoreboardState
@@ -45,15 +47,18 @@ class CommentaryPipeline:
         is_demo_running: Callable[[], bool],
         broadcast_json: Callable[[dict], Awaitable[None]],
         register_clip: Callable[[bytes], str],
+        channel_key: str = "default",
     ) -> None:
         self._get_state = get_state
         self._has_clients = has_clients
         self._is_demo_running = is_demo_running
         self._broadcast_json = broadcast_json
         self._register_clip = register_clip
+        self._channel_key = channel_key
 
         self.deck = NoRepeatDeck()
         self.paused = False
+        self._force_prematch_start = True
 
         self._priority_events: list[tuple[ScoreboardState | None, ScoreboardState]] = []
         self._priority_turns: list[DirectedTurn] = []
@@ -66,12 +71,14 @@ class CommentaryPipeline:
         self._seen_crex_raws: set[str] = set()
 
         self._recent_transcript: list[dict] = []
+        self._recent_angles: list[str] = []
         self._total_spoken = 0
         self._ai_segments = 0
         self._fallback_segments = 0
         self._current_tag = "idle"
         self._current_speaker = "none"
         self._current_slide = "/"
+        self._current_graphic: dict[str, object] | None = None
 
     def queue_milestone_turn(self, text: str) -> None:
         """Queue a milestone call through the single Expert pipeline without overlapping."""
@@ -95,10 +102,26 @@ class CommentaryPipeline:
         self.paused = False
         self._interrupt_event.clear()
         self._current_tag = "active"
-        _log_line("ENGINE", "Commentary resumed")
+        _log_line("ENGINE", f"[{self._channel_key}] Commentary resumed")
+
+    def reset_to_prematch_start(self) -> None:
+        """Reset commentary memory so the next spoken segment starts fresh from the pre-match intro."""
+        self._priority_events.clear()
+        self._priority_turns.clear()
+        self._major_interrupt_pending = False
+        self._active_turns.clear()
+        self._recent_transcript.clear()
+        self._recent_angles.clear()
+        self._total_spoken = 0
+        self._last_spoken_ball_id = ""
+        self.deck = NoRepeatDeck()
+        self._force_prematch_start = True
+        self._interrupt_event.set()
+        _log_line("ENGINE", f"[{self._channel_key}] Commentary reset to pre-match start")
 
     def get_status(self) -> dict:
         return {
+            "channel": self._channel_key,
             "paused": self.paused,
             "llm_enabled": is_llm_configured(),
             "match_status": self._get_state().match_status,
@@ -174,13 +197,14 @@ class CommentaryPipeline:
     async def _synthesize_turn(self, turn: DirectedTurn) -> tuple[str | None, float]:
         speaker, text, tag = turn
         speaker = "expert"
+        spoken_text = normalize_hindi_numbers(text)
         if tag in ("live_wicket", "live_wicket_analysis", "live_six", "live_six_analysis", "live_four", "live_four_analysis"):
             mood = "excited"
         elif tag in ("live_dot", "live_run", "live_crex_ball"):
             mood = "calm"
         else:
             mood = "conversational"
-        audio_bytes = await synthesize_fish_audio(text, speaker=speaker, mood=mood)
+        audio_bytes = await synthesize_fish_audio(spoken_text, speaker=speaker, mood=mood)
         if audio_bytes:
             url = self._register_clip(audio_bytes)
             dur = await get_mp3_duration_sec(audio_bytes)
@@ -195,6 +219,7 @@ class CommentaryPipeline:
         *,
         interruptible: bool = True,
         slide_url: str | None = None,
+        graphic_cue: dict[str, object] | None = None,
         sync_state: ScoreboardState | None = None,
     ) -> tuple[bool, asyncio.Task | None]:
         """Broadcast slide (synced to speech start) + turn audio, and prefetch next turn concurrently."""
@@ -230,6 +255,7 @@ class CommentaryPipeline:
             "tag": tag,
             "audio_url": audio_url,
             "slide_url": slide_url or "",
+            "graphic": graphic_cue or {"view": "scoreboard"},
         }
         if sync_state is not None:
             payload["state"] = sync_state.model_dump()
@@ -280,8 +306,61 @@ class CommentaryPipeline:
         def _spawn_ai_prefetch() -> asyncio.Task:
             recent_texts = [r["text"] for r in self._recent_transcript[-12:]]
             return asyncio.create_task(
-                build_next_segment_async(self._get_state(), self.deck, recent_texts)
+                build_next_segment_async(
+                    self._get_state(),
+                    self.deck,
+                    recent_texts,
+                    recent_angles=self._recent_angles[-8:],
+                )
             )
+
+        def _record_seg_angle(seg_turns: list[DirectedTurn]) -> None:
+            if seg_turns:
+                tag = seg_turns[0][2]
+                self._recent_angles.append(tag)
+                if len(self._recent_angles) > 16:
+                    self._recent_angles.pop(0)
+                self._current_graphic = resolve_graphic_cue(tag, self._get_state(), self.deck)
+            else:
+                self._current_graphic = {"view": "scoreboard"}
+
+        async def _consume_ai_or_fallback(
+            task: asyncio.Task | None,
+            st_snap: ScoreboardState,
+            recent_texts: list[str],
+            *,
+            wait_sec: float = 8.0,
+        ) -> tuple[list[DirectedTurn], str, asyncio.Task | None]:
+            if task is None and is_llm_configured():
+                task = _spawn_ai_prefetch()
+            if task is not None:
+                if not task.done() and wait_sec > 0:
+                    try:
+                        int_wait = asyncio.create_task(self._interrupt_event.wait())
+                        done, _ = await asyncio.wait(
+                            {task, int_wait},
+                            timeout=wait_sec,
+                            return_when=asyncio.FIRST_COMPLETED,
+                        )
+                        if not int_wait.done():
+                            int_wait.cancel()
+                        else:
+                            # Interrupted by live ball / pause — let main loop handle it
+                            return ([], "/", task)
+                    except Exception:
+                        pass
+                if task.done():
+                    try:
+                        ai_seg, ai_url = task.result()
+                        if ai_seg:
+                            return (ai_seg, ai_url, None)
+                    except Exception:
+                        pass
+                    task = None
+            fb_seg, fb_url = build_next_segment(
+                st_snap, self.deck, recent_lines=recent_texts, return_slide=True
+            )
+            return (fb_seg, fb_url, task)
 
         while True:
             try:
@@ -359,6 +438,7 @@ class CommentaryPipeline:
                                 prepared=prepared_next,
                                 lookahead_turn=look,
                                 interruptible=not is_major_call,
+                                graphic_cue={"view": "scoreboard"},
                                 sync_state=curr_sync if idx == 0 else None,
                             )
                             if not completed:
@@ -367,26 +447,44 @@ class CommentaryPipeline:
                             prepared_next = await nt if nt is not None else None
                     continue
 
-                # 2. Load next segment without blocking on slow LLM calls so audio never goes silent
+                # 2. Load next segment (preferring LLM 3-turn batch with brief wait before static fallback)
                 if not self._active_turns:
                     self._interrupt_event.clear()
                     st = self._get_state()
 
                     recent_texts = [r["text"] for r in self._recent_transcript[-14:]]
                     spotlight_url = "/"
-                    if ai_seg_task is not None and ai_seg_task.done():
-                        try:
-                            seg, spotlight_url = ai_seg_task.result()
-                        except Exception:
+                    is_prematch_or_stumps = (
+                        st.match_status == "prematch"
+                        or "stumps" in (st.callout or "").lower()
+                    )
+                    if self._force_prematch_start:
+                        self._force_prematch_start = False
+                        if is_prematch_or_stumps:
+                            seg, spotlight_url = build_next_segment(
+                                st,
+                                self.deck,
+                                forced_topic="prematch_start",
+                                recent_lines=recent_texts,
+                                return_slide=True,
+                            )
+                        else:
                             seg, spotlight_url = build_next_segment(st, self.deck, recent_lines=recent_texts, return_slide=True)
-                        ai_seg_task = None
                     else:
-                        seg, spotlight_url = build_next_segment(st, self.deck, recent_lines=recent_texts, return_slide=True)
+                        seg, spotlight_url, ai_seg_task = await _consume_ai_or_fallback(
+                            ai_seg_task,
+                            st,
+                            recent_texts,
+                            wait_sec=10.0 if is_prematch_or_stumps else 4.0,
+                        )
+                        if not seg and self._interrupt_event.is_set():
+                            continue
 
                     if seg and seg[0][2].startswith("ai:"):
                         self._ai_segments += 1
                     else:
                         self._fallback_segments += 1
+                    _record_seg_angle(seg)
                     self._active_turns = list(seg)
                     next_slide_for_queue = spotlight_url or "/"
 
@@ -399,28 +497,31 @@ class CommentaryPipeline:
                     current_turn = self._active_turns.pop(0)
                     slide_to_show = next_slide_for_queue
                     next_slide_for_queue = None
+                    graphic_to_show = self._current_graphic or resolve_graphic_cue(
+                        current_turn[2], self._get_state(), self.deck
+                    )
 
                     if not self._active_turns:
-                        if ai_seg_task is not None and ai_seg_task.done():
-                            try:
-                                seg, next_url = ai_seg_task.result()
-                                ai_seg_task = None
-                                if seg and seg[0][2].startswith("ai:"):
-                                    self._ai_segments += 1
-                                else:
-                                    self._fallback_segments += 1
-                                self._active_turns.extend(seg)
-                                next_slide_for_queue = next_url
-                            except Exception:
-                                ai_seg_task = None
-                        if not self._active_turns:
-                            # Ensure lookahead is NEVER None so Fish Audio TTS pre-synthesizes during playback
-                            recent_texts = [r["text"] for r in self._recent_transcript[-14:]]
-                            fallback_seg, next_url = build_next_segment(self._get_state(), self.deck, recent_lines=recent_texts, return_slide=True)
-                            if fallback_seg:
+                        st_now = self._get_state()
+                        is_pre_now = (
+                            st_now.match_status == "prematch"
+                            or "stumps" in (st_now.callout or "").lower()
+                        )
+                        recent_texts = [r["text"] for r in self._recent_transcript[-14:]]
+                        next_seg, next_url, ai_seg_task = await _consume_ai_or_fallback(
+                            ai_seg_task,
+                            st_now,
+                            recent_texts,
+                            wait_sec=6.0 if is_pre_now else 2.5,
+                        )
+                        if next_seg:
+                            if next_seg[0][2].startswith("ai:"):
+                                self._ai_segments += 1
+                            else:
                                 self._fallback_segments += 1
-                                self._active_turns.extend(fallback_seg)
-                                next_slide_for_queue = next_url
+                            _record_seg_angle(next_seg)
+                            self._active_turns.extend(next_seg)
+                            next_slide_for_queue = next_url
 
                     lookahead = self._active_turns[0] if self._active_turns else None
                     completed, next_task = await self._deliver_turn(
@@ -429,6 +530,7 @@ class CommentaryPipeline:
                         lookahead_turn=lookahead,
                         interruptible=True,
                         slide_url=slide_to_show,
+                        graphic_cue=graphic_to_show,
                     )
                     if not completed:
                         prepared_next = None

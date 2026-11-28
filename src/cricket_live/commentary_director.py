@@ -230,6 +230,10 @@ def build_live_ball_turns(
     fresh_crex = bool(crex_hindi and ((ball_id and ball_id != last_spoken_ball_id) or (not ball_id and crex_hindi[:80] != last_spoken_ball_id)))
     crex_key = ball_id or (crex_hindi[:80] if crex_hindi else "")
 
+    striker = _spoken_player(curr.striker.name)
+    non_striker = _spoken_player(curr.non_striker.name)
+    bowler = _spoken_player(curr.bowler.name)
+
     # 1. WICKET — Accordion escalation + multi-sentence Expert tactical analysis
     if wicket_fell or (overs_changed and last_ball == "W"):
         if fresh_crex:
@@ -703,6 +707,101 @@ def pick_spotlight_slide(tag: str, state: ScoreboardState, deck: NoRepeatDeck) -
     return "/"
 
 
+def resolve_graphic_cue(
+    tag: str,
+    state: ScoreboardState,
+    deck: NoRepeatDeck,
+) -> dict[str, object]:
+    """Return the exact UI v2 graphic/modal cue synchronized to a commentary turn's tag."""
+    t = (tag or "").strip().lower()
+    if t.startswith("live_"):
+        return {"view": "scoreboard"}
+
+    is_pre_or_stumps = _is_prematch_or_stumps(state)
+
+    if t in (
+        "prematch:start",
+        "prematch:overview",
+        "ai:prematch_overview",
+        "ai:final_preview",
+        "prematch:final_preview",
+        "ai:stream_schedule_tomorrow",
+        "prematch:stream_schedule_tomorrow",
+        "ai:countdown_and_opening_over",
+        "ai:fan_poll_and_chat_hook",
+        "ai:news_desk_update",
+        "ai:rivalry_and_form",
+        "ai:h2h_rivalry",
+        "ai:fan_poll_prediction",
+        "ai:road_to_final_pak",
+        "ai:road_to_final_sl",
+        "seg_form",
+        "seg_news",
+        "seg_story",
+    ):
+        return {"view": "prematch"}
+
+    if t in ("ai:captain_chess", "ai:captain_duel", "prematch:captain_duel"):
+        return {"view": "toss"}
+
+    if any(k in t for k in ("pitch", "doha_pitch_dna")):
+        return {"view": "pitch"}
+
+    if any(k in t for k in ("weather", "doha_weather_dew")):
+        return {"view": "weather"}
+
+    if any(
+        k in t
+        for k in (
+            "session_blueprint",
+            "innings_turning_points",
+            "wtc_or_standings",
+            "powerplay_blueprint",
+            "death_overs_x_factor",
+            "seg_situation",
+            "seg_points",
+            "seg_matchup",
+        )
+    ):
+        has_card = bool(state.runs > 0 or state.batters_list or state.bowlers_list)
+        return {"view": "scorecard"} if has_card else {"view": "prematch"}
+
+    if any(k in t for k in ("squad_bench_and_xi", "playing_squads")):
+        side = str(deck.pick("graphic_xi_side", ["batting", "bowling"]))
+        return {"view": "xi", "side": side}
+
+    if t.startswith("ai:batter_spotlight:"):
+        slug = t.split("ai:batter_spotlight:", 1)[1].replace("_", " ").strip()
+        cand = next(
+            (b.name for b in state.batters_list if slug in b.name.lower()),
+            state.striker.name or slug.upper(),
+        )
+        return {"view": "player", "player": cand, "team_side": "batting", "role": "BATTER"}
+
+    if t.startswith("ai:bowler_threat:"):
+        slug = t.split("ai:bowler_threat:", 1)[1].replace("_", " ").strip()
+        cand = next(
+            (bw.name for bw in state.bowlers_list if slug in bw.name.lower()),
+            state.bowler.name or slug.upper(),
+        )
+        return {"view": "player", "player": cand, "team_side": "bowling", "role": "BOWLER"}
+
+    spotlight_players = {
+        "player_spotlight_moqim": ("SUFYAN MOQIM", "BOWLER"),
+        "player_spotlight_nawaz": ("HASAN NAWAZ", "BATTER"),
+        "player_spotlight_rathnayake": ("PAVAN RATHNAYAKE", "CAPTAIN • BATTER"),
+        "player_spotlight_viyaskanth": ("VIJAYAKANTH VIYASKANTH", "BOWLER"),
+    }
+    for key, (pname, prole) in spotlight_players.items():
+        if key in t:
+            return {"view": "player", "player": pname, "role": prole}
+
+    if "craft" in t or "seg_rule" in t:
+        return {"view": "scoreboard"}
+
+    return {"view": "prematch" if is_pre_or_stumps else "scoreboard"}
+
+
 def _choose_phase_topic(state: ScoreboardState, deck: NoRepeatDeck) -> str:
     ctx = analyze_context(None, state)
     topics = ["situation", "matchup", "pitch_weather", "points_series", "form_h2h_poll", "rules_craft"]
@@ -715,26 +814,211 @@ def _choose_phase_topic(state: ScoreboardState, deck: NoRepeatDeck) -> str:
     return str(deck.pick("segment_topic", weighted))
 
 
+def _is_doha_final_match(state: ScoreboardState) -> bool:
+    meta = f"{state.batting_team} {state.bowling_team} {state.series_name} {state.venue}".lower()
+    return ("pak" in meta and "sl" in meta) or "doha" in meta
+
+
+def _is_prematch_or_stumps(state: ScoreboardState) -> bool:
+    return state.match_status == "prematch" or "stumps" in (state.callout or "").lower()
+
+
+PREMATCH_ANGLE_CATALOG: list[tuple[str, str]] = [
+    (
+        "session_blueprint",
+        "Break down the tactical blueprint for the upcoming opening session / first 10 overs — survival vs scoring rate, target milestones, and how the batting side must handle the opening burst without repeating weather or full score.",
+    ),
+    (
+        "batter_spotlight",
+        "Spotlight ONE specific featured batter from the lineup/crease — analyze their innings role, boundary-vs-rotation ratio, strengths, and the biggest threat they face next.",
+    ),
+    (
+        "bowler_threat",
+        "Spotlight ONE specific key bowler — analyze their spell figures, release/seam/spin weapon, and the exact plan they will use against the batters.",
+    ),
+    (
+        "innings_turning_points",
+        "Revisit how the match unfolded through fall_of_wickets and first_innings momentum shifts — which key dismissals or partnerships swung the game so far.",
+    ),
+    (
+        "captain_chess",
+        "Analyze the captain-vs-captain tactical chess match — bowling changes, field placements, follow-on/declaration or chase pacing, and toss impact.",
+    ),
+    (
+        "pitch_surface_dna",
+        "Focus ONLY on the venue pitch DNA from venue_stats (pace_pct vs spin_pct, avg_1st, avg_2nd, highest/lowest totals) — do NOT recite current match weather or full scorecard.",
+    ),
+    (
+        "weather_and_conditions",
+        "Focus ONLY on venue weather and atmospheric conditions (temperature, humidity, overcast/dew/wind) and how they affect ball movement, grip, and batting comfort.",
+    ),
+    (
+        "wtc_or_standings",
+        "Focus on tournament/WTC points table PCT math and series_leaders — what a win, draw, or loss changes in the standings.",
+    ),
+    (
+        "rivalry_and_form",
+        "Explore head_to_head, recent_h2h, and recent 5-match team_form streaks — momentum, confidence, and psychological edge.",
+    ),
+    (
+        "squad_bench_and_xi",
+        "Discuss the Playing XI combination (batting_xi and bowling_xi) — batting depth, all-rounder balance, wicketkeeper role, and bowling variety.",
+    ),
+    (
+        "news_desk_update",
+        "Translate and weave external_cricket_news_to_translate_in_hindi naturally into pre-match studio conversation, then tie the mood back to today's contest.",
+    ),
+    (
+        "fan_poll_and_chat_hook",
+        "Spotlight fan_poll percentages and quiz_prompt analytically — explain why fans are split between the two teams and what could swing the contest, without begging viewers to vote or type in chat.",
+    ),
+    (
+        "cricket_craft_masterclass",
+        "Deliver a crisp cricket craft / biomechanics insight tailored to this match's format and conditions (using story_seed_to_retell_naturally if present), tied directly to players in this match.",
+    ),
+    (
+        "countdown_and_opening_over",
+        "Build tension around time_until_start_note — paint the scene inside the dressing rooms, warm-ups, and what will happen in the very first over when play begins without any sign-off.",
+    ),
+]
+
+
+def _pick_news_for_state(state: ScoreboardState, deck: NoRepeatDeck) -> dict | None:
+    pool: list[dict] = []
+    for item in (state.latest_news or []):
+        if isinstance(item, dict) and item.get("title"):
+            pool.append(item)
+    if not pool:
+        pool = get_news_items(limit=15)
+    if not pool:
+        return None
+    picked = deck.pick("prematch_news_pool", pool)
+    return picked if isinstance(picked, dict) else None
+
+
+def _build_prematch_angle_plan(
+    state: ScoreboardState,
+    deck: NoRepeatDeck,
+    *,
+    is_doha_final: bool,
+) -> tuple[str, str, str, dict[str, str], dict | None, dict | None]:
+    """Select a diverse, non-repeating pre-match angle + optional slide, news, or story."""
+    spotlight_url = "/"
+    slide_meta: dict[str, str] = {
+        "url": "/",
+        "description": "Pre-Match Show & Buildup (Countdown, Pitch, Weather, Scorecard, Playing XI)",
+    }
+    news_item: dict | None = None
+    story_item: dict | None = None
+
+    if is_doha_final and state.match_status == "prematch":
+        doha_angles = [
+            "doha_slide_spotlight",
+            "doha_slide_spotlight",
+            "doha_slide_spotlight",
+            "news_desk_update",
+            "fan_poll_and_chat_hook",
+            "captain_chess",
+            "squad_bench_and_xi",
+            "wtc_or_standings",
+            "rivalry_and_form",
+            "countdown_and_opening_over",
+        ]
+        chosen_mode = str(deck.pick("doha_angle_mix", doha_angles))
+        if chosen_mode == "doha_slide_spotlight":
+            picked_slide = _pick_prematch_slide(deck)
+            topic = str(picked_slide["topic"])
+            spotlight_url = str(picked_slide["url"])
+            slide_meta = {
+                "url": spotlight_url,
+                "title": str(picked_slide["title"]),
+                "description": str(picked_slide["description"]),
+            }
+            instruction = (
+                f"Focus strictly on the slide '{picked_slide['title']}': {picked_slide['description']}. "
+                f"Highlight its featured players and stats without repeating generic match boilerplate."
+            )
+            return (topic, instruction, spotlight_url, slide_meta, None, None)
+
+    eligible: list[tuple[str, str]] = []
+    has_innings_progress = bool(
+        state.runs > 0 or state.fall_of_wickets or (state.first_innings or {}).get("score")
+    )
+    for angle_key, base_inst in PREMATCH_ANGLE_CATALOG:
+        if angle_key == "innings_turning_points" and not has_innings_progress:
+            continue
+        eligible.append((angle_key, base_inst))
+
+    angle_key, angle_inst = deck.pick("prematch_angle_catalog", eligible)
+
+    if angle_key == "batter_spotlight":
+        cand_batters = [b.name for b in state.batters_list if b.name] or [
+            n for n in (state.batting_xi or [])[:5]
+        ]
+        if state.striker.name and state.striker.name not in cand_batters:
+            cand_batters.insert(0, state.striker.name)
+        if state.non_striker.name and state.non_striker.name not in cand_batters:
+            cand_batters.insert(1, state.non_striker.name)
+        chosen_bat = deck.pick("prematch_spotlight_batter", cand_batters) if cand_batters else state.striker.name
+        angle_inst = f"Spotlight batter '{chosen_bat}' specifically: analyze their form, role in this innings, scoring pattern, and matchup ahead."
+        angle_key = f"batter_spotlight:{str(chosen_bat).lower().replace(' ', '_')[:20]}"
+    elif angle_key == "bowler_threat":
+        cand_bowlers = [bw.name for bw in state.bowlers_list if bw.name] or [
+            n for n in (state.bowling_xi or [])[-5:]
+        ]
+        if state.bowler.name and state.bowler.name not in cand_bowlers:
+            cand_bowlers.insert(0, state.bowler.name)
+        chosen_bowl = deck.pick("prematch_spotlight_bowler", cand_bowlers) if cand_bowlers else state.bowler.name
+        angle_inst = f"Spotlight bowler '{chosen_bowl}' specifically: analyze their spell figures, bowling strengths, and tactical plan against the batters."
+        angle_key = f"bowler_threat:{str(chosen_bowl).lower().replace(' ', '_')[:20]}"
+    elif angle_key == "news_desk_update":
+        news_item = _pick_news_for_state(state, deck)
+        if not news_item:
+            angle_key = "countdown_and_opening_over"
+            angle_inst = PREMATCH_ANGLE_CATALOG[-1][1]
+    elif angle_key == "cricket_craft_masterclass":
+        stories = [
+            s
+            for s in get_all_stories()
+            if (s.get("match_context") or "general") == "general"
+            or ((s.get("match_context") or "").lower() in (state.series_name or "").lower())
+        ]
+        if stories:
+            picked_story = deck.pick("prematch_story_seed", stories)
+            if isinstance(picked_story, dict):
+                story_item = picked_story
+
+    return (angle_key, angle_inst, spotlight_url, slide_meta, news_item, story_item)
+
+
 async def build_next_segment_async(
     state: ScoreboardState,
     deck: NoRepeatDeck,
     recent_lines: list[str] | None = None,
+    recent_angles: list[str] | None = None,
 ) -> tuple[list[DirectedTurn], str]:
     """Generate next segment + matching spotlight slide URL using Nemotron Ultra when configured."""
     is_prematch = state.match_status == "prematch"
+    is_stumps = "stumps" in (state.callout or "").lower()
     is_break_or_done = state.match_status in ("innings_break", "completed")
+    is_doha = _is_doha_final_match(state)
     slide_meta: dict[str, str] | None = None
     picked_slide: dict[str, object] | None = None
+    news_item: dict | None = None
+    story_item: dict | None = None
+    angle_inst = ""
 
-    if is_prematch:
-        picked_slide = _pick_prematch_slide(deck)
-        topic = str(picked_slide["topic"])
-        spotlight_url = str(picked_slide["url"])
-        slide_meta = {
-            "url": spotlight_url,
-            "title": str(picked_slide["title"]),
-            "description": str(picked_slide["description"]),
-        }
+    if is_prematch or is_stumps:
+        topic, angle_inst, spotlight_url, slide_meta, news_item, story_item = _build_prematch_angle_plan(
+            state,
+            deck,
+            is_doha_final=is_doha,
+        )
+        if is_doha and spotlight_url != "/":
+            picked_slide = next(
+                (item for item in PREMATCH_SLIDE_CATALOG if str(item.get("url")) == spotlight_url),
+                None,
+            )
     elif is_break_or_done:
         topic = _choose_phase_topic(state, deck)
         spotlight_url = "/"
@@ -749,8 +1033,12 @@ async def build_next_segment_async(
             state=state,
             topic_hint=topic,
             recent_lines=recent_lines or [],
+            news_cursor_item=news_item,
+            story_item=story_item,
             slide_on_screen=slide_meta,
-            timeout_sec=40.0 if (is_break_or_done or is_prematch) else 25.0,
+            timeout_sec=40.0 if (is_break_or_done or is_prematch or is_stumps) else 25.0,
+            angle_instruction=angle_inst,
+            covered_angles=recent_angles or [],
         )
         if llm_turns:
             return (llm_turns, spotlight_url)
@@ -794,6 +1082,121 @@ _HINDI_TEAM_NAMES: dict[str, str] = {
 }
 
 
+_HINDI_PLAYER_NAMES: dict[str, str] = {
+    "YASHASVI JAISWAL": "यशस्वी जायसवाल",
+    "Y JAISWAL": "यशस्वी जायसवाल",
+    "KL RAHUL": "के एल राहुल",
+    "K RAHUL": "के एल राहुल",
+    "DEVDUTT PADIKKAL": "देवदत्त पडिक्कल",
+    "D PADIKKAL": "देवदत्त पडिक्कल",
+    "SHUBMAN GILL": "शुभमन गिल",
+    "S GILL": "शुभमन गिल",
+    "RISHABH PANT": "ऋषभ पंत",
+    "R PANT": "ऋषभ पंत",
+    "DHRUV JUREL": "ध्रुव जुरेल",
+    "D JUREL": "ध्रुव जुरेल",
+    "WASHINGTON SUNDAR": "वॉशिंगटन सुंदर",
+    "W SUNDAR": "वॉशिंगटन सुंदर",
+    "ANSHUL KAMBOJ": "अंशुल कम्बोज",
+    "A KAMBOJ": "अंशुल कम्बोज",
+    "JASPRIT BUMRAH": "जसप्रीत बुमराह",
+    "J BUMRAH": "जसप्रीत बुमराह",
+    "AKASH DEEP": "आकाश दीप",
+    "A DEEP": "आकाश दीप",
+    "GURNOOR BRAR": "गुरनूर बराड़",
+    "G BRAR": "गुरनूर बराड़",
+    "TOM LATHAM": "टॉम लैथम",
+    "T LATHAM": "टॉम लैथम",
+    "DEVON CONWAY": "डेवोन कॉनवे",
+    "D CONWAY": "डेवोन कॉनवे",
+    "HENRY NICHOLLS": "हेनरी निकोल्स",
+    "H NICHOLLS": "हेनरी निकोल्स",
+    "RACHIN RAVINDRA": "रचिन रवींद्र",
+    "R RAVINDRA": "रचिन रवींद्र",
+    "DARYL MITCHELL": "डैरिल मिचेल",
+    "D MITCHELL": "डैरिल मिचेल",
+    "TOM BLUNDELL": "टॉम ब्लंडेल",
+    "T BLUNDELL": "टॉम ब्लंडेल",
+    "GLENN PHILLIPS": "ग्लेन फ़िलिप्स",
+    "G PHILLIPS": "ग्लेन फ़िलिप्स",
+    "NATHAN SMITH": "नाथन स्मिथ",
+    "N SMITH": "नाथन स्मिथ",
+    "KYLE JAMIESON": "काइल जेमीसन",
+    "K JAMIESON": "काइल जेमीसन",
+    "MATT HENRY": "मैट हेनरी",
+    "M HENRY": "मैट हेनरी",
+    "JACOB DUFFY": "जैकब डफ़ी",
+    "J DUFFY": "जैकब डफ़ी",
+    "ABDUL SAMAD": "अब्दुल समद",
+    "A SAMAD": "अब्दुल समद",
+    "HASAN NAWAZ": "हसन नवाज़",
+    "H NAWAZ": "हसन नवाज़",
+    "ROHAIL NAZIR": "रोहेल नज़ीर",
+    "R NAZIR": "रोहेल नज़ीर",
+    "SUFYAN MOQIM": "सुफ़ियान मोक़ीम",
+    "S MOQIM": "सुफ़ियान मोक़ीम",
+    "ALI RAZA": "अली रज़ा",
+    "A RAZA": "अली रज़ा",
+    "PAVAN RATHNAYAKE": "पवन रत्नायके",
+    "P RATHNAYAKE": "पवन रत्नायके",
+    "JANITH LIYANAGE": "जनिथ लियानगे",
+    "J LIYANAGE": "जनिथ लियानगे",
+    "VIJAYAKANTH VIYASKANTH": "विजयकांत वियासकांत",
+    "V VIYASKANTH": "विजयकांत वियासकांत",
+}
+
+
+_HINDI_0_TO_99: list[str] = [
+    "शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ",
+    "दस", "ग्यारह", "बारह", "तेरह", "चौदह", "पंद्रह", "सोलह", "सत्रह", "अठारह", "उन्नीस",
+    "बीस", "इक्कीस", "बाईस", "तेईस", "चौबीस", "पच्चीस", "छब्बीस", "सत्ताईस", "अट्ठाईस", "उनतीस",
+    "तीस", "इकतीस", "बत्तीस", "तैंतीस", "चौंतीस", "पैंतीस", "छत्तीस", "सैंतीस", "अड़तीस", "उनतालीस",
+    "चालीस", "इकतालीस", "बयालीस", "तैंतालीस", "चवालीस", "पैंतालीस", "छियालीस", "सैंतालीस", "अड़तालीस", "उनचास",
+    "पचास", "इक्यावन", "बावन", "तिरेपन", "चौवन", "पचपन", "छप्पन", "सत्तावन", "अट्ठावन", "उनसठ",
+    "साठ", "इकसठ", "बासठ", "तिरेसठ", "चौंसठ", "पैंसठ", "छियासठ", "सड़सठ", "अड़सठ", "उनहत्तर",
+    "सत्तर", "इकहत्तर", "बहत्तर", "तिहत्तर", "चौहत्तर", "पचहत्तर", "छिहत्तर", "सतहत्तर", "अठहत्तर", "उनासी",
+    "अस्सी", "इक्यासी", "बयासी", "तिरासी", "चौरासी", "पचासी", "छियासी", "सत्तासी", "अट्ठासी", "नवासी",
+    "नब्बे", "इक्यानवे", "बानवे", "तिरानवे", "चौरानवे", "पचानवे", "छियानवे", "सत्तानवे", "अट्ठानवे", "निन्यानवे",
+]
+
+
+def _hindi_int(n: int) -> str:
+    if n < 0:
+        return f"माइनस {_hindi_int(-n)}"
+    if n < 100:
+        return _HINDI_0_TO_99[n]
+    if n < 1000:
+        h, rem = divmod(n, 100)
+        return f"{_HINDI_0_TO_99[h]} सौ" + (f" {_hindi_int(rem)}" if rem else "")
+    if n < 100000:
+        th, rem = divmod(n, 1000)
+        return f"{_hindi_int(th)} हज़ार" + (f" {_hindi_int(rem)}" if rem else "")
+    lk, rem = divmod(n, 100000)
+    return f"{_hindi_int(lk)} लाख" + (f" {_hindi_int(rem)}" if rem else "")
+
+
+def normalize_hindi_numbers(text: str) -> str:
+    """Convert ASCII integers and decimals in Hindi text into spoken Devanagari words for crisp TTS."""
+    def _repl(m: re.Match) -> str:
+        raw = m.group(0).replace(",", "")
+        if "." in raw:
+            left, right = raw.split(".", 1)
+            left_w = _hindi_int(int(left)) if left else "शून्य"
+            if right == "0":
+                return left_w
+            right_w = " ".join(_HINDI_0_TO_99[int(ch)] for ch in right if ch.isdigit())
+            return f"{left_w} पॉइंट {right_w}".strip()
+        return _hindi_int(int(raw))
+
+    return re.sub(r"\b\d[\d,]*(?:\.\d+)?\b", _repl, text or "")
+
+
+def _spoken_player(name: str) -> str:
+    clean = re.sub(r"\((?:C|WK|VC)\)", "", str(name or ""), flags=re.I).strip()
+    key = re.sub(r"\s+", " ", clean).upper()
+    return _HINDI_PLAYER_NAMES.get(key, clean.title())
+
+
 def _is_test_match(state: ScoreboardState) -> bool:
     meta = f"{state.match_title} {state.series_name}".lower()
     return "test" in meta
@@ -818,7 +1221,7 @@ def build_next_segment(
 ) -> list[DirectedTurn] | tuple[list[DirectedTurn], str]:
     """Generate a cohesive, natural solo Expert Hindi commentary segment (no host, no conversation)."""
     recent_prefixes = {str(ln or "").strip()[:55] for ln in (recent_lines or [])[-14:] if ln}
-    if state.match_status == "prematch" and not forced_topic:
+    if state.match_status == "prematch" and not forced_topic and _is_doha_final_match(state):
         for _ in range(len(PREMATCH_SLIDE_CATALOG)):
             picked = _pick_prematch_slide(deck)
             stories = list(picked.get("stories") or [])
@@ -831,6 +1234,35 @@ def build_next_segment(
         picked = PREMATCH_SLIDE_CATALOG[0]
         res = [("expert", str(picked["stories"][0]), f"prematch:{picked['topic']}")]
         return (res, str(picked["url"])) if return_slide else res
+
+    if forced_topic == "prematch_start" or (state.match_status == "prematch" and not forced_topic):
+        team = _spoken_team(state.batting_team, "बल्लेबाज़ी टीम")
+        bowl_team = _spoken_team(state.bowling_team, "गेंदबाज़ी टीम")
+        striker = state.striker.name.title()
+        non_striker = state.non_striker.name.title()
+        is_test = _is_test_match(state)
+        if is_test and "stumps" in (state.callout or "").lower():
+            inn1 = state.first_innings or {}
+            inn1_team = _spoken_team(str(inn1.get("team") or state.bowling_team), bowl_team)
+            m_inn1 = re.match(r"(\d+)", str(inn1.get("score") or ""))
+            inn1_runs = int(m_inn1.group(1)) if m_inn1 else None
+            trail_clause = (
+                f"{inn1_team} के {inn1_runs} रन के जवाब में {team} अभी {inn1_runs - int(state.runs or 0)} रन पीछे है"
+                if inn1_runs is not None and inn1_runs > int(state.runs or 0)
+                else f"{team} का स्कोर {state.wickets} विकेट पर {state.runs} रन है"
+            )
+            intro = (
+                f"नमस्कार दोस्तों, प्री-मैच शो में आपका स्वागत है। {team} और {bowl_team} के बीच दूसरे टेस्ट के तीसरे दिन का खेल शुरू होने से पहले सारा ध्यान पिच, मौसम और पहली पारी के समीकरण पर है — "
+                f"दूसरे दिन स्टंप्स तक {state.overs} ओवर में {team} का स्कोर {state.wickets} विकेट पर {state.runs} रन है और {trail_clause}। "
+                f"क्रीज़ पर {striker} और {non_striker} नाबाद डटे हुए हैं, और आज सुबह साढ़े तीन बजे से पहला सत्र बेहद निर्णायक रहने वाला है।"
+            )
+        else:
+            intro = (
+                f"नमस्कार दोस्तों, प्री-मैच शो में आपका स्वागत है। आज {team} और {bowl_team} के बीच बड़े मुकाबले की शुरुआत होने जा रही है, "
+                f"और टॉस से पहले हम पिच, मौसम तथा दोनों टीमों की संभावित प्लेइंग इलेवन पर नज़र डाल रहे हैं।"
+            )
+        res = [("expert", intro, "prematch:start")]
+        return (res, "/") if return_slide else res
 
     candidate_topics = (
         [forced_topic]

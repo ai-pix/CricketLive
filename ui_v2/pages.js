@@ -112,28 +112,28 @@ const PLAYER_PHOTO_MAP = {
   "S MOQIM": "/assets/players/real/sufyan_moqim.png?v=58",
   "AHMED DANIYAL": "/assets/players/real/ahmed_daniyal.png?v=58",
   "A DANIYAL": "/assets/players/real/ahmed_daniyal.png?v=58",
-  "LASITH CROOSPULLE": "/assets/players/real/lasith_croospulle.png?v=58",
-  "L CROOSPULLE": "/assets/players/real/lasith_croospulle.png?v=58",
-  "NISHAN MADUSHKA": "/assets/players/real/nishan_madushka.jpg?v=58",
-  "N MADUSHKA": "/assets/players/real/nishan_madushka.jpg?v=58",
-  "PAVAN RATHNAYAKE": "/assets/players/real/pavan_rathnayake.jpg?v=58",
-  "P RATHNAYAKE": "/assets/players/real/pavan_rathnayake.jpg?v=58",
-  "SINETH JAYAWARDENA": "/assets/players/real/sineth_jayawardena.jpg?v=58",
-  "S JAYAWARDENA": "/assets/players/real/sineth_jayawardena.jpg?v=58",
-  "NIPUN DHANANJAYA": "/assets/players/real/nipun_dhananjaya.jpg?v=58",
-  "N DHANANJAYA": "/assets/players/real/nipun_dhananjaya.jpg?v=58",
-  "JANITH LIYANAGE": "/assets/players/real/janith_liyanage.jpg?v=58",
-  "J LIYANAGE": "/assets/players/real/janith_liyanage.jpg?v=58",
-  "RAVINDU FERNANDO": "/assets/players/real/ravindu_fernando.jpg?v=58",
-  "R FERNANDO": "/assets/players/real/ravindu_fernando.jpg?v=58",
-  "WANUJA SAHAN": "/assets/players/real/wanuja_sahan.jpg?v=58",
-  "W SAHAN": "/assets/players/real/wanuja_sahan.jpg?v=58",
-  "LAHIRU SAMARAKOON": "/assets/players/real/lahiru_samarakoon.jpg?v=58",
-  "L SAMARAKOON": "/assets/players/real/lahiru_samarakoon.jpg?v=58",
-  "VIJAYAKANTH VIYASKANTH": "/assets/players/real/vijayakanth_viyaskanth.jpg?v=58",
-  "V VIYASKANTH": "/assets/players/real/vijayakanth_viyaskanth.jpg?v=58",
-  "GARUKA SANKETH": "/assets/players/real/garuka_sanketh.png?v=58",
-  "G SANKETH": "/assets/players/real/garuka_sanketh.png?v=58",
+  "LASITH CROOSPULLE": "/assets/players/real/lasith_croospulle.png?v=65",
+  "L CROOSPULLE": "/assets/players/real/lasith_croospulle.png?v=65",
+  "NISHAN MADUSHKA": "/assets/players/real/nishan_madushka.png?v=65",
+  "N MADUSHKA": "/assets/players/real/nishan_madushka.png?v=65",
+  "PAVAN RATHNAYAKE": "/assets/players/real/pavan_rathnayake.png?v=65",
+  "P RATHNAYAKE": "/assets/players/real/pavan_rathnayake.png?v=65",
+  "SINETH JAYAWARDENA": "/assets/players/real/sineth_jayawardena.png?v=65",
+  "S JAYAWARDENA": "/assets/players/real/sineth_jayawardena.png?v=65",
+  "NIPUN DHANANJAYA": "/assets/players/real/nipun_dhananjaya.png?v=65",
+  "N DHANANJAYA": "/assets/players/real/nipun_dhananjaya.png?v=65",
+  "JANITH LIYANAGE": "/assets/players/real/janith_liyanage.png?v=66",
+  "J LIYANAGE": "/assets/players/real/janith_liyanage.png?v=66",
+  "RAVINDU FERNANDO": "/assets/players/real/ravindu_fernando.png?v=65",
+  "R FERNANDO": "/assets/players/real/ravindu_fernando.png?v=65",
+  "WANUJA SAHAN": "/assets/players/real/wanuja_sahan.png?v=65",
+  "W SAHAN": "/assets/players/real/wanuja_sahan.png?v=65",
+  "LAHIRU SAMARAKOON": "/assets/players/real/lahiru_samarakoon.png?v=65",
+  "L SAMARAKOON": "/assets/players/real/lahiru_samarakoon.png?v=65",
+  "VIJAYAKANTH VIYASKANTH": "/assets/players/real/vijayakanth_viyaskanth.png?v=65",
+  "V VIYASKANTH": "/assets/players/real/vijayakanth_viyaskanth.png?v=65",
+  "GARUKA SANKETH": "/assets/players/real/garuka_sanketh.png?v=65",
+  "G SANKETH": "/assets/players/real/garuka_sanketh.png?v=65",
   "TOM LATHAM": "/assets/players/real/tom_latham.png?v=58",
   "T LATHAM": "/assets/players/real/tom_latham.png?v=58",
   "LATHAM": "/assets/players/real/tom_latham.png?v=58",
@@ -207,25 +207,95 @@ const PLAYER_PHOTO_MAP = {
   "HARSHIT": "/assets/players/real/harshit_rana.jpg",
 };
 
+const CARTOON_PHOTO_MAP = {
+  "ROHAIL NAZIR": "/assets/players/rohail_nazir__18U.png",
+  "R NAZIR": "/assets/players/rohail_nazir__18U.png",
+  "FARHAN YOUSAF": "/assets/players/farhan_yousaf__9LW.png",
+  "F YOUSAF": "/assets/players/farhan_yousaf__9LW.png",
+  "ALI RAZA": "/assets/players/ali_raza__DA7.png",
+  "A RAZA": "/assets/players/ali_raza__DA7.png",
+  "ABDUL SAMAD": "/assets/players/abdul_samad__CMY.png",
+  "A SAMAD": "/assets/players/abdul_samad__CMY.png",
+  "HASAN NAWAZ": "/assets/players/hasan_nawaz__4NA.png",
+  "H NAWAZ": "/assets/players/hasan_nawaz__4NA.png",
+  "HAIDER ALI": "/assets/players/haider_ali__17L.png",
+  "H ALI": "/assets/players/haider_ali__17L.png",
+  "SHAMYL HUSSAIN": "/assets/players/shamyl_hussain__9MH.png",
+  "S HUSSAIN": "/assets/players/shamyl_hussain__9MH.png",
+  "SHAHZAIB KHAN": "/assets/players/shahzaib_khan__9N2.png",
+  "S KHAN": "/assets/players/shahzaib_khan__9N2.png",
+  "MAAZ SADAQAT": "/assets/players/maaz_sadaqat__7MY.png",
+  "M SADAQAT": "/assets/players/maaz_sadaqat__7MY.png",
+  "MUHAMMAD IMRAN RANDHAWA": "/assets/players/muhammad_imran_randhawa__6C7.png",
+  "M I RANDHAWA": "/assets/players/muhammad_imran_randhawa__6C7.png",
+  "DANISH AZIZ": "/assets/players/danish_aziz__3EL.png",
+  "D AZIZ": "/assets/players/danish_aziz__3EL.png",
+  "SAAD MASOOD": "/assets/players/saad_masood__9MG.png",
+  "S MASOOD": "/assets/players/saad_masood__9MG.png",
+  "SUFYAN MOQIM": "/assets/players/sufyan_moqim__AZ8.png",
+  "S MOQIM": "/assets/players/sufyan_moqim__AZ8.png",
+  "AHMED DANIYAL": "/assets/players/ahmed_daniyal__5ZZ.png",
+  "A DANIYAL": "/assets/players/ahmed_daniyal__5ZZ.png",
+  "LASITH CROOSPULLE": "/assets/players/lasith_croospulle__6UP.png",
+  "L CROOSPULLE": "/assets/players/lasith_croospulle__6UP.png",
+  "NISHAN MADUSHKA": "/assets/players/nishan_madushka__4XU.png",
+  "N MADUSHKA": "/assets/players/nishan_madushka__4XU.png",
+  "PAVAN RATHNAYAKE": "/assets/players/pavan_rathnayake__6UY.png",
+  "P RATHNAYAKE": "/assets/players/pavan_rathnayake__6UY.png",
+  "SINETH JAYAWARDENA": "/assets/players/sineth_jayawardena__D1N.png",
+  "S JAYAWARDENA": "/assets/players/sineth_jayawardena__D1N.png",
+  "NIPUN DHANANJAYA": "/assets/players/nipun_dhananjaya__179.png",
+  "N DHANANJAYA": "/assets/players/nipun_dhananjaya__179.png",
+  "JANITH LIYANAGE": "/assets/players/janith_liyanage__7NM.png",
+  "J LIYANAGE": "/assets/players/janith_liyanage__7NM.png",
+  "RAVINDU FERNANDO": "/assets/players/ravindu_fernando__7NT.png",
+  "R FERNANDO": "/assets/players/ravindu_fernando__7NT.png",
+  "WANUJA SAHAN": "/assets/players/wanuja_sahan__7XV.png",
+  "W SAHAN": "/assets/players/wanuja_sahan__7XV.png",
+  "LAHIRU SAMARAKOON": "/assets/players/lahiru_samarakoon__4XW.png",
+  "L SAMARAKOON": "/assets/players/lahiru_samarakoon__4XW.png",
+  "VIJAYAKANTH VIYASKANTH": "/assets/players/vijayakanth_viyaskanth__5G5.png",
+  "V VIYASKANTH": "/assets/players/vijayakanth_viyaskanth__5G5.png",
+  "GARUKA SANKETH": "/assets/players/garuka_sanketh__D1V.png",
+  "G SANKETH": "/assets/players/garuka_sanketh__D1V.png",
+};
+
+function lookupPhotoDict(dict, clean, parts) {
+  if (dict[clean]) return dict[clean];
+  if (parts.length >= 2) {
+    const alias = `${parts[0][0]} ${parts[parts.length - 1]}`;
+    if (dict[alias]) return dict[alias];
+    if (dict[parts[parts.length - 1]]) return dict[parts[parts.length - 1]];
+  }
+  for (const [key, src] of Object.entries(dict)) {
+    if (clean.includes(key)) return src;
+  }
+  return "";
+}
+
+function withPageAssetVer(url) {
+  const u = String(url || "");
+  return u.startsWith("/assets/players/") ? `${u.split("?")[0]}?v=65` : u;
+}
+
 function playerPhoto(name, fallback = "/assets/batting_hero.jpg") {
   const clean = String(name || "").replace(/\((?:c|wk|vc)\)/gi, "").replace(/[^a-z0-9\s]/gi, " ").trim().toUpperCase().replace(/\s+/g, " ");
   if (clean) {
-    if (PLAYER_PHOTO_MAP[clean]) return PLAYER_PHOTO_MAP[clean];
     const parts = clean.split(" ");
-    if (parts.length >= 2) {
-      const alias = `${parts[0][0]} ${parts[parts.length - 1]}`;
-      if (PLAYER_PHOTO_MAP[alias]) return PLAYER_PHOTO_MAP[alias];
-      if (PLAYER_PHOTO_MAP[parts[parts.length - 1]]) return PLAYER_PHOTO_MAP[parts[parts.length - 1]];
+    if (pageType === "player") {
+      return withPageAssetVer(
+        lookupPhotoDict(PLAYER_PHOTO_MAP, clean, parts)
+        || lookupPhotoDict(CARTOON_PHOTO_MAP, clean, parts)
+        || lookupPhotoDict(PLAYER_IMAGE_DB, clean, parts)
+        || fallback
+      );
     }
-    for (const [key, src] of Object.entries(PLAYER_PHOTO_MAP)) {
-      if (clean.includes(key)) return src;
-    }
-    if (PLAYER_IMAGE_DB[clean]) return PLAYER_IMAGE_DB[clean];
-    if (parts.length >= 2) {
-      const alias = `${parts[0][0]} ${parts[parts.length - 1]}`;
-      if (PLAYER_IMAGE_DB[alias]) return PLAYER_IMAGE_DB[alias];
-      if (PLAYER_IMAGE_DB[parts[parts.length - 1]]) return PLAYER_IMAGE_DB[parts[parts.length - 1]];
-    }
+    return withPageAssetVer(
+      lookupPhotoDict(CARTOON_PHOTO_MAP, clean, parts)
+      || lookupPhotoDict(PLAYER_IMAGE_DB, clean, parts)
+      || lookupPhotoDict(PLAYER_PHOTO_MAP, clean, parts)
+      || fallback
+    );
   }
   return fallback;
 }

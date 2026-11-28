@@ -332,6 +332,24 @@ async def sync_crex_match_once(url: str, state: ScoreboardState) -> dict[str, An
     return summary
 
 
+def _resolve_existing_player(raw_name: str, pool: list) -> object | None:
+    key = re.sub(r"[^A-Z0-9\s]", " ", str(raw_name or "").upper()).strip()
+    key = re.sub(r"\s+", " ", key)
+    if not key:
+        return None
+    parts = key.split(" ")
+    for item in pool:
+        if item is None or not getattr(item, "name", ""):
+            continue
+        iname = re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9\s]", " ", item.name.upper()).strip())
+        if iname == key:
+            return item
+        iparts = iname.split(" ")
+        if len(parts) >= 2 and len(iparts) >= 2 and iparts[0][0] == parts[0][0] and iparts[-1] == parts[-1]:
+            return item
+    return None
+
+
 def _apply_live_lines(lines: list[str], state: ScoreboardState) -> None:
     prev_overs_str = state.overs
     joined = "\n".join(lines)
@@ -397,6 +415,8 @@ def _apply_live_lines(lines: list[str], state: ScoreboardState) -> None:
             state.fall_of_wickets = []
             state.batting_xi = []
             state.bowling_xi = []
+            state.prev_over = OverSummary(over_number=0, balls=[], total=0)
+            state.curr_over = OverSummary(over_number=1, balls=[], total=0)
             state.first_innings = {"team": "", "score": "", "overs": "", "batters": [], "bowlers": []}
             state.player_of_match = {"name": "", "team": "", "figures": ""}
             state.toss = "TOSS COMING UP SOON"
@@ -477,21 +497,6 @@ def _apply_live_lines(lines: list[str], state: ScoreboardState) -> None:
         state.partnership = re.sub(r"\s+", "", m_pship.group(1).strip())
 
     # Live crease batters (+ on-strike marker) & active bowler from top summary block
-    def _resolve_existing_player(raw_name: str, pool: list) -> object | None:
-        key = re.sub(r"[^A-Z0-9\s]", " ", raw_name.upper()).strip()
-        key = re.sub(r"\s+", " ", key)
-        if not key:
-            return None
-        parts = key.split(" ")
-        for item in pool:
-            iname = re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9\s]", " ", item.name.upper()).strip())
-            if iname == key:
-                return item
-            iparts = iname.split(" ")
-            if len(parts) >= 2 and len(iparts) >= 2 and iparts[0][0] == parts[0][0] and iparts[-1] == parts[-1]:
-                return item
-        return None
-
     idx_pship = next((idx_p for idx_p, ln in enumerate(lines) if re.match(r"^P'ship\s*:", ln, re.I)), -1)
     if idx_pship > 6:
         crease_block = lines[max(0, idx_pship - 16) : idx_pship]
@@ -543,10 +548,14 @@ def _apply_live_lines(lines: list[str], state: ScoreboardState) -> None:
                 r_val = int(crease_block[k + 1].strip())
                 b_val = int(crease_block[k + 2].strip().strip("()"))
                 existing_bt = _resolve_existing_player(b_name_clean, state.batters_list + [state.striker, state.non_striker])
+                cand_name = existing_bt.name if existing_bt else b_name_clean.upper()
+                if _resolve_existing_player(cand_name, parsed_bats):
+                    k += step
+                    continue
                 sr_val = round((r_val * 100.0) / b_val, 2) if b_val > 0 else 0.0
                 parsed_bats.append(
                     BatsmanState(
-                        name=existing_bt.name if existing_bt else b_name_clean.upper(),
+                        name=cand_name,
                         runs=r_val,
                         balls=b_val,
                         fours=existing_bt.fours if existing_bt else 0,
@@ -611,6 +620,18 @@ def _apply_live_lines(lines: list[str], state: ScoreboardState) -> None:
                     state.non_striker = b1.model_copy(update={"on_strike": False})
         elif len(parsed_bats) == 1:
             state.striker = parsed_bats[0].model_copy(update={"on_strike": True})
+            if _resolve_existing_player(state.non_striker.name, [state.striker]):
+                other_not_out = next(
+                    (
+                        b
+                        for b in state.batters_list
+                        if not _resolve_existing_player(b.name, [state.striker])
+                        and any(k in (b.dismissal or "").lower() for k in ("batting", "not out"))
+                    ),
+                    None,
+                )
+                if other_not_out:
+                    state.non_striker = other_not_out.model_copy(update={"on_strike": False})
         if parsed_bowl is not None:
             state.bowler = parsed_bowl
     m_lw = re.search(r"Last Wkt\s*:\s*([^\n]+)", joined)
@@ -890,10 +911,41 @@ def _apply_match_info_lines(lines: list[str], state: ScoreboardState) -> None:
             "RINKU SINGH", "SURYANSH SHEDGE", "SHAHBAZ AHMED", "VIPRAJ NIGAM",
             "HARSH DUBEY", "TANUSH KOTIAN", "ARSHAD KHAN", "HARSHIT RANA", "PRINCE YADAV",
         ]
-        if not state.batting_xi and "IND" in state.batting_team.upper():
-            state.batting_xi = ind_a_squad
-        if not state.bowling_xi and "IND" in state.bowling_team.upper():
-            state.bowling_xi = ind_a_squad
+        pak_a_squad = [
+            "SHAMYL HUSSAIN", "MAAZ SADAQAT", "SHAHZAIB KHAN",
+            "ROHAIL NAZIR (WK)", "HASAN NAWAZ", "ABDUL SAMAD (C)",
+            "FARHAN YOUSAF", "MUHAMMAD IMRAN RANDHAWA", "AHMED DANIYAL",
+            "SUFYAN MOQIM", "ALI RAZA",
+        ]
+        sl_a_squad = [
+            "LASITH CROOSPULLE", "NISHAN MADUSHKA (WK)", "NIPUN DHANANJAYA",
+            "PAVAN RATHNAYAKE (C)", "JANITH LIYANAGE", "SINETH JAYAWARDENA",
+            "WANUJA SAHAN", "RAVINDU FERNANDO", "LAHIRU SAMARAKOON",
+            "GARUKA SANKETH", "VIJAYAKANTH VIYASKANTH",
+        ]
+        for attr in ("batting_xi", "bowling_xi"):
+            if getattr(state, attr):
+                continue
+            team_upper = (state.batting_team if attr == "batting_xi" else state.bowling_team).upper()
+            if "PAK" in team_upper:
+                setattr(state, attr, pak_a_squad)
+            elif "SL" in team_upper or "SRI" in team_upper:
+                setattr(state, attr, sl_a_squad)
+            elif "IND" in team_upper:
+                setattr(state, attr, ind_a_squad)
+        clean_xi_bat = [re.sub(r"\((?:C|WK|VC)\)", "", n, flags=re.I).strip() for n in state.batting_xi]
+        clean_xi_bowl = [re.sub(r"\((?:C|WK|VC)\)", "", n, flags=re.I).strip() for n in state.bowling_xi]
+        if len(clean_xi_bat) >= 2:
+            state.striker = BatsmanState(name=clean_xi_bat[0], on_strike=True)
+            state.non_striker = BatsmanState(name=clean_xi_bat[1], on_strike=False)
+        if clean_xi_bowl:
+            state.bowler = BowlerState(name=clean_xi_bowl[-1])
+        if not state.ticker_items:
+            state.ticker_items = [
+                f"{state.batting_team} VS {state.bowling_team} • {state.series_name.upper()}",
+                state.venue.upper(),
+                (state.match_date or state.callout).upper(),
+            ]
 
 
 _XI_IGNORE = {
@@ -1027,6 +1079,12 @@ def _apply_scorecard_tables(tables: list[list[list[str]]], state: ScoreboardStat
                 state.non_striker = active[1].model_copy(update={"on_strike": False})
         elif len(active) == 1:
             state.striker = active[0].model_copy(update={"on_strike": True})
+            last_partner = next(
+                (b for b in reversed(batters) if not _resolve_existing_player(b.name, [state.striker])),
+                None,
+            )
+            if last_partner is not None:
+                state.non_striker = last_partner.model_copy(update={"on_strike": False})
     if bowlers:
         state.bowlers_list = bowlers
         curr_bw = (state.bowler.name or "").upper()

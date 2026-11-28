@@ -51,18 +51,20 @@ from news.fetcher import fetch_all_cricket_news, load_cached_news
 
 class ConnectionManager:
     def __init__(self) -> None:
-        self.active: set[WebSocket] = set()
+        self.active: dict[WebSocket, str] = {}
 
-    async def connect(self, ws: WebSocket) -> None:
+    async def connect(self, ws: WebSocket, channel: str = "default") -> None:
         await ws.accept()
-        self.active.add(ws)
+        self.active[ws] = channel
 
     def disconnect(self, ws: WebSocket) -> None:
-        self.active.discard(ws)
+        self.active.pop(ws, None)
 
-    async def broadcast_text(self, payload: str) -> None:
+    async def broadcast_text(self, payload: str, channel: str | None = None) -> None:
         stale: list[WebSocket] = []
-        for ws in list(self.active):
+        for ws, ch in list(self.active.items()):
+            if channel is not None and ch != channel and not (channel == "paksl" and ch == "default"):
+                continue
             try:
                 await ws.send_text(payload)
             except Exception:
@@ -70,12 +72,24 @@ class ConnectionManager:
         for ws in stale:
             self.disconnect(ws)
 
-    async def broadcast(self, state: ScoreboardState) -> None:
-        await self.broadcast_text(state.model_dump_json())
+    async def broadcast(self, state: ScoreboardState, channel: str | None = None) -> None:
+        await self.broadcast_text(state.model_dump_json(), channel=channel)
 
+
+MATCH_PRESET_URLS: dict[str, str] = {
+    "indnz": "https://crex.com/cricket-live-score/ind-vs-nz-2nd-test-india-tour-of-new-zealand-2026-match-updates-12JN",
+    "paksl": "https://crex.com/cricket-live-score/pak-a-vs-sl-a-final-mens-asia-cup-rising-stars-2026-match-updates-1516",
+}
 
 state = ScoreboardState()
 prev_state: ScoreboardState | None = None
+channel_states: dict[str, ScoreboardState] = {
+    k: ScoreboardState() for k in MATCH_PRESET_URLS
+}
+channel_prev_states: dict[str, ScoreboardState | None] = {
+    k: None for k in MATCH_PRESET_URLS
+}
+channel_tasks: dict[str, asyncio.Task] = {}
 manager = ConnectionManager()
 commentary_clips: dict[int, bytes] = {}
 clip_counter = 0
@@ -122,17 +136,42 @@ def _register_clip(audio_bytes: bytes) -> str:
     return f"/api/commentary/audio/{clip_counter}"
 
 
-async def _broadcast_json(payload: dict) -> None:
-    await manager.broadcast_text(json.dumps(payload))
+async def _broadcast_json(payload: dict, channel: str | None = None) -> None:
+    await manager.broadcast_text(json.dumps(payload), channel=channel)
 
 
-commentary_engine = CommentaryPipeline(
-    get_state=lambda: state,
-    has_clients=lambda: bool(manager.active),
-    is_demo_running=lambda: bool(demo_task and not demo_task.done()),
-    broadcast_json=_broadcast_json,
-    register_clip=_register_clip,
-)
+def _make_channel_pipeline(ch_key: str) -> CommentaryPipeline:
+    async def _ch_broadcast(payload: dict) -> None:
+        await manager.broadcast_text(json.dumps(payload), channel=ch_key)
+
+    def _ch_has_clients() -> bool:
+        return any(
+            ch == ch_key or (ch_key == "paksl" and ch == "default")
+            for ch in manager.active.values()
+        )
+
+    return CommentaryPipeline(
+        get_state=lambda: channel_states[ch_key],
+        has_clients=_ch_has_clients,
+        is_demo_running=lambda: bool(demo_task and not demo_task.done()),
+        broadcast_json=_ch_broadcast,
+        register_clip=_register_clip,
+        channel_key=ch_key,
+    )
+
+
+channel_commentary: dict[str, CommentaryPipeline] = {
+    ch_key: _make_channel_pipeline(ch_key) for ch_key in MATCH_PRESET_URLS
+}
+channel_commentary_tasks: dict[str, asyncio.Task] = {}
+commentary_engine = channel_commentary["paksl"]
+
+
+def _resolve_commentary_pipelines(match: str = "") -> list[tuple[str, CommentaryPipeline]]:
+    key = (match or "").strip().lower()
+    if key in channel_commentary:
+        return [(key, channel_commentary[key])]
+    return list(channel_commentary.items())
 
 
 async def _emit_commentary(prev: ScoreboardState | None, curr: ScoreboardState) -> None:
@@ -329,53 +368,87 @@ async def _news_refresh_loop(interval_sec: float = 600.0) -> None:
         await asyncio.sleep(interval_sec)
 
 
+async def _emit_channel_fx_and_milestones(
+    channel: str, prev: ScoreboardState | None, curr: ScoreboardState
+) -> None:
+    if prev is None:
+        return
+    if prev.runs != curr.runs or prev.wickets != curr.wickets or prev.overs != curr.overs:
+        score_diff = curr.runs - prev.runs
+        wicket_fell = curr.wickets > prev.wickets
+        last_ball = curr.curr_over.balls[-1].upper() if curr.curr_over.balls else ""
+        tone = (curr.callout_tone or "").lower()
+        event = ""
+        subtitle = ""
+        if wicket_fell or last_ball == "W" or tone == "wicket":
+            event = "WICKET"
+            subtitle = f"{curr.bowler.name} • {curr.runs}/{curr.wickets}"
+        elif score_diff >= 6 or last_ball == "6" or tone == "six":
+            event = "SIX"
+            subtitle = f"{curr.striker.name} • {curr.runs}/{curr.wickets}"
+        elif score_diff == 4 or last_ball == "4" or tone == "four":
+            event = "FOUR"
+            subtitle = f"{curr.striker.name} • {curr.runs}/{curr.wickets}"
+        if event:
+            await manager.broadcast_text(
+                json.dumps({"type": "event_fx", "event": event, "subtitle": subtitle}),
+                channel=channel,
+            )
+
+
+async def _run_channel_crex_loop(channel_key: str, url: str) -> None:
+    ch_state = channel_states[channel_key]
+
+    async def _on_channel_update(updated: ScoreboardState) -> None:
+        prev_ch = channel_prev_states.get(channel_key)
+        curr_copy = updated.model_copy(deep=True)
+        channel_prev_states[channel_key] = curr_copy
+        if channel_key == "paksl":
+            for fname in updated.model_fields:
+                setattr(state, fname, getattr(updated, fname))
+        pipe = channel_commentary.get(channel_key)
+        if pipe is not None:
+            pipe.notify_ball_event(prev_ch, curr_copy)
+        await manager.broadcast(updated, channel=channel_key)
+        await _emit_channel_fx_and_milestones(channel_key, prev_ch, curr_copy)
+
+    while True:
+        try:
+            await run_crex_live_watcher(url, ch_state, _on_channel_update)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            print(f"[crex_channel:{channel_key}] error: {exc}")
+            await asyncio.sleep(5.0)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     global source_task, active_match_url
     init_db()
     seed_default_stories()
-    mode = get_source_mode()
-    crex_url = os.getenv("CREX_LIVE_URL", "").strip()
-    cached_state = load_latest_match_state(crex_url or None)
-    if cached_state:
-        try:
-            loaded = ScoreboardState.model_validate(cached_state)
-            for field_name in loaded.model_fields:
-                setattr(state, field_name, getattr(loaded, field_name))
-        except Exception:
-            pass
 
-    if crex_url:
-        active_match_url = crex_url
-        source_task = asyncio.create_task(_run_crex_live_loop(crex_url))
-    elif mode == "cricapi":
-        source_task = asyncio.create_task(
-            run_cricapi_poller(
-                state,
-                broadcast_state,
-                api_key=os.environ["CRICAPI_KEY"],
-                match_id=os.getenv("CRICAPI_MATCH_ID"),
-            )
-        )
-    elif mode == "playwright":
-        source_task = asyncio.create_task(
-            run_playwright_reader(
-                state,
-                broadcast_state,
-                url=os.environ["SCRAPE_URL"],
-                score_selector=os.getenv("SCRAPE_SCORE_SELECTOR", os.getenv("SCRAPE_SELECTOR", "[data-score]")),
-                overs_selector=os.getenv("SCRAPE_OVERS_SELECTOR", "[data-overs]"),
-                status_selector=os.getenv("SCRAPE_STATUS_SELECTOR", "[data-status]"),
-                balls_selector=os.getenv("SCRAPE_BALLS_SELECTOR", "[data-balls]"),
-                team_selector=os.getenv("SCRAPE_TEAM_SELECTOR", ""),
-                crr_selector=os.getenv("SCRAPE_CRR_SELECTOR", ""),
-            )
-        )
-    else:
-        source_task = asyncio.create_task(run_simulator(state, broadcast_state))
+    for ch_key, ch_url in MATCH_PRESET_URLS.items():
+        cached_ch = load_latest_match_state(ch_url)
+        if cached_ch:
+            try:
+                loaded_ch = ScoreboardState.model_validate(cached_ch)
+                for fname in loaded_ch.model_fields:
+                    setattr(channel_states[ch_key], fname, getattr(loaded_ch, fname))
+                channel_prev_states[ch_key] = loaded_ch.model_copy(deep=True)
+            except Exception:
+                pass
+        channel_tasks[ch_key] = asyncio.create_task(_run_channel_crex_loop(ch_key, ch_url))
+
+    # Set default working state "/" to PAK-A vs SL-A Final
+    pak_cached = channel_states["paksl"]
+    for fname in pak_cached.model_fields:
+        setattr(state, fname, getattr(pak_cached, fname))
+    active_match_url = MATCH_PRESET_URLS["paksl"]
 
     filler_interval = float(os.getenv("FILLER_INTERVAL_SEC", "22"))
-    filler_task = asyncio.create_task(_filler_loop(interval=filler_interval))
+    for ch_key, pipe in channel_commentary.items():
+        channel_commentary_tasks[ch_key] = asyncio.create_task(pipe.run())
     news_task = asyncio.create_task(_news_refresh_loop(interval_sec=600.0))
 
     try:
@@ -383,7 +456,10 @@ async def lifespan(_: FastAPI):
     finally:
         if source_task:
             source_task.cancel()
-        filler_task.cancel()
+        for t in channel_tasks.values():
+            t.cancel()
+        for t in channel_commentary_tasks.values():
+            t.cancel()
         news_task.cancel()
 
 
@@ -394,13 +470,16 @@ app = FastAPI(title="Cricket Live Scoreboard", lifespan=lifespan)
 async def _no_cache_ui_middleware(request, call_next):
     resp = await call_next(request)
     path = request.url.path.lower()
-    if path in ("/", "/v1", "/v1/", "/v2", "/v2/") or path.endswith((".html", ".js", ".css")):
+    if path in ("/", "/v1", "/v1/", "/v2", "/v2/") or path.endswith((".html", ".js", ".css", ".png", ".jpg", ".jpeg", ".webp")):
         resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
     return resp
 
 
 @app.get("/api/state")
-async def get_state() -> JSONResponse:
+async def get_state(match: str = "") -> JSONResponse:
+    key = match.strip().lower()
+    if key in channel_states:
+        return JSONResponse(channel_states[key].model_dump())
     return JSONResponse(state.model_dump())
 
 
@@ -442,17 +521,27 @@ async def seed_demo_state() -> JSONResponse:
 
 
 @app.post("/api/broadcast/start")
-async def start_live_broadcast() -> JSONResponse:
-    """Start the actual live/prematch broadcast using the currently configured match state."""
+async def start_live_broadcast(match: str = "") -> JSONResponse:
+    """Start the actual live/prematch broadcast using the specified or currently configured match state."""
     global demo_task
     if demo_task and not demo_task.done():
         demo_task.cancel()
         demo_task = None
-    status = (state.match_status or "live").lower()
+    key = match.strip().lower()
+    target_state = channel_states.get(key, state)
+    target_channel = key if key in channel_states else None
+    status = (target_state.match_status or "live").lower()
     start_slide = "/"
-    await broadcast_state_only(state)
-    await broadcast_control({"type": "slide", "url": start_slide})
-    return JSONResponse({"status": "live_started", "slide": start_slide, "match_status": status})
+    for ch_key, pipe in _resolve_commentary_pipelines(key):
+        pipe.reset_to_prematch_start()
+        pipe.resume()
+        await manager.broadcast_text(json.dumps({"type": "commentary_interrupt"}), channel=ch_key)
+    await manager.broadcast(target_state, channel=target_channel)
+    await manager.broadcast_text(json.dumps({"type": "slide", "url": start_slide}), channel=target_channel)
+    if status == "prematch" or "stumps" in (target_state.callout or "").lower():
+        await manager.broadcast_text(json.dumps({"type": "v2_prematch_show", "enabled": True}), channel=target_channel)
+    await manager.broadcast_text(json.dumps({"type": "crowd_set", "enabled": True}), channel=target_channel)
+    return JSONResponse({"status": "live_started", "slide": start_slide, "match_status": status, "match": key or "default"})
 
 
 @app.post("/api/demo/start")
@@ -623,26 +712,38 @@ async def get_commentary_audio(clip_id: int) -> Response:
 
 
 @app.post("/api/commentary/stop")
-async def stop_commentary() -> JSONResponse:
-    commentary_engine.pause()
-    await manager.broadcast_text(json.dumps({"type": "commentary_interrupt"}))
-    return JSONResponse({"status": "stopped"})
+async def stop_commentary(match: str = "") -> JSONResponse:
+    for ch_key, pipe in _resolve_commentary_pipelines(match):
+        pipe.pause()
+        await manager.broadcast_text(json.dumps({"type": "commentary_interrupt"}), channel=ch_key)
+    return JSONResponse({"status": "stopped", "match": match.strip().lower() or "all"})
 
 
 @app.post("/api/commentary/start")
-async def start_commentary() -> JSONResponse:
-    commentary_engine.resume()
-    return JSONResponse({"status": "started"})
+async def start_commentary(match: str = "", from_start: bool = False) -> JSONResponse:
+    for ch_key, pipe in _resolve_commentary_pipelines(match):
+        if from_start:
+            pipe.reset_to_prematch_start()
+            await manager.broadcast_text(json.dumps({"type": "commentary_interrupt"}), channel=ch_key)
+        pipe.resume()
+    return JSONResponse({"status": "started", "match": match.strip().lower() or "all", "from_start": from_start})
 
 
 @app.get("/api/commentary/status")
-async def commentary_status() -> JSONResponse:
-    return JSONResponse(commentary_engine.get_status())
+async def commentary_status(match: str = "") -> JSONResponse:
+    key = match.strip().lower()
+    if key in channel_commentary:
+        return JSONResponse(channel_commentary[key].get_status())
+    base = commentary_engine.get_status()
+    base["channels"] = {k: p.get_status() for k, p in channel_commentary.items()}
+    return JSONResponse(base)
 
 
 @app.post("/api/commentary/prewarm")
-async def prewarm_commentary(max_items: int = 8) -> JSONResponse:
-    warmed = await commentary_engine.prewarm_assets(max_items=max_items)
+async def prewarm_commentary(max_items: int = 8, match: str = "") -> JSONResponse:
+    warmed = 0
+    for _, pipe in _resolve_commentary_pipelines(match):
+        warmed += await pipe.prewarm_assets(max_items=max_items)
     return JSONResponse({"status": "warmed", "clips": warmed})
 
 
@@ -694,10 +795,13 @@ async def speak_commentary(body: dict[str, str]) -> JSONResponse:
 
 
 @app.websocket("/ws")
-async def websocket_endpoint(ws: WebSocket) -> None:
-    await manager.connect(ws)
+async def websocket_endpoint(ws: WebSocket, match: str = "") -> None:
+    key = match.strip().lower()
+    channel = key if key in channel_states else "default"
+    await manager.connect(ws, channel=channel)
     try:
-        await ws.send_text(state.model_dump_json())
+        initial = channel_states.get(channel, state)
+        await ws.send_text(initial.model_dump_json())
         while True:
             await ws.receive_text()
     except WebSocketDisconnect:
@@ -724,6 +828,18 @@ def _ui_v2_entry_path() -> Path:
 def _redirect_with_query(request: Request, target_path: str) -> RedirectResponse:
     target = target_path + (f"?{request.url.query}" if request.url.query else "")
     return RedirectResponse(url=target, status_code=307)
+
+
+@app.get("/ind-nz")
+async def ui_ind_nz_redirect(request: Request) -> RedirectResponse:
+    extra = f"&{request.url.query}" if request.url.query else ""
+    return RedirectResponse(url=f"/?match=indnz{extra}", status_code=307)
+
+
+@app.get("/pak-sl")
+async def ui_pak_sl_redirect(request: Request) -> RedirectResponse:
+    extra = f"&{request.url.query}" if request.url.query else ""
+    return RedirectResponse(url=f"/?match=paksl{extra}", status_code=307)
 
 
 @app.get("/")

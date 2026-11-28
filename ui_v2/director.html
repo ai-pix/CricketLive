@@ -167,7 +167,7 @@
 </head>
 <body>
   <div class="director-stage">
-    <iframe id="slideFrame" class="director-frame" src="/?v=56&embed=1"></iframe>
+    <iframe id="slideFrame" class="director-frame" src="about:blank"></iframe>
     <div id="wipeCurtain" class="wipe-curtain"></div>
     <button class="controls-float-hint" id="dockToggleBtn" title="Toggle Controls (Press C)">⚙</button>
   </div>
@@ -238,6 +238,7 @@
   <script src="fx.js?v=3"></script>
   <script>
     const params = new URLSearchParams(location.search);
+    const matchParam = (params.get("match") || "").trim().toLowerCase();
     if (params.get("embed") === "1" || params.get("obs") === "1" || Boolean(window.obsstudio)) {
       document.body.classList.add("embed-mode");
     }
@@ -248,13 +249,20 @@
     const crowdToggleBtn = document.getElementById("crowdToggleBtn");
 
     let audioEnabled = true;
-    let crowdEnabled = false;
+    const _crowdQs = params.get("crowd");
+    let crowdEnabled = _crowdQs === "0" ? false : true;
     let autoSlideEnabled = true;
     let prematchShowEnabled = false;
     const autoSlideToggleBtn = document.getElementById("autoSlideToggleBtn");
     const prematchShowToggleBtn = document.getElementById("prematchShowToggleBtn");
     const audioQueue = [];
     let playing = false;
+
+    function syncCrowdBtn() {
+      crowdToggleBtn.classList.toggle("active", crowdEnabled);
+      crowdToggleBtn.textContent = crowdEnabled ? "Crowd Noise: ON" : "Crowd Noise: OFF";
+    }
+    syncCrowdBtn();
 
     const crowdBg = new Audio("/assets/crowd_bg.mp3");
     crowdBg.loop = true;
@@ -283,7 +291,17 @@
       } catch {}
     }
 
-    let currentSlideUrl = "/?v=59&embed=1";
+    let currentSlideUrl = "/?v=66&embed=1" + (matchParam ? `&match=${encodeURIComponent(matchParam)}` : "");
+    if (slideFrame) {
+      slideFrame.src = currentSlideUrl;
+    }
+
+    function postGraphicToSlide(graphic) {
+      if (!graphic) return;
+      try {
+        slideFrame.contentWindow?.postMessage({ type: "apply_graphic", graphic }, "*");
+      } catch {}
+    }
 
     function playNext() {
       if (playing || audioQueue.length === 0) {
@@ -295,6 +313,9 @@
       setCrowdDuck(true);
       if (autoSlideEnabled && item.slideUrl) {
         switchSlide(item.slideUrl);
+      }
+      if (item.graphic) {
+        postGraphicToSlide(item.graphic);
       }
       const a = new Audio(item.url);
       window._activeAudioEl = a;
@@ -308,8 +329,11 @@
     }
 
     function switchSlide(url) {
-      const clean = url === "/" ? "/?v=59" : url;
-      const targetUrl = clean.includes("embed=") ? clean : (clean + (clean.includes("?") ? "&" : "?") + "embed=1");
+      const clean = url === "/" ? "/?v=65" : url;
+      const withMatch = (matchParam && !clean.includes("match="))
+        ? (clean + (clean.includes("?") ? "&" : "?") + `match=${encodeURIComponent(matchParam)}`)
+        : clean;
+      const targetUrl = withMatch.includes("embed=") ? withMatch : (withMatch + (withMatch.includes("?") ? "&" : "?") + "embed=1");
       if (targetUrl === currentSlideUrl) return;
       currentSlideUrl = targetUrl;
       wipeCurtain.classList.remove("sweeping");
@@ -323,7 +347,8 @@
 
     function connectDirectorWs() {
       const wsProto = location.protocol === "https:" ? "wss:" : "ws:";
-      const ws = new WebSocket(`${wsProto}//${location.host}/ws`);
+      const wsUrl = `${wsProto}//${location.host}/ws` + (matchParam ? `?match=${encodeURIComponent(matchParam)}` : "");
+      const ws = new WebSocket(wsUrl);
       ws.addEventListener("message", (ev) => {
         try {
           const msg = JSON.parse(ev.data);
@@ -338,6 +363,12 @@
           }
           if (msg.type === "crowd_toggle") {
             crowdToggleBtn.click();
+            return;
+          }
+          if (msg.type === "crowd_set") {
+            crowdEnabled = Boolean(msg.enabled);
+            syncCrowdBtn();
+            ensureCrowdPlaying();
             return;
           }
           if (msg.type === "fx" && msg.event && window.triggerEventFx) {
@@ -359,10 +390,20 @@
           } else if (msg.type === "commentary") {
             console.log(`[${msg.speaker}]`, msg.text);
             if (audioEnabled && msg.audio_url) {
-              audioQueue.push({ url: msg.audio_url, slideUrl: msg.slide_url || "", pauseMs: msg.speaker === "host" ? 180 : 320 });
+              audioQueue.push({
+                url: msg.audio_url,
+                slideUrl: msg.slide_url || "",
+                graphic: msg.graphic || null,
+                pauseMs: msg.speaker === "host" ? 180 : 320,
+              });
               playNext();
-            } else if (autoSlideEnabled && msg.slide_url) {
-              switchSlide(msg.slide_url);
+            } else {
+              if (autoSlideEnabled && msg.slide_url) {
+                switchSlide(msg.slide_url);
+              }
+              if (msg.graphic) {
+                postGraphicToSlide(msg.graphic);
+              }
             }
           }
         } catch {}
@@ -421,28 +462,48 @@
 
     crowdToggleBtn.addEventListener("click", () => {
       crowdEnabled = !crowdEnabled;
-      crowdToggleBtn.classList.toggle("active", crowdEnabled);
-      crowdToggleBtn.textContent = crowdEnabled ? "Crowd Noise: ON" : "Crowd Noise: OFF";
+      syncCrowdBtn();
       ensureCrowdPlaying();
     });
 
     // Try starting stadium ambience automatically (works immediately in OBS; falls back to first click in browsers)
     ensureCrowdPlaying();
-    window.addEventListener("pointerdown", ensureCrowdPlaying, { once: true });
+    window.addEventListener("pointerdown", ensureCrowdPlaying);
+    window.addEventListener("keydown", ensureCrowdPlaying);
 
     startDemoBtn.addEventListener("click", async () => {
       if (!audioEnabled) audioToggleBtn.click();
+      if (!crowdEnabled) {
+        crowdEnabled = true;
+        syncCrowdBtn();
+        ensureCrowdPlaying();
+      }
       startDemoBtn.textContent = "● Live Broadcast: ON";
       startDemoBtn.classList.add("active");
       try {
-        const resp = await fetch("/api/broadcast/start", { method: "POST" });
+        const startUrl = matchParam ? `/api/broadcast/start?match=${encodeURIComponent(matchParam)}` : "/api/broadcast/start";
+        const resp = await fetch(startUrl, { method: "POST" });
         const data = await resp.json();
         if (data && data.slide) switchSlide(data.slide);
       } catch {}
     });
 
-    fetch("/api/state").then((r) => (r.ok ? r.json() : null)).then((st) => {
-      if (autoSlideEnabled && st && st.match_status === "prematch" && currentSlideUrl.startsWith("/?")) {
+    const dirStateUrl = matchParam ? `/api/state?match=${encodeURIComponent(matchParam)}` : "/api/state";
+    fetch(dirStateUrl).then((r) => (r.ok ? r.json() : null)).then((st) => {
+      if (!st) return;
+      const teamsText = `${st.batting_team || ""} ${st.bowling_team || ""}`;
+      const isIndNz = /IND|INDIA/i.test(teamsText) && /NZ|NEW ZEALAND/i.test(teamsText);
+      const isStumpsOrPre = st.match_status === "prematch" || /stumps/i.test(st.callout || "");
+      if (isIndNz && isStumpsOrPre) {
+        if (autoSlideEnabled) autoSlideToggleBtn?.click();
+        syncPrematchShowBtn(true);
+        sendPrematchShowCommand(true);
+        slideFrame.addEventListener("load", () => {
+          if (prematchShowEnabled) sendPrematchShowCommand(true);
+        }, { once: true });
+        return;
+      }
+      if (autoSlideEnabled && st.match_status === "prematch" && currentSlideUrl.startsWith("/?")) {
         switchSlide("/final_preview.html");
       }
     }).catch(() => {});

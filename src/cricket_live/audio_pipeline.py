@@ -17,7 +17,6 @@ from .commentary_director import (
     build_next_segment,
     build_next_segment_async,
 )
-from .db import get_all_stories
 from .llm_director import is_llm_configured
 from .models import ScoreboardState
 
@@ -242,7 +241,7 @@ class CommentaryPipeline:
         if lookahead_turn is not None:
             next_task = asyncio.create_task(self._synthesize_turn(lookahead_turn))
 
-        wait_sec = max(0.25, dur - 0.25)
+        wait_sec = max(0.2, dur - 0.45)
         if not interruptible:
             await asyncio.sleep(wait_sec)
             return (True, next_task)
@@ -266,8 +265,7 @@ class CommentaryPipeline:
         return warmed
 
     async def _switch_slide_if_needed(self, url: str) -> None:
-        # Locked to Scoreboard only — no automatic transitions to other slides
-        target = "/"
+        target = (url or "/").strip() or "/"
         if target != self._current_slide:
             self._current_slide = target
             _log_line("SLIDE_LIMELIGHT", target)
@@ -280,7 +278,7 @@ class CommentaryPipeline:
         next_slide_for_queue: str | None = None
 
         def _spawn_ai_prefetch() -> asyncio.Task:
-            recent_texts = [r["text"] for r in self._recent_transcript[-8:]]
+            recent_texts = [r["text"] for r in self._recent_transcript[-12:]]
             return asyncio.create_task(
                 build_next_segment_async(self._get_state(), self.deck, recent_texts)
             )
@@ -345,8 +343,16 @@ class CommentaryPipeline:
                     if turns:
                         # Stay locked on Scoreboard (/) during live play and over breaks
                         await self._switch_slide_if_needed("/")
+                        if not self._active_turns:
+                            recent_texts = [r["text"] for r in self._recent_transcript[-14:]]
+                            next_seg = build_next_segment(curr_sync or self._get_state(), self.deck, recent_lines=recent_texts)
+                            if next_seg:
+                                self._fallback_segments += 1
+                                self._active_turns.extend(next_seg)
+                        if ai_seg_task is None and is_llm_configured():
+                            ai_seg_task = _spawn_ai_prefetch()
                         for idx, t in enumerate(turns):
-                            look = turns[idx + 1] if idx + 1 < len(turns) else None
+                            look = turns[idx + 1] if idx + 1 < len(turns) else (self._active_turns[0] if self._active_turns else None)
                             is_major_call = t[2] in ("live_wicket", "live_six", "live_four")
                             completed, nt = await self._deliver_turn(
                                 t,
@@ -359,41 +365,33 @@ class CommentaryPipeline:
                                 prepared_next = None
                                 break
                             prepared_next = await nt if nt is not None else None
-                    prepared_next = None
                     continue
 
-                # 2. Load next segment (using Nemotron directly during prematch/break/completed, or prefetched live)
+                # 2. Load next segment without blocking on slow LLM calls so audio never goes silent
                 if not self._active_turns:
                     self._interrupt_event.clear()
                     st = self._get_state()
-                    is_non_live = st.match_status in ("prematch", "innings_break", "completed")
 
-                    if ai_seg_task is not None:
+                    recent_texts = [r["text"] for r in self._recent_transcript[-14:]]
+                    spotlight_url = "/"
+                    if ai_seg_task is not None and ai_seg_task.done():
                         try:
-                            seg, _ = await ai_seg_task
+                            seg, spotlight_url = ai_seg_task.result()
                         except Exception:
-                            seg = build_next_segment(st, self.deck)
-                        spotlight_url = "/"
+                            seg, spotlight_url = build_next_segment(st, self.deck, recent_lines=recent_texts, return_slide=True)
                         ai_seg_task = None
-                    elif is_non_live and is_llm_configured():
-                        # Latency doesn't matter during prematch / break / match complete: let Nemotron write every word
-                        recent_texts = [r["text"] for r in self._recent_transcript[-8:]]
-                        seg, _ = await build_next_segment_async(st, self.deck, recent_texts)
-                        spotlight_url = "/"
                     else:
-                        # Instant 0ms bootstrap segment on first live play turn while Nemotron warms up for segment 2
-                        seg = build_next_segment(st, self.deck)
-                        spotlight_url = "/"
+                        seg, spotlight_url = build_next_segment(st, self.deck, recent_lines=recent_texts, return_slide=True)
 
                     if seg and seg[0][2].startswith("ai:"):
                         self._ai_segments += 1
                     else:
                         self._fallback_segments += 1
                     self._active_turns = list(seg)
-                    next_slide_for_queue = spotlight_url
+                    next_slide_for_queue = spotlight_url or "/"
 
                 # Kick off Nemotron AI prefetch in background while current segment plays!
-                if ai_seg_task is None and len(self._active_turns) <= 3:
+                if ai_seg_task is None and is_llm_configured() and len(self._active_turns) <= 3:
                     ai_seg_task = _spawn_ai_prefetch()
 
                 # 3. Speak current turn while pre-synthesizing next turn concurrently
@@ -402,18 +400,27 @@ class CommentaryPipeline:
                     slide_to_show = next_slide_for_queue
                     next_slide_for_queue = None
 
-                    if not self._active_turns and ai_seg_task is not None and ai_seg_task.done():
-                        try:
-                            seg, next_url = ai_seg_task.result()
-                            ai_seg_task = None
-                            if seg and seg[0][2].startswith("ai:"):
-                                self._ai_segments += 1
-                            else:
+                    if not self._active_turns:
+                        if ai_seg_task is not None and ai_seg_task.done():
+                            try:
+                                seg, next_url = ai_seg_task.result()
+                                ai_seg_task = None
+                                if seg and seg[0][2].startswith("ai:"):
+                                    self._ai_segments += 1
+                                else:
+                                    self._fallback_segments += 1
+                                self._active_turns.extend(seg)
+                                next_slide_for_queue = next_url
+                            except Exception:
+                                ai_seg_task = None
+                        if not self._active_turns:
+                            # Ensure lookahead is NEVER None so Fish Audio TTS pre-synthesizes during playback
+                            recent_texts = [r["text"] for r in self._recent_transcript[-14:]]
+                            fallback_seg, next_url = build_next_segment(self._get_state(), self.deck, recent_lines=recent_texts, return_slide=True)
+                            if fallback_seg:
                                 self._fallback_segments += 1
-                            self._active_turns.extend(seg)
-                            next_slide_for_queue = next_url
-                        except Exception:
-                            ai_seg_task = None
+                                self._active_turns.extend(fallback_seg)
+                                next_slide_for_queue = next_url
 
                     lookahead = self._active_turns[0] if self._active_turns else None
                     completed, next_task = await self._deliver_turn(

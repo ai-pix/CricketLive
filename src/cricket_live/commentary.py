@@ -483,30 +483,191 @@ def _int_to_hindi(n: int) -> str:
 
 
 def _expand_numbers_to_hindi(text: str) -> str:
-    """Convert ASCII numbers, decimals, and #ranks into natural Hindi words for clear TTS pronunciation."""
+    """Convert ASCII numbers, decimals, overs, and #ranks into natural spoken Hindi words."""
     import re
 
+    # Strip thousand separators inside numbers (e.g. 207,850 -> 207850)
+    text = re.sub(r"(?<=\d),(?=\d)", "", text)
     # #1, #2, etc. -> नंबर एक, नंबर दो
     text = re.sub(r"#(\d+)", lambda m: f"नंबर {_int_to_hindi(int(m.group(1)))}", text)
+    # Overs like 46.0 ओवर -> छियालीस ओवर; 45.2 ओवर -> पैंतालीस पॉइंट दो ओवर
+    def _overs_repl(m: re.Match) -> str:
+        ov = int(m.group(1))
+        balls = int(m.group(2))
+        if balls == 0:
+            return f"{_int_to_hindi(ov)} ओवर"
+        return f"{_int_to_hindi(ov)} पॉइंट {_HI_UNITS[balls]} ओवर"
+
+    text = re.sub(r"\b(\d+)\.(\d)\s*ओवर\b", _overs_repl, text)
     # Score like 180/4 -> एक सौ अस्सी पर चार
     text = re.sub(
         r"\b(\d{1,3})/(\d{1,2})\b",
         lambda m: f"{_int_to_hindi(int(m.group(1)))} पर {_int_to_hindi(int(m.group(2)))}",
         text,
     )
-    # Decimals like 40.4 or 5.25 -> चालीस दशमलव चार / पाँच दशमलव दो पाँच
+    # Decimals like 2.52 or 15.56 -> दो पॉइंट पाँच दो (natural spoken Hindi instead of दशमलव)
     def _dec_repl(m: re.Match) -> str:
         whole = _int_to_hindi(int(m.group(1)))
         frac_str = m.group(2)
         if len(frac_str) == 1:
-            return f"{whole} दशमलव {_HI_UNITS[int(frac_str)]}"
+            if frac_str == "0":
+                return whole
+            return f"{whole} पॉइंट {_HI_UNITS[int(frac_str)]}"
         digits = " ".join(_HI_UNITS[int(ch)] for ch in frac_str)
-        return f"{whole} दशमलव {digits}"
+        return f"{whole} पॉइंट {digits}"
 
     text = re.sub(r"\b(\d+)\.(\d+)\b", _dec_repl, text)
     # Standalone integers (up to 6 digits)
     text = re.sub(r"\b(\d{1,6})\b", lambda m: _int_to_hindi(int(m.group(1))), text)
     return text
+
+
+_SPOKEN_ENGLISH_TO_HINDI: tuple[tuple[str, str], ...] = (
+    # Venues
+    (r"\bHagley Oval,\s*Christchurch\b", "हेगले ओवल, क्राइस्टचर्च"),
+    (r"\bHagley Oval\b", "हेगले ओवल"),
+    (r"\bChristchurch\b", "क्राइस्टचर्च"),
+    (r"\bBasin Reserve,\s*Wellington\b", "बेसिन रिज़र्व, वेलिंगटन"),
+    (r"\bBasin Reserve\b", "बेसिन रिज़र्व"),
+    (r"\bWellington\b", "वेलिंगटन"),
+    (r"\bEden Park\b", "ईडन पार्क"),
+    (r"\bWest End Park International Cricket Stadium,\s*Doha\b", "वेस्ट एंड पार्क इंटरनेशनल क्रिकेट स्टेडियम, दोहा"),
+    (r"\bWest End Park\b", "वेस्ट एंड पार्क"),
+    (r"\bDoha\b", "दोहा"),
+    (r"\bAsia Cup Rising Stars\b", "एशिया कप राइजिंग स्टार्स"),
+    # Teams & formats
+    (r"\bNEW ZEALAND\b", "न्यूज़ीलैंड"),
+    (r"\bSRI LANKA A\b", "श्रीलंका ए"),
+    (r"\bPAKISTAN A\b", "पाकिस्तान ए"),
+    (r"\bINDIA A\b", "इंडिया ए"),
+    (r"\bINDIA\b", "इंडिया"),
+    (r"\bSL-A\b", "श्रीलंका ए"),
+    (r"\bPAK-A\b", "पाकिस्तान ए"),
+    (r"\bBAN-A\b", "बांग्लादेश ए"),
+    (r"\bIND-A\b", "इंडिया ए"),
+    (r"\bNZ\b", "न्यूज़ीलैंड"),
+    (r"\bIND\b", "इंडिया"),
+    (r"\bAUS\b", "ऑस्ट्रेलिया"),
+    (r"\bENG\b", "इंग्लैंड"),
+    (r"\bSA\b", "साउथ अफ्रीका"),
+    (r"\bSL\b", "श्रीलंका"),
+    (r"\bPAK\b", "पाकिस्तान"),
+    (r"\bBAN\b", "बांग्लादेश"),
+    (r"\bTEST\b", "टेस्ट"),
+    (r"\bONE DAY\b", "वनडे"),
+    (r"\bODI\b", "वनडे"),
+    (r"\bT20I?\b", "टी ट्वेंटी"),
+    # PAK-A & SL-A players
+    (r"\bABDUL SAMAD\b", "अब्दुल समद"),
+    (r"\bA\.?\s*SAMAD\b", "अब्दुल समद"),
+    (r"\bHASAN NAWAZ\b", "हसन नवाज़"),
+    (r"\bH\.?\s*NAWAZ\b", "हसन नवाज़"),
+    (r"\bROHAIL NAZIR\b", "रोहेल नज़ीर"),
+    (r"\bR\.?\s*NAZIR\b", "रोहेल नज़ीर"),
+    (r"\bFARHAN YOUSAF\b", "फरहान यूसुफ"),
+    (r"\bF\.?\s*YOUSAF\b", "फरहान यूसुफ"),
+    (r"\bHAIDER ALI\b", "हैदर अली"),
+    (r"\bH\.?\s*ALI\b", "हैदर अली"),
+    (r"\bSHAMYL HUSSAIN\b", "शामिल हुसैन"),
+    (r"\bS\.?\s*HUSSAIN\b", "शामिल हुसैन"),
+    (r"\bSHAHZAIB KHAN\b", "शाहज़ेब खान"),
+    (r"\bS\.?\s*KHAN\b", "शाहज़ेब खान"),
+    (r"\bMAAZ SADAQAT\b", "माज़ सदाकत"),
+    (r"\bM\.?\s*SADAQAT\b", "माज़ सदाकत"),
+    (r"\bSUFYAN MOQIM\b", "सुफ़ियान मोक़ीम"),
+    (r"\bS\.?\s*MOQIM\b", "सुफ़ियान मोक़ीम"),
+    (r"\bAHMED DANIYAL\b", "अहमद दानियाल"),
+    (r"\bA\.?\s*DANIYAL\b", "अहमद दानियाल"),
+    (r"\bALI RAZA\b", "अली रज़ा"),
+    (r"\bA\.?\s*RAZA\b", "अली रज़ा"),
+    (r"\bDANISH AZIZ\b", "दानिश अज़ीज़"),
+    (r"\bD\.?\s*AZIZ\b", "दानिश अज़ीज़"),
+    (r"\bSAAD MASOOD\b", "साद मसूद"),
+    (r"\bS\.?\s*MASOOD\b", "साद मसूद"),
+    (r"\bPAVAN RATHNAYAKE\b", "पवन रत्नायके"),
+    (r"\bP\.?\s*RATHNAYAKE\b", "पवन रत्नायके"),
+    (r"\bLASITH CROOSPULLE\b", "लसिथ क्रूसपुल्ले"),
+    (r"\bL\.?\s*CROOSPULLE\b", "लसिथ क्रूसपुल्ले"),
+    (r"\bNISHAN MADUSHKA\b", "निशान मदुश्का"),
+    (r"\bN\.?\s*MADUSHKA\b", "निशान मदुश्का"),
+    (r"\bSINETH JAYAWARDENA\b", "सिनेथ जयवर्धने"),
+    (r"\bS\.?\s*JAYAWARDENA\b", "सिनेथ जयवर्धने"),
+    (r"\bNIPUN DHANANJAYA\b", "निपुन धनंजय"),
+    (r"\bN\.?\s*DHANANJAYA\b", "निपुन धनंजय"),
+    (r"\bJANITH LIYANAGE\b", "जनिथ लियानगे"),
+    (r"\bJ\.?\s*LIYANAGE\b", "जनिथ लियानगे"),
+    (r"\bRAVINDU FERNANDO\b", "रविंदु फर्नांडो"),
+    (r"\bR\.?\s*FERNANDO\b", "रविंदु फर्नांडो"),
+    (r"\bWANUJA SAHAN\b", "वानुजा सहन"),
+    (r"\bW\.?\s*SAHAN\b", "वानुजा सहन"),
+    (r"\bLAHIRU SAMARAKOON\b", "लहिरु समरकून"),
+    (r"\bL\.?\s*SAMARAKOON\b", "लहिरु समरकून"),
+    (r"\bVIJAYAKANTH VIYASKANTH\b", "विजयकांत वियासकांत"),
+    (r"\bV\.?\s*VIYASKANTH\b", "विजयकांत वियासकांत"),
+    (r"\bGARUKA SANKETH\b", "गरुका संकेथ"),
+    (r"\bG\.?\s*SANKETH\b", "गरुका संकेथ"),
+    (r"\bV\.?\s*SOORYAVANSHI\b", "वैभव सूर्यवंशी"),
+    (r"\bVAIBHAV SOORYAVANSHI\b", "वैभव सूर्यवंशी"),
+    # India players
+    (r"\bYASHASVI JAISWAL\b", "यशस्वी जायसवाल"),
+    (r"\bY\.?\s*JAISWAL\b", "यशस्वी जायसवाल"),
+    (r"\bKL RAHUL\b", "के एल राहुल"),
+    (r"\bK\.?\s*RAHUL\b", "के एल राहुल"),
+    (r"\bDEVDUTT PADIKKAL\b", "देवदत्त पडिक्कल"),
+    (r"\bD\.?\s*PADIKKAL\b", "देवदत्त पडिक्कल"),
+    (r"\bSHUBMAN GILL\b", "शुभमन गिल"),
+    (r"\bS\.?\s*GILL\b", "शुभमन गिल"),
+    (r"\bRISHABH PANT\b", "ऋषभ पंत"),
+    (r"\bR\.?\s*PANT\b", "ऋषभ पंत"),
+    (r"\bDHRUV JUREL\b", "ध्रुव जुरेल"),
+    (r"\bD\.?\s*JUREL\b", "ध्रुव जुरेल"),
+    (r"\bWASHINGTON SUNDAR\b", "वॉशिंगटन सुंदर"),
+    (r"\bW\.?\s*SUNDAR\b", "वॉशिंगटन सुंदर"),
+    (r"\bANSHUL KAMBOJ\b", "अंशुल कंबोज"),
+    (r"\bA\.?\s*KAMBOJ\b", "अंशुल कंबोज"),
+    (r"\bJASPRIT BUMRAH\b", "जसप्रीत बुमराह"),
+    (r"\bJ\.?\s*BUMRAH\b", "जसप्रीत बुमराह"),
+    (r"\bAKASH DEEP\b", "आकाश दीप"),
+    (r"\bA\.?\s*DEEP\b", "आकाश दीप"),
+    (r"\bGURNOOR BRAR\b", "गुरनूर बरार"),
+    (r"\bG\.?\s*BRAR\b", "गुरनूर बरार"),
+    # New Zealand players
+    (r"\bTOM LATHAM\b", "टॉम लैथम"),
+    (r"\bT\.?\s*LATHAM\b", "टॉम लैथम"),
+    (r"\bDEVON CONWAY\b", "डेवोन कॉनवे"),
+    (r"\bD\.?\s*CONWAY\b", "डेवोन कॉनवे"),
+    (r"\bHENRY NICHOLLS\b", "हेनरी निकोल्स"),
+    (r"\bH\.?\s*NICHOLLS\b", "हेनरी निकोल्स"),
+    (r"\bRACHIN RAVINDRA\b", "रचिन रवींद्र"),
+    (r"\bR\.?\s*RAVINDRA\b", "रचिन रवींद्र"),
+    (r"\bDARYL MITCHELL\b", "डैरिल मिचेल"),
+    (r"\bD\.?\s*MITCHELL\b", "डैरिल मिचेल"),
+    (r"\bTOM BLUNDELL\b", "टॉम ब्लंडेल"),
+    (r"\bT\.?\s*BLUNDELL\b", "टॉम ब्लंडेल"),
+    (r"\bGLENN PHILLIPS\b", "ग्लेन फिलिप्स"),
+    (r"\bG\.?\s*PHILLIPS\b", "ग्लेन फिलिप्स"),
+    (r"\bNATHAN SMITH\b", "नाथन स्मिथ"),
+    (r"\bN\.?\s*SMITH\b", "नाथन स्मिथ"),
+    (r"\bKYLE JAMIESON\b", "काइल जैमीसन"),
+    (r"\bK\.?\s*JAMIESON\b", "काइल जैमीसन"),
+    (r"\bMATT HENRY\b", "मैट हेनरी"),
+    (r"\bM\.?\s*HENRY\b", "मैट हेनरी"),
+    (r"\bJACOB DUFFY\b", "जेकब डफ़ी"),
+    (r"\bJ\.?\s*DUFFY\b", "जेकब डफ़ी"),
+    # Common terms
+    (r"\bMOST RUNS\b", "सबसे ज़्यादा रन"),
+    (r"\bMOST WICKETS\b", "सबसे ज़्यादा विकेट"),
+    (r"\bMOST SIXES\b", "सबसे ज़्यादा छक्के"),
+    (r"\bBEST STRIKE RATE\b", "बेहतरीन स्ट्राइक रेट"),
+    (r"\bWD\b", "वाइड"),
+    (r"\bNB\b", "नो बॉल"),
+    (r"\bLB\b", "लेग बाई"),
+    (r"\bSR\b", "स्ट्राइक रेट"),
+    (r"\bCRR\b", "करंट रन रेट"),
+    (r"\bRRR\b", "रिक्वायर्ड रन रेट"),
+    (r"\bER\b", "इकोनॉमी"),
+    (r"\bvs\.?\b", "बनाम"),
+)
 
 
 def _format_spoken_prosody(text: str, speaker: str, mood: str) -> str:
@@ -517,6 +678,11 @@ def _format_spoken_prosody(text: str, speaker: str, mood: str) -> str:
     if not out:
         return out
     out = out.replace(" — ", ", ").replace(" —", ",").replace("—", ", ")
+    out = out.replace("°C", " डिग्री सेल्सियस").replace("°", " डिग्री")
+    out = out.replace("%", " प्रतिशत")
+    # Convert parenthetical notes like "(25 रन)" into smooth spoken clauses ", 25 रन,"
+    out = re.sub(r"\s*\(\s*([^)]+?)\s*\)\s*", r", \1, ", out)
+    out = out.replace(":", ", ")
     # Expand raw CREX/scoreboard abbreviations into natural spoken Hindi so TTS never switches to English/foreign tokens
     out = re.sub(r"^(?:WD|wd)\b\s*", "वाइड बॉल, ", out)
     out = re.sub(r"^(?:NB|nb)\b\s*", "नो बॉल, ", out)
@@ -527,19 +693,13 @@ def _format_spoken_prosody(text: str, speaker: str, mood: str) -> str:
     out = re.sub(r"^3\s+", "तीन रन, ", out)
     out = re.sub(r"^4\s+", "चौका, ", out)
     out = re.sub(r"^6\s+", "छक्का, ", out)
-    for en, hi in (
-        (r"\bMOST RUNS\b", "सबसे ज़्यादा रन"),
-        (r"\bMOST WICKETS\b", "सबसे ज़्यादा विकेट"),
-        (r"\bMOST SIXES\b", "सबसे ज़्यादा छक्के"),
-        (r"\bBEST STRIKE RATE\b", "सर्वश्रेष्ठ स्ट्राइक रेट"),
-        (r"\bWD\b", "वाइड"),
-        (r"\bNB\b", "नो बॉल"),
-        (r"\bLB\b", "लेग बाई"),
-        (r"\bSR\b", "स्ट्राइक रेट"),
-    ):
+    for en, hi in _SPOKEN_ENGLISH_TO_HINDI:
         out = re.sub(en, hi, out, flags=re.I)
 
     out = _expand_numbers_to_hindi(out)
+    out = re.sub(r"\s*,\s*,+", ", ", out)
+    out = re.sub(r"\s+([,।!?])", r"\1", out)
+    out = re.sub(r"\s{2,}", " ", out).strip(" ,")
 
     if speaker == "host":
         if mood == "excited" and not out.startswith("[excited]"):
@@ -567,20 +727,20 @@ async def synthesize_fish_audio(
 
     if speaker == "expert":
         reference_id = os.getenv("FISH_EXPERT_REFERENCE_ID", "").strip() or os.getenv("FISH_REFERENCE_ID", "").strip()
-        prosody_speed = 1.07 if mood == "excited" else 1.01
+        prosody_speed = 1.08 if mood == "excited" else 1.04
     else:
         reference_id = os.getenv("FISH_REFERENCE_ID", "").strip()
         if mood == "excited":
-            prosody_speed = 1.08
+            prosody_speed = 1.09
         elif mood == "calm":
-            prosody_speed = 1.01
+            prosody_speed = 1.02
         else:
             # Grounded, authoritative studio anchor speed (matching checkpoint)
-            prosody_speed = 1.03
+            prosody_speed = 1.04
 
     model_name = os.getenv("FISH_MODEL", "s2.1-pro-free")
     digest = hashlib.sha256(
-        f"v6|{speaker}|{mood}|{prosody_speed}|{reference_id}|{model_name}|{spoken_text}".encode("utf-8")
+        f"v7|{speaker}|{mood}|{prosody_speed}|{reference_id}|{model_name}|{spoken_text}".encode("utf-8")
     ).hexdigest()[:24]
     TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     disk_path = TTS_CACHE_DIR / f"{speaker}_{digest}.mp3"

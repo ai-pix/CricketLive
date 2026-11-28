@@ -50,6 +50,64 @@ const REFERENCE_PREVIEW_STATE = {
   ],
 };
 
+const IND_NZ_PREVIEW_STATE = {
+  batting_team: "IND",
+  bowling_team: "NZ",
+  runs: 116,
+  wickets: 6,
+  overs: "46.0",
+  partnership: "12(91)",
+  crr: 2.52,
+  rrr: 0.0,
+  target: 0,
+  callout: "STUMPS • DAY 2",
+  callout_tone: "neutral",
+  match_status: "live",
+  match_title: "IND Vs NZ, 2nd Test, IND Vs NZ 2026",
+  series_name: "IND vs NZ 2026",
+  venue: "Hagley Oval, Christchurch",
+  match_date: "Sunday, 29 November, 3:30 AM",
+  head_to_head: "NZ 6 - 2 IND",
+  toss: "IND WON THE TOSS AND OPTED TO BOWL",
+  weather: { temp: "12.6°C", condition: "Overcast", humidity: "89%", rain_chance: "17%" },
+  venue_stats: { matches: 23, win_bat_first: 13, win_bowl_first: 39, avg_1st: 269, avg_2nd: 280, highest_total: "659-6", lowest_total: "95-10", highest_chased: "319/7", pace_pct: 88, spin_pct: 12 },
+  prev_over: { over_number: 45, balls: ["0", "0", "0", "0", "0", "0"], total: 0 },
+  curr_over: { over_number: 46, balls: ["0", "0", "0", "0", "0", "W"], total: 0 },
+  striker: { name: "DHRUV JUREL", runs: 7, balls: 45, fours: 1, sixes: 0, strike_rate: 15.56, on_strike: true, dismissal: "Batting" },
+  non_striker: { name: "WASHINGTON SUNDAR", runs: 10, balls: 60, fours: 0, sixes: 0, strike_rate: 16.67, on_strike: false, dismissal: "Batting" },
+  bowler: { name: "NATHAN SMITH", wickets: 1, runs_conceded: 29, overs: "12.0", maidens: 3, economy: 2.42 },
+  first_innings: { team: "NZ", score: "356-10", overs: "116.3", batters: [], bowlers: [] },
+  batters_list: [
+    { name: "YASHASVI JAISWAL", runs: 0, balls: 6, fours: 0, sixes: 0, strike_rate: 0.0, on_strike: false, dismissal: "b Henry" },
+    { name: "KL RAHUL", runs: 25, balls: 80, fours: 3, sixes: 0, strike_rate: 31.25, on_strike: false, dismissal: "c Conway b Duffy" },
+    { name: "DEVDUTT PADIKKAL", runs: 21, balls: 20, fours: 1, sixes: 1, strike_rate: 105.0, on_strike: false, dismissal: "c Blundell b Jamieson" },
+    { name: "SHUBMAN GILL", runs: 17, balls: 29, fours: 3, sixes: 0, strike_rate: 58.62, on_strike: false, dismissal: "c Latham b Jamieson" },
+    { name: "RISHABH PANT", runs: 23, balls: 39, fours: 1, sixes: 1, strike_rate: 58.97, on_strike: false, dismissal: "c Jamieson b Duffy" },
+    { name: "WASHINGTON SUNDAR", runs: 10, balls: 60, fours: 0, sixes: 0, strike_rate: 16.67, on_strike: false, dismissal: "Batting" },
+    { name: "DHRUV JUREL", runs: 7, balls: 45, fours: 1, sixes: 0, strike_rate: 15.56, on_strike: true, dismissal: "Batting" },
+  ],
+  bowlers_list: [
+    { name: "MATT HENRY", wickets: 1, runs_conceded: 29, overs: "13.0", maidens: 4, economy: 2.23 },
+    { name: "KYLE JAMIESON", wickets: 2, runs_conceded: 33, overs: "13.0", maidens: 4, economy: 2.54 },
+    { name: "NATHAN SMITH", wickets: 1, runs_conceded: 29, overs: "12.0", maidens: 3, economy: 2.42 },
+    { name: "JACOB DUFFY", wickets: 2, runs_conceded: 21, overs: "8.0", maidens: 3, economy: 2.63 },
+  ],
+  batting_xi: [
+    "Y JAISWAL", "K RAHUL", "D PADIKKAL", "S GILL (C)", "R PANT (WK)",
+    "D JUREL", "W SUNDAR", "A KAMBOJ", "J BUMRAH", "A DEEP", "G BRAR",
+  ],
+  bowling_xi: [
+    "T LATHAM (C)", "D CONWAY", "H NICHOLLS", "R RAVINDRA", "D MITCHELL",
+    "T BLUNDELL (WK)", "G PHILLIPS", "N SMITH", "K JAMIESON", "M HENRY", "J DUFFY",
+  ],
+  ticker_items: [
+    "IND 116/6 (46.0) • TRAIL NZ (356) BY 240 RUNS",
+    "DHRUV JUREL 7* (45) • WASHINGTON SUNDAR 10* (60)",
+    "NATHAN SMITH 1-29 (12.0) • KYLE JAMIESON 2-33 (13.0)",
+    "DAY 3 STARTS TOMORROW 3:30 AM IST • HAGLEY OVAL, CHRISTCHURCH",
+  ],
+};
+
 // Built-in local asset map for players in /assets/players/
 const BUILTIN_PLAYER_IMAGES = {
   "TOM LATHAM": "/assets/players/tom_latham__F0.png",
@@ -157,6 +215,24 @@ const REAL_PLAYER_IMAGES = {
   "FARHAN YOUSAF": "/assets/players/real/farhan_yousaf.png",
   "F YOUSAF": "/assets/players/real/farhan_yousaf.png",
   "ALI RAZA": "/assets/players/real/ali_raza.png",
+  "H ALI": "/assets/players/real/haider_ali.png",
+  "D AZIZ": "/assets/players/real/danish_aziz.png",
+  "DANISH AZIZ": "/assets/players/real/danish_aziz.png",
+  "S MASOOD": "/assets/players/real/saad_masood.png",
+  "SAAD MASOOD": "/assets/players/real/saad_masood.png",
+  "H NAWAZ": "/assets/players/real/hasan_nawaz.png",
+  "HASAN NAWAZ": "/assets/players/real/hasan_nawaz.png",
+  "S HUSSAIN": "/assets/players/real/shamyl_hussain.png",
+  "SHAMYL HUSSAIN": "/assets/players/real/shamyl_hussain.png",
+  "S KHAN": "/assets/players/real/shahzaib_khan.png",
+  "SHAHZAIB KHAN": "/assets/players/real/shahzaib_khan.png",
+  "M SADAQAT": "/assets/players/real/maaz_sadaqat.png",
+  "MAAZ SADAQAT": "/assets/players/real/maaz_sadaqat.png",
+  "M I RANDHAWA": "/assets/players/real/mohammad_imran_randhawa.png",
+  "S MOQIM": "/assets/players/real/sufyan_moqim.png",
+  "SUFYAN MOQIM": "/assets/players/real/sufyan_moqim.png",
+  "A DANIYAL": "/assets/players/real/ahmed_daniyal.png",
+  "AHMED DANIYAL": "/assets/players/real/ahmed_daniyal.png",
   "A RAZA": "/assets/players/real/ali_raza.png",
   "HAIDER ALI": "/assets/players/real/haider_ali.png",
   "MOHAMMAD HASNAIN": "/assets/players/real/mohammad_hasnain.png",
@@ -261,6 +337,7 @@ let prematchTimer = null;
 let autoPlayToss = false;
 let autoPlayPitch = false;
 let autoPlayWeather = false;
+let autoStartPrematchShow = false;
 let tossRevealTimer = null;
 const tossConfig = {
   winnerSide: "left",
@@ -276,7 +353,7 @@ const tossConfig = {
   if (params.get("controls") === "1") {
     document.body.classList.add("show-controls");
   }
-  if (params.get("preview") === "1") {
+  if (params.get("preview") === "1" || params.get("preview") === "indnz") {
     previewMode = true;
   }
   if (params.get("toss") === "1") {
@@ -290,6 +367,9 @@ const tossConfig = {
   }
   if (params.get("weather") === "1") {
     autoPlayWeather = true;
+  }
+  if (params.get("prematch_show") === "1" || params.get("prematch_auto") === "1" || params.get("preshow") === "1") {
+    autoStartPrematchShow = true;
   }
 
   const updateScale = () => {
@@ -772,9 +852,13 @@ function isBatterDismissed(batter) {
   return Boolean(batter?.dismissal && !/batting|not out|yet to bat/i.test(batter.dismissal));
 }
 
-let lockedOutStriker = null; // { key, batter } locked on striker card in B&W until new batsman arrives
+const lockedOutBatters = { striker: null, nonStriker: null }; // { key, batter } locked on batter card in B&W until new batsman arrives
 let wicketOutTimer = null;
 let lastWicketOverlayKey = "";
+
+function isPlaceholderBatterName(key) {
+  return !key || /^(batsman [12]|opener [12]|yet to bat|tba|unknown)$/i.test(key);
+}
 
 function hideWicketOutCard() {
   if (wicketOutTimer) {
@@ -794,8 +878,8 @@ function showWicketOutCard(batter, teamName) {
   const fours = Number(batter.fours ?? 0);
   const sixes = Number(batter.sixes ?? 0);
   const sr = Number(batter.strike_rate || (balls > 0 ? (runs / balls) * 100 : 0)).toFixed(2);
-  const dismissal = (batter.dismissal && !/batting|not out|yet to bat/i.test(batter.dismissal))
-    ? batter.dismissal.toUpperCase()
+  const dismissal = isBatterDismissed(batter)
+    ? String(batter.dismissal).toUpperCase()
     : "DISMISSED";
 
   document.getElementById("woFlag").innerHTML = getFlagSvg(teamName);
@@ -828,84 +912,89 @@ function showWicketOutCard(batter, teamName) {
 
   overlay.hidden = false;
   if (wicketOutTimer) clearTimeout(wicketOutTimer);
-  wicketOutTimer = setTimeout(() => {
-    wicketOutTimer = null;
-    overlay.hidden = true;
-  }, 5000);
+  wicketOutTimer = setTimeout(hideWicketOutCard, 5000);
 }
 
+document.getElementById("btnCloseWicketOverlay")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  hideWicketOutCard();
+});
 document.getElementById("wicketOutOverlay")?.addEventListener("click", hideWicketOutCard);
 
-function updateBatterCardWithWicketTransition(side, cardEl, prevBatter, nextBatter, prevPartner, nextPartner, teamName, wicketFell) {
+function resolveOutSide(prevState, nextStriker, nextNonStriker, lastWicketText) {
+  if (isBatterDismissed(nextStriker)) return "striker";
+  if (isBatterDismissed(nextNonStriker)) return "nonStriker";
+  const prevS = prevState?.striker;
+  const prevNs = prevState?.non_striker;
+  if (lastWicketText) {
+    const lwKey = normalizePlayerKey(lastWicketText);
+    const prevNsKey = normalizePlayerKey(prevNs?.name);
+    const prevSKey = normalizePlayerKey(prevS?.name);
+    if (prevNsKey && lwKey.includes(prevNsKey)) return "nonStriker";
+    if (prevSKey && lwKey.includes(prevSKey)) return "striker";
+  }
+  const prevSVisible = prevS?.name && (playerNamesMatch(prevS.name, nextStriker?.name) || playerNamesMatch(prevS.name, nextNonStriker?.name));
+  const prevNsVisible = prevNs?.name && (playerNamesMatch(prevNs.name, nextStriker?.name) || playerNamesMatch(prevNs.name, nextNonStriker?.name));
+  if (prevNs?.name && !prevNsVisible && prevSVisible) return "nonStriker";
+  return "striker";
+}
+
+function updateBatterCardWithWicketTransition(side, cardEl, prevBatter, nextBatter, prevPartner, nextPartner, teamName, wicketFell, isOutSide) {
   const prevKey = normalizePlayerKey(prevBatter?.name);
   const nextKey = normalizePlayerKey(nextBatter?.name);
   const prevPartnerKey = normalizePlayerKey(prevPartner?.name);
   const nextPartnerKey = normalizePlayerKey(nextPartner?.name);
   const samePersonRotated = Boolean(nextKey && nextKey === prevPartnerKey);
-  const isNewBatter = Boolean(prevKey && nextKey && prevKey !== nextKey && !samePersonRotated);
-  const markedOut = Boolean(nextBatter?.dismissal && !/batting|not out/i.test(nextBatter.dismissal));
+  const isNewBatter = Boolean(prevKey && !isPlaceholderBatterName(nextKey) && prevKey !== nextKey && !samePersonRotated);
+  const markedOut = isBatterDismissed(nextBatter);
 
-  // Non-striker card NEVER turns black & white — remains normal color
-  if (side !== "striker") {
-    cardEl?.classList.remove("player-out-bw");
-    if (isNewBatter) {
-      renderBatterCardDom(side, nextBatter, teamName);
-      triggerSlideLtrAnimation(cardEl);
-      return;
-    }
-    if (prevKey && nextKey && prevKey !== nextKey) {
-      triggerSwapAnimation(cardEl);
-    }
-    renderBatterCardDom(side, nextBatter, teamName);
-    return;
-  }
-
-  // Striker card: if already locked B&W awaiting new batsman, keep it locked B&W until a brand-new batsman appears
-  if (lockedOutStriker) {
+  // If this card is locked B&W for the dismissed batsman, hold B&W until replaced by a brand-new batsman
+  const locked = lockedOutBatters[side];
+  if (locked) {
     const newBatsmanArrived = Boolean(
-      nextKey &&
-      nextKey !== lockedOutStriker.key &&
+      !isPlaceholderBatterName(nextKey) &&
+      nextKey !== locked.key &&
       nextKey !== nextPartnerKey &&
       !markedOut
     );
     if (newBatsmanArrived) {
-      lockedOutStriker = null;
+      lockedOutBatters[side] = null;
       renderBatterCardDom(side, nextBatter, teamName);
       triggerSlideLtrAnimation(cardEl);
     } else {
-      renderBatterCardDom(side, lockedOutStriker.batter || nextBatter, teamName);
+      renderBatterCardDom(side, locked.batter || nextBatter, teamName);
       cardEl?.classList.remove("player-slide-ltr", "player-swap");
       cardEl?.classList.add("player-out-bw");
     }
     return;
   }
 
-  // Case A: Wicket fell AND new batter already arrived in same poll -> show dismissed striker in B&W for 1.6s, then slide-in new batter LTR
-  if (wicketFell && isNewBatter) {
-    if (batterOutTimers.striker) clearTimeout(batterOutTimers.striker);
+  // Case A: Wicket fell on this side AND new batter already arrived in same update -> show dismissed batter B&W for 1.6s, then slide-in new batter LTR
+  if (wicketFell && isOutSide && isNewBatter) {
+    if (batterOutTimers[side]) clearTimeout(batterOutTimers[side]);
     renderBatterCardDom(side, prevBatter, teamName);
     cardEl?.classList.remove("player-slide-ltr", "player-swap");
     cardEl?.classList.add("player-out-bw");
-    batterOutTimers.striker = setTimeout(() => {
-      batterOutTimers.striker = null;
+    batterOutTimers[side] = setTimeout(() => {
+      batterOutTimers[side] = null;
       renderBatterCardDom(side, nextBatter, teamName);
       triggerSlideLtrAnimation(cardEl);
     }, 1600);
     return;
   }
 
-  // Case B: Wicket fell (or striker marked out) and replacement hasn't arrived yet -> lock striker card in B&W until new batsman appears
-  if (wicketFell || markedOut) {
-    const outObj = (prevKey && samePersonRotated) ? prevBatter : (nextBatter || prevBatter);
+  // Case B: Wicket fell on this side (or batter marked out) and replacement hasn't arrived yet -> lock card in B&W until new batsman arrives
+  if ((wicketFell && isOutSide) || markedOut) {
+    const outObj = (prevKey && samePersonRotated) ? prevBatter : (isPlaceholderBatterName(nextKey) ? (prevBatter || nextBatter) : (nextBatter || prevBatter));
     const outKey = normalizePlayerKey(outObj?.name) || prevKey || nextKey;
-    lockedOutStriker = { key: outKey, batter: outObj };
+    lockedOutBatters[side] = { key: outKey, batter: outObj };
     renderBatterCardDom(side, outObj, teamName);
     cardEl?.classList.remove("player-slide-ltr", "player-swap");
     cardEl?.classList.add("player-out-bw");
     return;
   }
 
-  if (batterOutTimers.striker) return;
+  if (batterOutTimers[side]) return;
   cardEl?.classList.remove("player-out-bw");
   if (isNewBatter) {
     renderBatterCardDom(side, nextBatter, teamName);
@@ -923,6 +1012,13 @@ function applyState(data) {
   const prevState = currentState;
   const prevOversRaw = prevState ? String(prevState.overs || "0.0") : null;
   currentState = data;
+  if (prematchShowActive && !previewMode) {
+    if (!prematchShowBaseline) {
+      prematchShowBaseline = captureShowBaseline(data);
+    } else if (didLivePlayStart(prematchShowBaseline, data)) {
+      stopPrematchShow({ switchToScoreboard: true });
+    }
+  }
   maybeTriggerOverBreakShowcase(prevOversRaw, data);
 
   document.getElementById("battingTeamName").textContent = data.batting_team || "BATTING";
@@ -980,13 +1076,17 @@ function applyState(data) {
 
   renderOverBalls(data.curr_over, data.overs, data.prev_over);
 
-  const s = data.striker || {};
-  const ns = data.non_striker || {};
+  const rawS = data.striker || {};
+  const rawNs = data.non_striker || {};
+  const enrichDismissal = (b) => {
+    if (!b?.name || isBatterDismissed(b)) return b;
+    const match = (data.batters_list || []).find((item) => playerNamesMatch(item.name, b.name));
+    return (match && isBatterDismissed(match)) ? { ...b, dismissal: match.dismissal } : b;
+  };
+  const s = enrichDismissal(rawS);
+  const ns = enrichDismissal(rawNs);
   const wicketFell = Boolean(prevState && Number(data.wickets || 0) > Number(prevState.wickets || 0));
-  const lastWicketHint =
-    wicketFell && data.last_wicket && data.last_wicket !== prevState?.last_wicket
-      ? data.last_wicket
-      : "";
+  const outSide = wicketFell ? resolveOutSide(prevState, s, ns, data.last_wicket) : null;
 
   const prevSKey = normalizePlayerKey(prevState?.striker?.name);
   const prevNsKey = normalizePlayerKey(prevState?.non_striker?.name);
@@ -994,7 +1094,8 @@ function applyState(data) {
   const nextNsKey = normalizePlayerKey(ns.name);
   const isTrueStrikeSwap = Boolean(
     !wicketFell &&
-    !lockedOutStriker &&
+    !lockedOutBatters.striker &&
+    !lockedOutBatters.nonStriker &&
     !awaitingNewBatter.striker &&
     !awaitingNewBatter.nonStriker &&
     prevSKey &&
@@ -1026,7 +1127,7 @@ function applyState(data) {
       ns,
       data.batting_team,
       wicketFell,
-      lastWicketHint
+      outSide === "striker"
     );
 
     updateBatterCardWithWicketTransition(
@@ -1038,7 +1139,7 @@ function applyState(data) {
       s,
       data.batting_team,
       wicketFell,
-      lastWicketHint
+      outSide === "nonStriker"
     );
   }
 
@@ -1046,8 +1147,8 @@ function applyState(data) {
     let outBatter = null;
     const prevS = prevState?.striker;
     const prevNs = prevState?.non_striker;
-    if (lockedOutStriker?.batter?.name) {
-      outBatter = lockedOutStriker.batter;
+    if (outSide && lockedOutBatters[outSide]?.batter?.name) {
+      outBatter = lockedOutBatters[outSide].batter;
     } else if (prevS?.name && !playerNamesMatch(prevS.name, s.name) && !playerNamesMatch(prevS.name, ns.name)) {
       outBatter = prevS;
     } else if (prevNs?.name && !playerNamesMatch(prevNs.name, s.name) && !playerNamesMatch(prevNs.name, ns.name)) {
@@ -1092,6 +1193,9 @@ function applyState(data) {
   );
 
   renderTicker(data);
+  if (prematchMode) {
+    updatePrematchOverlay();
+  }
 }
 
 /* ===== INTERACTIVE POPUPS (PLAYING XI & PLAYER CARD) ===== */
@@ -1130,17 +1234,121 @@ function playerNamesMatch(nameA, nameB) {
   return firstA[0] === firstB[0];
 }
 
+const FULL_PLAYER_NAMES = {
+  "S HASSAN": "SAIF HASSAN",
+  "A HOSSAIN": "AFIF HOSSAIN",
+  "S H DIPU": "SHAHADAT HOSSAIN DIPU",
+  "M H JOY": "MAHMUDUL HASAN JOY",
+  "S RAHMAN": "SABBIR RAHMAN",
+  "M I ANKON": "MAHIDUL ISLAM ANKON",
+  "R HASAN": "RAKIBUL HASAN",
+  "S M M HASAN": "SM MEHEROB HASAN",
+  "M RUBEL": "MD RUBEL",
+  "R MONDOL": "RIPON MONDOL",
+  "I H EMMON": "IQBAL HOSSAIN EMON",
+  "S HUSSAIN": "SHAMYL HUSSAIN",
+  "M SADAQAT": "MAAZ SADAQAT",
+  "S KHAN": "SHAHZAIB KHAN",
+  "R NAZIR": "ROHAIL NAZIR",
+  "H NAWAZ": "HASAN NAWAZ",
+  "H ALI": "HAIDER ALI",
+  "D AZIZ": "DANISH AZIZ",
+  "S MASOOD": "SAAD MASOOD",
+  "A SAMAD": "ABDUL SAMAD",
+  "F YOUSAF": "FARHAN YOUSAF",
+  "M I RANDHAWA": "MUHAMMAD IMRAN RANDHAWA",
+  "A DANIYAL": "AHMED DANIYAL",
+  "S MOQIM": "SUFYAN MOQIM",
+  "A RAZA": "ALI RAZA",
+  "T LATHAM": "TOM LATHAM",
+  "D CONWAY": "DEVON CONWAY",
+  "H NICHOLLS": "HENRY NICHOLLS",
+  "R RAVINDRA": "RACHIN RAVINDRA",
+  "D MITCHELL": "DARYL MITCHELL",
+  "T BLUNDELL": "TOM BLUNDELL",
+  "G PHILLIPS": "GLENN PHILLIPS",
+  "N SMITH": "NATHAN SMITH",
+  "K JAMIESON": "KYLE JAMIESON",
+  "M HENRY": "MATT HENRY",
+  "J DUFFY": "JACOB DUFFY",
+  "Y JAISWAL": "YASHASVI JAISWAL",
+  "K RAHUL": "KL RAHUL",
+  "D PADIKKAL": "DEVDUTT PADIKKAL",
+  "S GILL": "SHUBMAN GILL",
+  "R PANT": "RISHABH PANT",
+  "D JUREL": "DHRUV JUREL",
+  "W SUNDAR": "WASHINGTON SUNDAR",
+  "A KAMBOJ": "ANSHUL KAMBOJ",
+  "J BUMRAH": "JASPRIT BUMRAH",
+  "A DEEP": "AKASH DEEP",
+  "G BRAR": "GURNOOR BRAR",
+};
+
+function expandPlayerName(rawName) {
+  const clean = String(rawName || "").replace(/\((?:C|WK|VC)\)/gi, "").trim();
+  return FULL_PLAYER_NAMES[clean.toUpperCase()] || clean;
+}
+
 function findBatterRecord(name) {
   if (!currentState) return null;
   if (playerNamesMatch(currentState.striker?.name, name)) return currentState.striker;
   if (playerNamesMatch(currentState.non_striker?.name, name)) return currentState.non_striker;
-  return (currentState.batters_list || []).find((b) => playerNamesMatch(b.name, name)) || null;
+  const fromCurr = (currentState.batters_list || []).find((b) => playerNamesMatch(b.name, name));
+  if (fromCurr) return fromCurr;
+  return (currentState.first_innings?.batters || []).find((b) => playerNamesMatch(b.name, name)) || null;
 }
 
 function findBowlerRecord(name) {
   if (!currentState) return null;
   if (playerNamesMatch(currentState.bowler?.name, name)) return currentState.bowler;
-  return (currentState.bowlers_list || []).find((b) => playerNamesMatch(b.name, name)) || null;
+  const fromCurr = (currentState.bowlers_list || []).find((b) => playerNamesMatch(b.name, name));
+  if (fromCurr) return fromCurr;
+  return (currentState.first_innings?.bowlers || []).find((b) => playerNamesMatch(b.name, name)) || null;
+}
+
+function getTeamXiEntries(side, data = currentState) {
+  if (!data) return { teamName: "", names: [] };
+  const isBatting = side === "batting";
+  const teamName = isBatting ? data.batting_team : data.bowling_team;
+  let xiNames = isBatting ? data.batting_xi : data.bowling_xi;
+  if (!Array.isArray(xiNames) || !xiNames.length) {
+    if (isBatting) {
+      const fromList = (data.batters_list || []).map((b) => b.name);
+      xiNames = Array.from(new Set([data.striker?.name, data.non_striker?.name, ...fromList].filter(Boolean)));
+    } else {
+      const fromList = (data.bowlers_list || []).map((b) => b.name);
+      xiNames = Array.from(new Set([data.bowler?.name, ...fromList].filter(Boolean)));
+    }
+  }
+  return { teamName, names: xiNames.slice(0, 11) };
+}
+
+function buildTeamXiCardPayload(side, rawName, teamName) {
+  const isBatting = side === "batting";
+  const isCapt = /\(C\)/i.test(rawName);
+  const isWk = /\(WK\)/i.test(rawName);
+  const cleanName = rawName.replace(/\((?:C|WK|VC)\)/gi, "").trim();
+  const fullName = expandPlayerName(cleanName);
+  const bat = findBatterRecord(fullName) || findBatterRecord(cleanName);
+  const bowl = findBowlerRecord(fullName) || findBowlerRecord(cleanName);
+  let role = isBatting ? (bat ? "BATTER" : (bowl ? "BOWLER" : "SQUAD PLAYER")) : (bowl ? "BOWLER" : (bat ? "BATTER" : "SQUAD PLAYER"));
+  if (isWk && !bowl) role = "WICKET-KEEPER";
+  if (isCapt && role === "SQUAD PLAYER") role = "CAPTAIN";
+  return {
+    cleanName,
+    fullName,
+    isCapt,
+    isWk,
+    bat,
+    bowl,
+    cardOpts: {
+      name: bat?.name || bowl?.name || fullName,
+      team: teamName,
+      role,
+      batter: bat,
+      bowler: bowl,
+    },
+  };
 }
 
 function openPlayingXI(side) {
@@ -1148,18 +1356,7 @@ function openPlayingXI(side) {
   closeAllModals();
 
   const isBatting = side === "batting";
-  const teamName = isBatting ? currentState.batting_team : currentState.bowling_team;
-  let xiNames = isBatting ? currentState.batting_xi : currentState.bowling_xi;
-
-  if (!Array.isArray(xiNames) || !xiNames.length) {
-    if (isBatting) {
-      const fromList = (currentState.batters_list || []).map((b) => b.name);
-      xiNames = Array.from(new Set([currentState.striker?.name, currentState.non_striker?.name, ...fromList].filter(Boolean)));
-    } else {
-      const fromList = (currentState.bowlers_list || []).map((b) => b.name);
-      xiNames = Array.from(new Set([currentState.bowler?.name, ...fromList].filter(Boolean)));
-    }
-  }
+  const { teamName, names: xiNames } = getTeamXiEntries(side, currentState);
 
   document.getElementById("xiModalFlag").innerHTML = getFlagSvg(teamName);
   document.getElementById("xiModalKicker").textContent = isBatting ? "BATTING TEAM SQUAD" : "BOWLING TEAM SQUAD";
@@ -1168,22 +1365,20 @@ function openPlayingXI(side) {
   const grid = document.getElementById("xiModalGrid");
   grid.innerHTML = "";
 
-  xiNames.slice(0, 11).forEach((rawName) => {
-    const isCapt = /\(C\)/i.test(rawName);
-    const isWk = /\(WK\)/i.test(rawName);
-    const cleanName = rawName.replace(/\((?:C|WK|VC)\)/gi, "").trim();
+  xiNames.forEach((rawName) => {
+    const { cleanName, fullName, isCapt, isWk, bat, bowl, cardOpts } = buildTeamXiCardPayload(side, rawName, teamName);
     const parts = cleanName.split(/\s+/).filter(Boolean);
     const firstName = parts.length > 1 ? parts.slice(0, -1).join(" ") : "";
     const lastName = parts.length > 0 ? parts[parts.length - 1] : cleanName;
 
     const useOriginal = isIndNzTestMatch();
-    const photo = useOriginal ? resolveRealPlayerPhoto(cleanName) : resolvePlayerPhoto(cleanName);
-    const bat = findBatterRecord(cleanName);
-    const bowl = findBowlerRecord(cleanName);
+    const photo = useOriginal
+      ? (resolveRealPlayerPhoto(fullName) || resolveRealPlayerPhoto(cleanName))
+      : (resolvePlayerPhoto(fullName) || resolvePlayerPhoto(cleanName));
     let sub = isBatting ? "BATTER" : "BOWLER";
     if (isWk) sub = "WICKET-KEEPER";
     if (bat) {
-      const star = playerNamesMatch(currentState.striker?.name, cleanName) ? " \u2605" : "";
+      const star = playerNamesMatch(currentState.striker?.name, fullName) ? " \u2605" : "";
       sub = `${bat.runs} (${bat.balls})${star}`;
     } else if (bowl) {
       sub = `${bowl.wickets}-${bowl.runs_conceded} (${bowl.overs})`;
@@ -1199,7 +1394,7 @@ function openPlayingXI(side) {
     btn.innerHTML = `
       <div class="xi-card-top">
         ${badgeHtml}
-        ${photo ? `${useOriginal ? "" : `<div class="xi-jersey">${getJerseySvg(teamName)}</div>`}<img class="xi-portrait${useOriginal ? " real-bust-portrait" : ""}" src="${photo}" alt="${escapeHtml(cleanName)}" />` : `<div class="xi-initials">${getInitials(cleanName)}</div>`}
+        ${photo ? `${useOriginal ? "" : `<div class="xi-jersey">${getJerseySvg(teamName)}</div>`}<img class="xi-portrait${useOriginal ? " real-bust-portrait" : ""}" src="${photo}" alt="${escapeHtml(fullName)}" />` : `<div class="xi-initials">${getInitials(fullName)}</div>`}
       </div>
       <div class="xi-card-bottom">
         <div class="xi-fname">${escapeHtml(firstName || " ")}</div>
@@ -1208,13 +1403,7 @@ function openPlayingXI(side) {
       </div>
     `;
     btn.addEventListener("click", () => {
-      openPlayerCard({
-        name: bat?.name || bowl?.name || cleanName,
-        team: teamName,
-        role: isBatting ? (bat ? "BATTER" : "SQUAD PLAYER") : "BOWLER",
-        batter: bat,
-        bowler: bowl,
-      });
+      openPlayerCard(cardOpts);
     });
     grid.appendChild(btn);
   });
@@ -1640,8 +1829,18 @@ const CAPTAIN_CUTOUT_IMAGES = {
   "A RAZA": "/assets/players/cutout/ali_raza.png",
   "SAIF HASSAN": "/assets/players/saif_hassan__13U.png",
   "S HASSAN": "/assets/players/saif_hassan__13U.png",
-  "ABDUL SAMAD": "/assets/players/abdul_samad__CMY.png",
-  "A SAMAD": "/assets/players/abdul_samad__CMY.png",
+  "ABDUL SAMAD": "/assets/players/real/abdul_samad.png",
+  "A SAMAD": "/assets/players/real/abdul_samad.png",
+  "HASAN NAWAZ": "/assets/players/real/hasan_nawaz.png",
+  "H NAWAZ": "/assets/players/real/hasan_nawaz.png",
+  "HAIDER ALI": "/assets/players/real/haider_ali.png",
+  "H ALI": "/assets/players/real/haider_ali.png",
+  "SHAHZAIB KHAN": "/assets/players/real/shahzaib_khan.png",
+  "S KHAN": "/assets/players/real/shahzaib_khan.png",
+  "SHAMYL HUSSAIN": "/assets/players/real/shamyl_hussain.png",
+  "S HUSSAIN": "/assets/players/real/shamyl_hussain.png",
+  "SUFYAN MOQIM": "/assets/players/real/sufyan_moqim.png",
+  "S MOQIM": "/assets/players/real/sufyan_moqim.png",
 };
 
 function resolveCaptainCutout(name) {
@@ -1671,57 +1870,10 @@ function updatePrematchOverlay() {
   document.getElementById("pmTeamLeft").textContent = leftTeam;
   document.getElementById("pmTeamRight").textContent = rightTeam;
 
-  const FULL_PLAYER_NAMES = {
-    "S HASSAN": "SAIF HASSAN",
-    "A HOSSAIN": "AFIF HOSSAIN",
-    "S H DIPU": "SHAHADAT HOSSAIN DIPU",
-    "M H JOY": "MAHMUDUL HASAN JOY",
-    "S RAHMAN": "SABBIR RAHMAN",
-    "M I ANKON": "MAHIDUL ISLAM ANKON",
-    "R HASAN": "RAKIBUL HASAN",
-    "S M M HASAN": "SM MEHEROB HASAN",
-    "M RUBEL": "MD RUBEL",
-    "R MONDOL": "RIPON MONDOL",
-    "I H EMMON": "IQBAL HOSSAIN EMON",
-    "S HUSSAIN": "SHAMYL HUSSAIN",
-    "M SADAQAT": "MAAZ SADAQAT",
-    "S KHAN": "SHAHZAIB KHAN",
-    "R NAZIR": "ROHAIL NAZIR",
-    "H NAWAZ": "HASAN NAWAZ",
-    "A SAMAD": "ABDUL SAMAD",
-    "F YOUSAF": "FARHAN YOUSAF",
-    "M I RANDHAWA": "MUHAMMAD IMRAN RANDHAWA",
-    "A DANIYAL": "AHMED DANIYAL",
-    "S MOQIM": "SUFYAN MOQIM",
-    "A RAZA": "ALI RAZA",
-    "T LATHAM": "TOM LATHAM",
-    "D CONWAY": "DEVON CONWAY",
-    "H NICHOLLS": "HENRY NICHOLLS",
-    "R RAVINDRA": "RACHIN RAVINDRA",
-    "D MITCHELL": "DARYL MITCHELL",
-    "T BLUNDELL": "TOM BLUNDELL",
-    "G PHILLIPS": "GLENN PHILLIPS",
-    "N SMITH": "NATHAN SMITH",
-    "K JAMIESON": "KYLE JAMIESON",
-    "M HENRY": "MATT HENRY",
-    "J DUFFY": "JACOB DUFFY",
-    "Y JAISWAL": "YASHASVI JAISWAL",
-    "K RAHUL": "KL RAHUL",
-    "D PADIKKAL": "DEVDUTT PADIKKAL",
-    "S GILL": "SHUBMAN GILL",
-    "R PANT": "RISHABH PANT",
-    "D JUREL": "DHRUV JUREL",
-    "W SUNDAR": "WASHINGTON SUNDAR",
-    "A KAMBOJ": "ANSHUL KAMBOJ",
-    "J BUMRAH": "JASPRIT BUMRAH",
-    "A DEEP": "AKASH DEEP",
-    "G BRAR": "GURNOOR BRAR",
-  };
   const findCaptain = (xi, fallback) => {
     if (!Array.isArray(xi) || !xi.length) return fallback;
     const cap = xi.find((n) => /\(C\)/i.test(n));
-    const raw = (cap || xi[0]).replace(/\((?:c|wk|vc)\)/gi, "").trim();
-    return FULL_PLAYER_NAMES[raw.toUpperCase()] || raw;
+    return expandPlayerName(cap || xi[0]);
   };
   const capLeft = findCaptain(data.batting_xi, data.striker?.name || "CAPTAIN");
   const capRight = findCaptain(data.bowling_xi, data.bowler?.name || "CAPTAIN");
@@ -1743,6 +1895,11 @@ function updatePrematchOverlay() {
 
   if (data.match_title) {
     document.getElementById("pmMatchTitle").textContent = String(data.match_title).toUpperCase();
+    const kickerEl = document.getElementById("pmMatchKickerTop");
+    if (kickerEl) {
+      const mK = String(data.match_title).match(/(\d+(?:st|nd|rd|th)\s+(?:Test|T20I?|ODI|Semi[\s-]*Final|Final|Match))/i);
+      kickerEl.textContent = (mK ? mK[1] : String(data.match_title).split(",")[1] || "MATCH PREVIEW").trim().toUpperCase();
+    }
   }
   if (data.venue) {
     document.getElementById("pmVenueName").textContent = String(data.venue).toUpperCase();
@@ -1750,6 +1907,22 @@ function updatePrematchOverlay() {
   if (data.match_date) {
     const dtEl = document.getElementById("pmDateTime");
     if (dtEl) dtEl.textContent = String(data.match_date).toUpperCase();
+    const startTop = document.getElementById("pmStartTimeTop");
+    const mTime = String(data.match_date).match(/(\d{1,2}:\d{2}\s*(?:AM|PM))/i);
+    if (startTop && mTime) startTop.textContent = mTime[1].toUpperCase();
+    if (mTime && window._prematchCountdownTime !== mTime[1].toUpperCase()) {
+      const tm = mTime[1].match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      if (tm) {
+        let hr = parseInt(tm[1], 10) % 12;
+        if (tm[3].toUpperCase() === "PM") hr += 12;
+        const mn = parseInt(tm[2], 10);
+        const now = new Date();
+        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hr, mn, 0);
+        if (target <= now) target.setDate(target.getDate() + 1);
+        prematchSecondsLeft = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
+        window._prematchCountdownTime = mTime[1].toUpperCase();
+      }
+    }
   }
 
   const formatted = formatCountdown(prematchSecondsLeft);
@@ -1787,6 +1960,191 @@ function setPrematchMode(enabled) {
       clearInterval(prematchTimer);
       prematchTimer = null;
     }
+  }
+}
+
+const PREMATCH_SHOW_TIMINGS = {
+  prematch: 12000,
+  toss: 5000,
+  pitch: 8000,
+  weather: 8000,
+  scorecard: 10000,
+  xi: 5000,
+  player: 3000,
+  scoreboard: 12000,
+};
+
+let prematchShowActive = false;
+let prematchShowTimer = null;
+let prematchShowStepIdx = 0;
+let prematchShowBaseline = null;
+
+function captureShowBaseline(data) {
+  if (!data) return null;
+  return {
+    match_status: String(data.match_status || "").toLowerCase(),
+    runs: Number(data.runs ?? 0),
+    wickets: Number(data.wickets ?? 0),
+    overs: String(data.overs || "0.0"),
+    callout: String(data.callout || ""),
+  };
+}
+
+function didLivePlayStart(baseline, data) {
+  if (!baseline || !data) return false;
+  const status = String(data.match_status || "").toLowerCase();
+  const callout = String(data.callout || "");
+  const isHoldCallout = /stumps|pre-match|delay|rain|tea|lunch|drinks|break/i.test(callout);
+  if (baseline.match_status === "prematch" && status === "live" && !isHoldCallout) {
+    return true;
+  }
+  if (
+    Number(data.runs ?? 0) !== baseline.runs ||
+    Number(data.wickets ?? 0) !== baseline.wickets ||
+    String(data.overs || "0.0") !== baseline.overs
+  ) {
+    return true;
+  }
+  if (/stumps|pre-match/i.test(baseline.callout) && callout !== baseline.callout && !isHoldCallout) {
+    return true;
+  }
+  return false;
+}
+
+function syncPrematchShowUi() {
+  const btn = document.getElementById("btnPrematchShow");
+  if (btn) btn.textContent = `Pre-Match Auto: ${prematchShowActive ? "ON" : "OFF"}`;
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "prematch_show_status", enabled: prematchShowActive }, "*");
+    }
+  } catch {}
+}
+
+function buildPrematchShowSteps(data) {
+  const state = data || currentState || IND_NZ_PREVIEW_STATE;
+  const batTeam = String(state?.batting_team || "");
+  const bowlTeam = String(state?.bowling_team || "");
+  const firstSide = /^IND/i.test(batTeam) ? "batting" : (/^IND/i.test(bowlTeam) ? "bowling" : "batting");
+  const secondSide = firstSide === "batting" ? "bowling" : "batting";
+
+  const steps = [
+    {
+      name: "prematch",
+      durationMs: PREMATCH_SHOW_TIMINGS.prematch,
+      run: () => {
+        closeAllModals();
+        setPrematchMode(true);
+      },
+    },
+    {
+      name: "toss",
+      durationMs: PREMATCH_SHOW_TIMINGS.toss,
+      run: () => {
+        triggerTossFromPayload({ toss: (currentState || state)?.toss });
+      },
+    },
+    {
+      name: "pitch",
+      durationMs: PREMATCH_SHOW_TIMINGS.pitch,
+      run: () => {
+        openPitchModal();
+      },
+    },
+    {
+      name: "weather",
+      durationMs: PREMATCH_SHOW_TIMINGS.weather,
+      run: () => {
+        openWeatherModal();
+      },
+    },
+    {
+      name: "scorecard",
+      durationMs: PREMATCH_SHOW_TIMINGS.scorecard,
+      run: () => {
+        openScorecardModal();
+      },
+    },
+  ];
+
+  const appendTeamXiAndPlayers = (side) => {
+    const { teamName, names } = getTeamXiEntries(side, state);
+    steps.push({
+      name: `xi:${teamName || side}`,
+      durationMs: PREMATCH_SHOW_TIMINGS.xi,
+      run: () => openPlayingXI(side),
+    });
+    names.forEach((rawName) => {
+      const { fullName, cardOpts } = buildTeamXiCardPayload(side, rawName, teamName);
+      steps.push({
+        name: `player:${teamName}:${fullName}`,
+        durationMs: PREMATCH_SHOW_TIMINGS.player,
+        run: () => openPlayerCard(cardOpts),
+      });
+    });
+  };
+
+  appendTeamXiAndPlayers(firstSide);
+  appendTeamXiAndPlayers(secondSide);
+
+  steps.push({
+    name: "scoreboard",
+    durationMs: PREMATCH_SHOW_TIMINGS.scoreboard,
+    run: () => {
+      closeAllModals();
+      setPrematchMode(false);
+    },
+  });
+
+  return steps;
+}
+
+function runNextPrematchShowStep() {
+  if (!prematchShowActive) return;
+  const steps = buildPrematchShowSteps(currentState);
+  if (!steps.length) return;
+  const idx = prematchShowStepIdx % steps.length;
+  const step = steps[idx];
+  window._currentPrematchShowStep = step.name;
+  step.run();
+  prematchShowStepIdx = (idx + 1) % steps.length;
+  if (prematchShowTimer) clearTimeout(prematchShowTimer);
+  prematchShowTimer = setTimeout(runNextPrematchShowStep, step.durationMs);
+}
+
+function startPrematchShow() {
+  if (prematchShowTimer) {
+    clearTimeout(prematchShowTimer);
+    prematchShowTimer = null;
+  }
+  clearOverBreakTimers();
+  prematchShowActive = true;
+  prematchShowStepIdx = 0;
+  prematchShowBaseline = captureShowBaseline(currentState);
+  syncPrematchShowUi();
+  runNextPrematchShowStep();
+}
+
+function stopPrematchShow({ switchToScoreboard = true } = {}) {
+  if (prematchShowTimer) {
+    clearTimeout(prematchShowTimer);
+    prematchShowTimer = null;
+  }
+  prematchShowActive = false;
+  prematchShowBaseline = null;
+  window._currentPrematchShowStep = "";
+  if (switchToScoreboard) {
+    closeAllModals();
+    setPrematchMode(false);
+  }
+  syncPrematchShowUi();
+}
+
+function togglePrematchShow() {
+  if (prematchShowActive) {
+    stopPrematchShow({ switchToScoreboard: true });
+  } else {
+    startPrematchShow();
   }
 }
 
@@ -2066,7 +2424,10 @@ function openWeatherModal() {
 
 document.getElementById("btnWeatherReport")?.addEventListener("click", () => openWeatherModal());
 
+document.getElementById("btnPrematchShow")?.addEventListener("click", () => togglePrematchShow());
+
 document.getElementById("btnTogglePrematch")?.addEventListener("click", () => {
+  if (prematchShowActive) stopPrematchShow({ switchToScoreboard: false });
   setPrematchMode(!prematchMode);
 });
 
@@ -2103,7 +2464,8 @@ document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
 
 // Initial render: preview state if ?preview=1, else live API + WebSocket
 if (previewMode) {
-  applyState(REFERENCE_PREVIEW_STATE);
+  const qs = new URLSearchParams(location.search);
+  applyState((qs.get("preview") === "indnz" || qs.get("match") === "indnz") ? IND_NZ_PREVIEW_STATE : REFERENCE_PREVIEW_STATE);
 }
 
 fetch("/api/player-images")
@@ -2158,7 +2520,7 @@ function triggerTossFromPayload(payload) {
 const isTopLevelWindow = window.self === window.top;
 const CROWD_BASE_VOLUME = 0.5;
 const CROWD_DUCK_VOLUME = 0.3;
-let crowdEnabled = true;
+let crowdEnabled = false;
 const commentaryAudioQueue = [];
 let isPlayingCommentary = false;
 
@@ -2166,7 +2528,9 @@ const crowdBgAudio = isTopLevelWindow ? new Audio("/assets/crowd_bg.mp3") : null
 if (crowdBgAudio) {
   crowdBgAudio.loop = true;
   crowdBgAudio.volume = CROWD_BASE_VOLUME;
-  crowdBgAudio.play().catch(() => {});
+  if (crowdEnabled) {
+    crowdBgAudio.play().catch(() => {});
+  }
   const unlockAudio = () => {
     if (crowdEnabled && crowdBgAudio.paused) {
       crowdBgAudio.play().catch(() => {});
@@ -2240,7 +2604,8 @@ function playNextCommentaryAudio() {
   }
   isPlayingCommentary = true;
   if (crowdBgAudio && crowdEnabled) crowdBgAudio.volume = CROWD_DUCK_VOLUME;
-  const audio = new Audio(url);
+  const audio = (typeof entry === "object" && entry?.audio) ? entry.audio : new Audio(url);
+  audio.preload = "auto";
   window._activeCommentaryAudio = audio;
   let finished = false;
   let safetyTimer = null;
@@ -2287,8 +2652,11 @@ function enqueueCommentaryAudio(url, syncedState = null) {
   if (url === lastEnqueuedAudioUrl) return;
   lastEnqueuedAudioUrl = url;
   lastCommentaryReceivedAt = Date.now();
+  const preloaded = new Audio(url);
+  preloaded.preload = "auto";
+  try { preloaded.load(); } catch (_) {}
   if (commentaryAudioQueue.length >= 2) commentaryAudioQueue.shift();
-  commentaryAudioQueue.push({ url, state: syncedState });
+  commentaryAudioQueue.push({ url, state: syncedState, audio: preloaded });
   playNextCommentaryAudio();
 }
 
@@ -2320,7 +2688,7 @@ function connectWebSocket() {
         }
         return;
       }
-      if (payload.type === "control" && payload.action === "crowd_toggle") {
+      if (payload.type === "crowd_toggle" || (payload.type === "control" && payload.action === "crowd_toggle")) {
         toggleCrowdAudio();
         return;
       }
@@ -2333,7 +2701,14 @@ function connectWebSocket() {
         setPrematchMode(false);
         return;
       }
+      if (payload.type === "v2_prematch_show") {
+        const enable = payload.enabled !== undefined ? Boolean(payload.enabled) : !prematchShowActive;
+        if (enable) startPrematchShow();
+        else stopPrematchShow({ switchToScoreboard: true });
+        return;
+      }
       if (payload.type === "v2_prematch") {
+        if (prematchShowActive) stopPrematchShow({ switchToScoreboard: false });
         setPrematchMode(payload.enabled !== undefined ? Boolean(payload.enabled) : !prematchMode);
         return;
       }
@@ -2436,7 +2811,7 @@ function parseOversParts(oversStr) {
 
 function maybeTriggerOverBreakShowcase(prevOversRaw, data) {
   if (prevOversRaw === null) return; // Never trigger on initial page load
-  if (prematchMode || !data || data.match_status === "prematch") return;
+  if (prematchShowActive || prematchMode || !data || data.match_status === "prematch") return;
   const qs = new URLSearchParams(location.search);
   if (qs.get("auto") === "0") return;
 
@@ -2473,46 +2848,87 @@ function maybeTriggerOverBreakShowcase(prevOversRaw, data) {
 }
 
 initChromaKeyBall();
-if (new URLSearchParams(location.search).get("preview") === "1") {
-  applyState(REFERENCE_PREVIEW_STATE);
-  if (new URLSearchParams(location.search).get("wicket") === "1") {
+const _qsPreview = new URLSearchParams(location.search);
+if (_qsPreview.get("preview") === "1" || _qsPreview.get("preview") === "indnz") {
+  const basePreview = (_qsPreview.get("preview") === "indnz" || _qsPreview.get("match") === "indnz")
+    ? IND_NZ_PREVIEW_STATE
+    : REFERENCE_PREVIEW_STATE;
+  applyState(basePreview);
+  if (_qsPreview.get("wicket") === "1") {
+    const isIndNz = _qsPreview.get("preview") === "indnz" || _qsPreview.get("match") === "indnz";
     setTimeout(() => {
-      applyState({
-        ...REFERENCE_PREVIEW_STATE,
-        batting_team: "IND",
-        bowling_team: "NZ",
-        runs: 72,
-        wickets: (REFERENCE_PREVIEW_STATE.wickets || 0) + 1,
-        overs: "22.4",
-        striker: {
-          name: "SHUBMAN GILL",
-          runs: 17,
-          balls: 29,
-          fours: 3,
-          sixes: 0,
-          strike_rate: 58.62,
-          on_strike: true,
-          dismissal: "c Latham b Jamieson",
-        },
-        non_striker: {
-          name: "KL RAHUL",
-          runs: 25,
-          balls: 80,
-          fours: 3,
-          sixes: 0,
-          strike_rate: 31.25,
-          on_strike: false,
-          dismissal: "",
-        },
-        bowler: {
-          name: "KYLE JAMIESON",
-          wickets: 2,
-          runs_conceded: 33,
-          overs: "13.0",
-          maidens: 4,
-          economy: 2.54,
-        },
-      });
+      if (isIndNz) {
+        const nextBatters = (basePreview.batters_list || []).map((b) =>
+          playerNamesMatch(b.name, "DHRUV JUREL")
+            ? { ...b, balls: 46, strike_rate: 15.22, on_strike: false, dismissal: "c Blundell b Smith" }
+            : b
+        );
+        applyState({
+          ...basePreview,
+          runs: 116,
+          wickets: (basePreview.wickets || 0) + 1,
+          overs: "46.1",
+          callout: "WICKET!",
+          callout_tone: "wicket",
+          curr_over: { over_number: 47, balls: ["W"], total: 0 },
+          striker: {
+            name: "DHRUV JUREL",
+            runs: 7,
+            balls: 46,
+            fours: 1,
+            sixes: 0,
+            strike_rate: 15.22,
+            on_strike: true,
+            dismissal: "c Blundell b Smith",
+          },
+          bowler: {
+            name: "NATHAN SMITH",
+            wickets: 2,
+            runs_conceded: 29,
+            overs: "12.1",
+            maidens: 3,
+            economy: 2.38,
+          },
+          batters_list: nextBatters,
+        });
+      } else {
+        applyState({
+          ...basePreview,
+          batting_team: "IND",
+          bowling_team: "NZ",
+          runs: 72,
+          wickets: (basePreview.wickets || 0) + 1,
+          overs: "22.4",
+          striker: {
+            name: "SHUBMAN GILL",
+            runs: 17,
+            balls: 29,
+            fours: 3,
+            sixes: 0,
+            strike_rate: 58.62,
+            on_strike: true,
+            dismissal: "c Latham b Jamieson",
+          },
+          non_striker: {
+            name: "KL RAHUL",
+            runs: 25,
+            balls: 80,
+            fours: 3,
+            sixes: 0,
+            strike_rate: 31.25,
+            on_strike: false,
+            dismissal: "",
+          },
+          bowler: {
+            name: "KYLE JAMIESON",
+            wickets: 2,
+            runs_conceded: 33,
+            overs: "13.0",
+            maidens: 4,
+            economy: 2.54,
+          },
+        });
+      }
     }, 350);
   }
   window.addEventListener("message", (ev) => {
@@ -2547,6 +2963,8 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
         d.bowler?.wickets,
         (d.curr_over?.balls || []).join(","),
         d.batters_list?.length || 0,
+        d.match_status || "",
+        d.callout || "",
       ].join("|");
       if (sig !== lastPolledStateSig) {
         lastPolledStateSig = sig;
@@ -2555,7 +2973,15 @@ if (new URLSearchParams(location.search).get("preview") === "1") {
     } catch (_) {}
   }, 1000);
 }
-if (prematchMode) {
+window.addEventListener("message", (ev) => {
+  if (ev.data?.type === "prematch_show") {
+    if (ev.data.enabled) startPrematchShow();
+    else stopPrematchShow({ switchToScoreboard: true });
+  }
+});
+if (autoStartPrematchShow) {
+  startPrematchShow();
+} else if (prematchMode) {
   setPrematchMode(true);
 }
 if (autoPlayToss) {

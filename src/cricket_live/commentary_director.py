@@ -168,6 +168,39 @@ RULES_AND_CRAFT_LIBRARY: list[tuple[str, list[tuple[str, str]]]] = [
     ),
 ]
 
+TEST_RULES_AND_CRAFT_LIBRARY: list[tuple[str, list[tuple[str, str]]]] = [
+    (
+        "test_seam_channel",
+        [
+            ("expert", "टेस्ट क्रिकेट में ऑफ़-स्टंप के ठीक बाहर चौथे और पाँचवें स्टंप की लाइन सबसे खतरनाक होती है। जब हवा में नमी हो और पिच पर हल्की घास हो, तो तेज़ गेंदबाज़ लगातार एक ही चैनल में गेंद रखकर बल्लेबाज़ को ड्राइव के लिए ललचाते हैं और स्लिप कॉर्डन में कैच निकालते हैं।"),
+        ],
+    ),
+    (
+        "test_leaving_outside_off",
+        [
+            ("expert", "टेस्ट बल्लेबाज़ी में रन बनाने से भी ज़रूरी कला होती है गेंद को छोड़ना। जब नई या अस्सी ओवर के करीब की गेंद हरकत कर रही हो, तो ऑफ़-स्टंप के बाहर की गेंदों को परखकर छोड़ने से गेंदबाज़ की लय टूटती है और उसे स्टंप्स के करीब आने पर मजबूर होना पड़ता है।"),
+        ],
+    ),
+    (
+        "test_session_momentum",
+        [
+            ("expert", "पाँच दिन के टेस्ट मैच में हर सेशन अपने आप में एक छोटा मुकाबला होता है। अगर बल्लेबाज़ी टीम बिना ज़्यादा विकेट गंवाए एक सेशन निकाल ले, तो गेंदबाज़ थकने लगते हैं और अगले सेशन में रन बनाना अपने आप आसान हो जाता है।"),
+        ],
+    ),
+    (
+        "test_trail_and_follow_on",
+        [
+            ("expert", "पहली पारी में जब टीम पीछे चल रही हो, तो सबसे पहला लक्ष्य विपक्षी स्कोर के करीब पहुँचना और फॉलो-ऑन टालना होता है। निचले क्रम के बल्लेबाज़ अगर क्रीज़ पर समय बिताएं, तो एक-एक रन से दबाव धीरे-धीरे कम होने लगता है।"),
+        ],
+    ),
+    (
+        "test_soft_hands_slip",
+        [
+            ("expert", "उछाल और सीम वाली पिचों पर बल्लेबाज़ को हमेशा सॉफ्ट हैंड्स से डिफेंस करना पड़ता है। अगर हाथ सख्त हों तो किनारा तेज़ी से स्लिप तक जाता है, लेकिन ढीले हाथों से खेला गया डिफेंस गेंद की गति को कम कर देता है और कैच अक्सर फील्डर से पहले गिर जाता है।"),
+        ],
+    ),
+]
+
 
 # ---------------------------------------------------------------------------
 # Live On-The-Spot Ball Delivery Script
@@ -219,13 +252,13 @@ def build_live_ball_turns(
             ],
         )
         turns: list[DirectedTurn] = [
-            ("host", call_line, "live_wicket"),
+            ("expert", call_line, "live_wicket"),
             ("expert", expert_line, "live_wicket_analysis"),
         ]
         if ctx.over_completed:
             turns.append(
                 (
-                    "host",
+                    "expert",
                     f"और इसी के साथ ओवर भी समाप्त — {curr.prev_over.over_number} ओवर में आए सिर्फ {curr.prev_over.total} रन।",
                     "over_recap",
                 )
@@ -253,7 +286,7 @@ def build_live_ball_turns(
                 f"इस छक्के ने {bowler} की पूरी लय हिला दी है! अब अगले दो गेंदों पर कप्तान को फील्डिंग बदलने पर मजबूर होना पड़ेगा।",
             ],
         )
-        return ([("host", call_line, "live_six"), ("expert", expert_line, "live_six_analysis")], crex_key or last_spoken_ball_id)
+        return ([("expert", call_line, "live_six"), ("expert", expert_line, "live_six_analysis")], crex_key or last_spoken_ball_id)
 
     # 3. FOUR — Sharp boundary call + technical praise
     if score_diff == 4 or (overs_changed and last_ball == "4"):
@@ -275,7 +308,7 @@ def build_live_ball_turns(
                 f"बहुत बढ़िया शॉट चयन! {striker} ने हवा में रिस्क लेने के बजाय ज़मीन के रास्ते चौका बटोरा, और इससे स्कोरबोर्ड को अच्छी गति मिली।",
             ],
         )
-        return ([("host", call_line, "live_four"), ("expert", expert_line, "live_four_analysis")], crex_key or last_spoken_ball_id)
+        return ([("expert", call_line, "live_four"), ("expert", expert_line, "live_four_analysis")], crex_key or last_spoken_ball_id)
 
     # 4. OVER COMPLETED — Dedicated Over-Break Recap & Tactical Shift
     if ctx.over_completed:
@@ -300,7 +333,7 @@ def build_live_ball_turns(
                 f"बिल्कुल संतुलित ओवर रहा। {team} जानती है कि हाथ में अभी {10 - curr.wickets} विकेट बाकी हैं, इसलिए अगले दो ओवरों में कम से कम एक बाउंड्री प्रति ओवर निकालनी ज़रूरी होगी ताकि रन गति नीचे न गिरे।",
             ],
         )
-        return ([("host", host_recap, "over_break"), ("expert", expert_shift, "over_break_tactics")], crex_key or last_spoken_ball_id)
+        return ([("expert", host_recap, "over_break"), ("expert", expert_shift, "over_break_tactics")], crex_key or last_spoken_ball_id)
 
     # 5. ROUTINE BALL / CREX LIVE DESCRIPTION (Exact CREX commentary)
     if fresh_crex:
@@ -316,7 +349,7 @@ def build_live_ball_turns(
                 f"समझदारी भरी बल्लेबाज़ी, बिना कोई बड़ा रिस्क लिए {score_diff} रन चुरा लिए हैं।",
             ],
         )
-        return ([("host", line, "live_run")], last_spoken_ball_id)
+        return ([("expert", line, "live_run")], last_spoken_ball_id)
 
     if overs_changed:
         line = deck.pick(
@@ -328,7 +361,7 @@ def build_live_ball_turns(
                 f"ऑफ स्टंप के पास सटीक गेंद, {striker} ने सम्मान देकर रोक दिया।",
             ],
         )
-        return ([("host", line, "live_dot")], last_spoken_ball_id)
+        return ([("expert", line, "live_dot")], last_spoken_ball_id)
 
     return ([], last_spoken_ball_id)
 
@@ -427,8 +460,246 @@ def _has_toss_result(toss_text: str) -> bool:
     return any(k in t for k in ("WON THE TOSS", "CHOSE", "ELECTED", "OPTED"))
 
 
+PREMATCH_SLIDE_CATALOG: list[dict[str, object]] = [
+    {
+        "url": "/final_preview.html",
+        "topic": "final_preview",
+        "title": "PAK-A vs SL-A Grand Final Preview",
+        "description": "Grand Final preview slide showing Pakistan A vs Sri Lanka A captains Abdul Samad and Pavan Rathnayake, Doha stadium venue, Sunday 3:30 PM start, and Head-to-Head 1-0 PAK-A.",
+        "stories": [
+            "स्क्रीन पर ग्रैंड फ़ाइनल प्रीव्यू स्लाइड है, जहाँ कल रविवार साढ़े तीन बजे दोहा में पाकिस्तान ए और श्रीलंका ए के बीच एशिया कप राइज़िंग स्टार्स का महामुकाबला खेला जाएगा। अब्दुल समद की आक्रामक टीम और पवन रत्नायके की अजेय श्रीलंका ए आमने-सामने होंगी।",
+            "दोहा के वेस्ट एंड पार्क स्टेडियम में कल ट्रॉफी की जंग होगी। पाकिस्तान ए सेमीफ़ाइनल में बांग्लादेश ए को पाँच विकेट से हराकर पूरे जोश में है, जबकि श्रीलंका ए ने अब तक टूर्नामेंट में एक भी मैच नहीं हारा है।",
+        ],
+    },
+    {
+        "url": "/road_to_final_pak.html",
+        "topic": "road_to_final_pak",
+        "title": "Pakistan A Road to the Final",
+        "description": "Slide featuring Pakistan A semi-final heroes Hasan Nawaz (62*), Shahzaib Khan, Sufyan Moqim (10 wickets), and recent form W-W-W-W-L.",
+        "stories": [
+            "इस स्लाइड पर पाकिस्तान ए का फ़ाइनल तक का सफ़र दिख रहा है। सेमीफ़ाइनल में बांग्लादेश ए के खिलाफ दो सौ तैंतीस रन का पीछा करते हुए हसन नवाज़ ने नाबाद बासठ रन और शाहज़ेब खान ने अर्धशतक जड़कर पाँच विकेट से शानदार जीत दिलाई थी।",
+            "पाकिस्तान ए ने पिछले पाँच में से चार मुकाबले जीते हैं और उनकी सबसे बड़ी ताक़त रहे हैं स्पिनर सुफ़ियान मोक़ीम, जो दस विकेट लेकर टूर्नामेंट के नंबर एक गेंदबाज़ बने हुए हैं।",
+        ],
+    },
+    {
+        "url": "/road_to_final_sl.html",
+        "topic": "road_to_final_sl",
+        "title": "Sri Lanka A Road to the Final",
+        "description": "Slide highlighting Sri Lanka A's unbeaten group run (3W-0L, +2.512 NRR), Pavan Rathnayake, Lasith Croospulle, Nishan Madushka, and Viyaskanth.",
+        "stories": [
+            "स्क्रीन पर श्रीलंका ए की अजेय यात्रा नज़र आ रही है। पवन रत्नायके की कप्तानी में टीम ने ग्रुप स्टेज के तीनों मैच जीते और प्लस दो पॉइंट पाँच एक दो का दमदार नेट रन रेट हासिल किया।",
+            "श्रीलंका ए के पास लसिथ क्रूसपुल्ले और निशान मदुश्का की ठोस ओपनिंग जोड़ी है, और उनके गेंदबाज़ हर विपक्षी बल्लेबाज़ी को बीच के ओवरों में बाँधने में माहिर हैं।",
+        ],
+    },
+    {
+        "url": "/captain_duel.html",
+        "topic": "captain_duel",
+        "title": "Captains Face-Off: Abdul Samad vs Pavan Rathnayake",
+        "description": "Side-by-side comparison of Pakistan A captain Abdul Samad (aggressive finisher) and Sri Lanka A captain Pavan Rathnayake (calm anchor).",
+        "stories": [
+            "यह स्लाइड दोनों कप्तानों की टक्कर दिखा रही है, एक तरफ़ पाकिस्तान ए के कप्तान अब्दुल समद जो तेज़ फ़िनिशिंग और आक्रामक फ़ैसलों के लिए जाने जाते हैं, और दूसरी तरफ़ श्रीलंका ए के शांत कप्तान पवन रत्नायके।",
+            "कल फ़ाइनल में कप्तानी की असली परीक्षा ओवर पंद्रह से पैंतीस के बीच होगी, जब दोनों कप्तान अपने मुख्य स्पिनरों को किस तरह रोटेट करते हैं यही मैच की दिशा तय करेगा।",
+        ],
+    },
+    {
+        "url": "/opener_clash.html",
+        "topic": "opener_clash",
+        "title": "Openers Powerplay Clash",
+        "description": "Openers slide showcasing Rohail Nazir & Hasan Nawaz vs Lasith Croospulle & Nishan Madushka for Overs 1-10.",
+        "stories": [
+            "पावरप्ले ओपनर्स की स्लाइड पर नज़र डालें तो पाकिस्तान ए के लिए रोहेल नज़ीर और हसन नवाज़, जबकि श्रीलंका ए के लिए लसिथ क्रूसपुल्ले और निशान मदुश्का पारी की शुरुआत करेंगे।",
+            "पचास ओवर के फ़ाइनल में पहले दस ओवर में पचपन से पैंसठ रन बिना ज़्यादा विकेट गंवाए बनाना बेहद ज़रूरी होगा, क्योंकि नई गेंद दोहा की लाइट्स में हल्की हरकत ज़रूर करती है।",
+        ],
+    },
+    {
+        "url": "/middle_order_battle.html",
+        "topic": "middle_order_battle",
+        "title": "Middle-Order Engine Room",
+        "description": "Overs 11-40 middle-order comparison featuring Farhan Yousaf, Haider Ali vs Nipun Dhananjaya, Janith Liyanage.",
+        "stories": [
+            "मिडल ऑर्डर स्लाइड बताती है कि ओवर ग्यारह से चालीस के बीच असली शतरंज खेला जाएगा। पाकिस्तान ए की उम्मीदें फरहान यूसुफ और हैदर अली पर टिकी हैं, जो स्पिन के खिलाफ तेज़ी से स्ट्राइक रोटेट करते हैं।",
+            "वहीं श्रीलंका ए के पास निपुन धनंजय और जनिथ लियानगे जैसे संयमित बल्लेबाज़ हैं, जो दबाव में पारी को संभालकर आखिरी दस ओवरों के लिए मंच तैयार करते हैं।",
+        ],
+    },
+    {
+        "url": "/pace_attack.html",
+        "topic": "pace_attack",
+        "title": "New-Ball Pace Threat",
+        "description": "Pace bowling slide featuring Ali Raza, Ahmed Daniyal vs Lahiru Samarakoon, Garuka Sanketh and Doha's 50% pace wicket share.",
+        "stories": [
+            "तेज़ गेंदबाज़ी की इस स्लाइड में दोहा के आँकड़े साफ़ दिख रहे हैं, यहाँ पचास प्रतिशत विकेट पेसर्स के खाते में गए हैं। पाकिस्तान ए के पास अली रज़ा और अहमद दानियाल की तेज़ रफ्तार है।",
+            "उधर श्रीलंका ए के लिए लहिरु समरकून और गरुका संकेथ नई गेंद से स्विंग और डेथ ओवर्स में स्लोअर कटर से बल्लेबाज़ों की परीक्षा लेंगे।",
+        ],
+    },
+    {
+        "url": "/spin_trap.html",
+        "topic": "spin_trap",
+        "title": "Spin Wizards & Middle-Over Choke",
+        "description": "Spin bowling slide showcasing Sufyan Moqim (10 wkts), Maaz Sadaqat vs Vijayakanth Viyaskanth, Wanuja Sahan (50% spin wicket share).",
+        "stories": [
+            "स्पिन ट्रैप स्लाइड पर दोनों टीमों के सबसे बड़े मैच विनर्स हैं। दोहा में पचास प्रतिशत विकेट स्पिनर्स को मिले हैं, और पाकिस्तान ए के पास दस विकेट ले चुके सुफ़ियान मोक़ीम हैं।",
+            "दूसरी तरफ़ श्रीलंका ए के लेग-स्पिनर विजयकांत वियासकांत और वानुजा सहन रन गति पर पूरी तरह ब्रेक लगाने की क्षमता रखते हैं।",
+        ],
+    },
+    {
+        "url": "/wicketkeeper_spotlight.html",
+        "topic": "wicketkeeper_spotlight",
+        "title": "Wicketkeepers Spotlight",
+        "description": "Spotlight on Rohail Nazir (PAK-A) and Nishan Madushka (SL-A) keeping up to the stumps and batting at the top.",
+        "stories": [
+            "विकेटकीपर्स स्पॉटलाइट में रोहेल नज़ीर और निशान मदुश्का की दोहरी भूमिका दिख रही है। दोनों खिलाड़ी न सिर्फ़ टॉप ऑर्डर में रन बनाते हैं, बल्कि स्पिनरों के सामने स्टंप के पास तेज़ ग्लववर्क भी संभालते हैं।",
+            "दोहा जैसी पिच पर जहाँ गेंद हल्का रुककर आती है, वहाँ कीपर का एक तेज़ स्टंपिंग या रिव्यू फ़ैसला पूरे फ़ाइनल का रुख बदल सकता है।",
+        ],
+    },
+    {
+        "url": "/doha_weather_dew.html",
+        "topic": "doha_weather_dew",
+        "title": "Doha Night Weather & Dew Factor",
+        "description": "Weather telemetry for West End Park Stadium, Doha (~26°C, clear skies, 1% rain, evening dew factor).",
+        "stories": [
+            "दोहा के मौसम की स्लाइड दिखा रही है कि कल आसमान बिल्कुल साफ़ रहेगा, तापमान छब्बीस डिग्री के करीब और बारिश की संभावना सिर्फ एक प्रतिशत है।",
+            "दोपहर साढ़े तीन बजे मैच शुरू होने के बाद दूसरी पारी में लाइट्स के नीचे हल्की ओस आ सकती है, जिससे गेंद बल्ले पर ज़्यादा आसानी से आएगी और चेज़ करना फ़ायदेमंद हो सकता है।",
+        ],
+    },
+    {
+        "url": "/doha_pitch_dna.html",
+        "topic": "doha_pitch_dna",
+        "title": "Doha Pitch DNA & Par Score",
+        "description": "Venue stats at West End Park Stadium: Avg 1st innings 268, Avg 2nd 234, Highest chased 319/7, Pace 50% / Spin 50%.",
+        "stories": [
+            "दोहा पिच डीएनए स्लाइड के मुताबिक यहाँ पहली पारी का औसत स्कोर दो सौ अड़सठ और दूसरी पारी का औसत दो सौ चौंतीस रहा है, जबकि हाईएस्ट चेज़ तीन सौ उन्नीस पर सात है।",
+            "पिच से तेज़ गेंदबाज़ों और स्पिनरों दोनों को बराबर पचास-पचास प्रतिशत मदद मिलती है, यानी टॉस जीतकर पहले गेंदबाज़ी करने का फ़ैसला भी बावन प्रतिशत बार सफल रहा है।",
+        ],
+    },
+    {
+        "url": "/h2h_rivalry.html",
+        "topic": "h2h_rivalry",
+        "title": "PAK-A vs SL-A Head-to-Head Rivalry",
+        "description": "Head-to-Head slide showing PAK-A leading SL-A 1-0 including the 2023 Emerging Asia Cup semi-final (322 vs 262).",
+        "stories": [
+            "हेड टू हेड राइवलरी स्लाइड पर नज़र डालें तो पाकिस्तान ए एक-शून्य से आगे है। साल दो हज़ार तेईस के इमर्जिंग एशिया कप सेमीफ़ाइनल में पाकिस्तान ए ने तीन सौ बाईस रन बनाकर साठ रन से जीत दर्ज की थी।",
+            "अब दो हज़ार छब्बीस के फ़ाइनल में श्रीलंका ए के पास हिसाब बराबर करने और ट्रॉफी अपने नाम करने का सुनहरा मौका होगा।",
+        ],
+    },
+    {
+        "url": "/player_spotlight_moqim.html",
+        "topic": "player_spotlight_moqim",
+        "title": "Player Story: Sufyan Moqim (10 Wickets)",
+        "description": "Player story spotlight on PAK-A left-arm wrist spinner Sufyan Moqim, leading wicket-taker of Asia Cup Rising Stars 2026 with 10 scalps.",
+        "stories": [
+            "इस स्लाइड पर टूर्नामेंट के सबसे सफल गेंदबाज़ सुफ़ियान मोक़ीम की कहानी है। दस विकेट के साथ मोक़ीम इस समय पूरे एशिया कप राइज़िंग स्टार्स में नंबर एक पर हैं।",
+            "उनकी लेफ्ट-आर्म रिस्ट स्पिन और तेज़ गुगली बल्लेबाज़ों को क्रीज़ से बाहर निकलने पर मजबूर करती है, और कल श्रीलंका ए के मिडल ऑर्डर के खिलाफ वही सबसे बड़ा हथियार होंगे।",
+        ],
+    },
+    {
+        "url": "/player_spotlight_nawaz.html",
+        "topic": "player_spotlight_nawaz",
+        "title": "Player Story: Hasan Nawaz & Shahzaib Khan",
+        "description": "Player story on PAK-A batters Hasan Nawaz (62*) and Shahzaib Khan who steered the semi-final chase of 233 against Bangladesh A.",
+        "stories": [
+            "हसन नवाज़ और शाहज़ेब खान की जोड़ी की यह कहानी पाकिस्तान ए के आत्मविश्वास को दिखाती है। सेमीफ़ाइनल में दबाव के बीच दोनों ने अर्धशतकीय पारियाँ खेलकर टीम को फ़ाइनल का टिकट दिलाया।",
+            "खासकर हसन नवाज़ का स्ट्राइक रोटेशन और बड़े छक्के लगाने का अंदाज़ कल श्रीलंका ए के स्पिनरों के सामने बेहद अहम रहेगा।",
+        ],
+    },
+    {
+        "url": "/player_spotlight_rathnayake.html",
+        "topic": "player_spotlight_rathnayake",
+        "title": "Player Story: Pavan Rathnayake",
+        "description": "Player story on Sri Lanka A captain Pavan Rathnayake guiding an unbeaten 3W-0L campaign with +2.512 NRR.",
+        "stories": [
+            "श्रीलंका ए के कप्तान पवन रत्नायके की कहानी शांत नेतृत्व की मिसाल है। उनकी कप्तानी में टीम ने ग्रुप स्टेज में लगातार तीन जीत और प्लस दो पॉइंट पाँच एक दो का जबरदस्त नेट रन रेट हासिल किया।",
+            "नंबर तीन या चार पर रत्नायके खुद आकर पारी को जोड़ते हैं और तेज़ गेंदबाज़ी के साथ-साथ स्पिन को बड़ी खूबसूरती से खेलते हैं।",
+        ],
+    },
+    {
+        "url": "/player_spotlight_viyaskanth.html",
+        "topic": "player_spotlight_viyaskanth",
+        "title": "Player Story: Vijayakanth Viyaskanth & Janith Liyanage",
+        "description": "Spotlight on SL-A match-winners Viyaskanth (leg-spin economy) and Janith Liyanage (seam all-rounder).",
+        "stories": [
+            "विजयकांत वियासकांत और जनिथ लियानगे श्रीलंका ए के संतुलन की असली रीढ़ हैं। वियासकांत अपनी सटीक लेग-स्पिन से बीच के ओवरों में रन रोकते हैं और विकेट निकालते हैं।",
+            "वहीं जनिथ लियानगे गेंद और बल्ले दोनों से योगदान देते हैं, जिससे श्रीलंका ए के पास आखिरी ओवरों तक गहराई बनी रहती है।",
+        ],
+    },
+    {
+        "url": "/powerplay_blueprint.html",
+        "topic": "powerplay_blueprint",
+        "title": "First 10 Overs Blueprint",
+        "description": "One Day tactical blueprint for Overs 1-10: two fielders outside the circle, targeting 55-65/1 without losing top-order clusters.",
+        "stories": [
+            "पहले दस ओवर का ब्लूप्रिंट साफ़ कहता है कि फ़ाइनल जैसे बड़े मैच में शुरुआती दो विकेट बचाकर पचपन से पैंसठ रन बनाना जीत की मज़बूत नींव रखता है।",
+            "पावरप्ले में सिर्फ दो फ़ील्डर तीस गज के बाहर होते हैं, इसलिए दोनों ओपनर ड्राइव और कट शॉट्स से तेज़ शुरुआत करने की कोशिश करेंगे।",
+        ],
+    },
+    {
+        "url": "/death_overs_x_factor.html",
+        "topic": "death_overs_x_factor",
+        "title": "Death Overs X-Factor (Overs 41-50)",
+        "description": "Final 10 overs blueprint featuring finishers Abdul Samad, Danish Aziz vs death bowlers Ali Raza and Lahiru Samarakoon.",
+        "stories": [
+            "आखिरी दस ओवर यानी इकतालीस से पचास ओवर फ़ाइनल का सबसे रोमांचक चरण होगा। पाकिस्तान ए के पास अब्दुल समद और दानिश अज़ीज़ जैसे बड़े हिटर हैं।",
+            "लेकिन दोहा की बड़ी सीधी बाउंड्री पर अली रज़ा और लहिरु समरकून की वाइड यॉर्कर तथा धीमे कटर बल्लेबाज़ों को बड़ा शॉट खेलने से रोक सकते हैं।",
+        ],
+    },
+    {
+        "url": "/fan_poll_prediction.html",
+        "topic": "fan_poll_prediction",
+        "title": "Fan Poll & Final Prediction",
+        "description": "Live fan poll percentages and team comparison metrics ahead of PAK-A vs SL-A Final.",
+        "stories": [
+            "फैन पोल और प्रेडिक्शन स्लाइड पर क्रिकेट फैंस के बीच काँटे की टक्कर दिख रही है। एक तरफ़ पाकिस्तान ए की ताबड़तोड़ बल्लेबाज़ी और रिस्ट स्पिन है, तो दूसरी तरफ़ श्रीलंका ए की अजेय लय।",
+            "आँकड़ों के हिसाब से जो टीम कल बीच के ओवरों में कम डॉट बॉल्स खेलेगी और टॉस के बाद ओस का सही इस्तेमाल करेगी, वही ट्रॉफी उठाएगी।",
+        ],
+    },
+    {
+        "url": "/stream_schedule_tomorrow.html",
+        "topic": "stream_schedule_tomorrow",
+        "title": "Tomorrow's Final Countdown & Broadcast Schedule",
+        "description": "Pre-match streaming schedule from tonight into tomorrow Sunday 3:00 PM Toss and 3:30 PM First Ball in Doha.",
+        "stories": [
+            "स्क्रीन पर कल के ग्रैंड फ़ाइनल का पूरा शेड्यूल है। आज रात से लेकर कल दोपहर तीन बजे के टॉस और साढ़े तीन बजे की पहली गेंद तक हमारा यह लाइव शो लगातार चलता रहेगा।",
+            "हर स्लाइड के साथ हम दोनों टीमों की रणनीति, खिलाड़ियों के प्रदर्शन और दोहा के ताज़ा हालात आप तक पहुँचाते रहेंगे, तो हमारे साथ बने रहिए।",
+        ],
+    },
+    {
+        "url": "/prematch.html",
+        "topic": "prematch_overview",
+        "title": "Pre-Match Center & Captains",
+        "description": "Pre-match overview page with team flags, captains, countdown timer, and match venue.",
+        "stories": [
+            "प्री-मैच सेंटर पर पाकिस्तान ए और श्रीलंका ए का पूरा मैचअप तैयार है। कल दोपहर साढ़े तीन बजे दोहा में दोनों टीमें एशिया कप राइज़िंग स्टार्स का खिताब जीतने उतरेंगी।",
+        ],
+    },
+    {
+        "url": "/playing11.html",
+        "topic": "playing_squads",
+        "title": "Squads & Probable Playing XI",
+        "description": "Full squads for Pakistan A and Sri Lanka A showing all 15 squad members and captains/keepers.",
+        "stories": [
+            "दोनों टीमों के पूरे स्क्वाड आपकी स्क्रीन पर हैं। पाकिस्तान ए में अब्दुल समद, रोहेल नज़ीर, हसन नवाज़, फरहान यूसुफ और सुफ़ियान मोक़ीम जैसे मैच विनर शामिल हैं, जबकि श्रीलंका ए के पास पवन रत्नायके, क्रूसपुल्ले, मदुश्का और वियासकांत की मज़बूत टोली है।",
+        ],
+    },
+    {
+        "url": "/leaders.html",
+        "topic": "series_leaders",
+        "title": "Tournament Stats Leaders",
+        "description": "Series leaders slide showing Most Runs, Most Wickets (Sufyan Moqim 10), Most Sixes, and Best Strike Rate.",
+        "stories": [
+            "टूर्नामेंट के टॉप स्टैट्स लीडर्स आपकी स्क्रीन पर हैं, जहाँ गेंदबाज़ी में पाकिस्तान ए के सुफ़ियान मोक़ीम दस विकेट लेकर सबसे आगे हैं। कल फ़ाइनल में भी सबकी निगाहें उन्हीं पर टिकी रहेंगी।",
+        ],
+    },
+]
+
+
+def _pick_prematch_slide(deck: NoRepeatDeck) -> dict[str, object]:
+    return deck.pick("prematch_slide_catalog", PREMATCH_SLIDE_CATALOG)
+
+
 def pick_spotlight_slide(tag: str, state: ScoreboardState, deck: NoRepeatDeck) -> str:
-    """Locked to Scoreboard (/) — no automatic slide switching away from Scorecard."""
+    """Return '/' during live ball play, or rotate showcase slides during prematch."""
+    if state.match_status == "prematch":
+        item = _pick_prematch_slide(deck)
+        return str(item["url"])
     return "/"
 
 
@@ -453,11 +724,17 @@ async def build_next_segment_async(
     is_prematch = state.match_status == "prematch"
     is_break_or_done = state.match_status in ("innings_break", "completed")
     slide_meta: dict[str, str] | None = None
+    picked_slide: dict[str, object] | None = None
 
     if is_prematch:
-        topic = _choose_phase_topic(state, deck)
-        spotlight_url = "/"
-        slide_meta = {"url": "/", "description": "Live Scoreboard & Scorecard"}
+        picked_slide = _pick_prematch_slide(deck)
+        topic = str(picked_slide["topic"])
+        spotlight_url = str(picked_slide["url"])
+        slide_meta = {
+            "url": spotlight_url,
+            "title": str(picked_slide["title"]),
+            "description": str(picked_slide["description"]),
+        }
     elif is_break_or_done:
         topic = _choose_phase_topic(state, deck)
         spotlight_url = "/"
@@ -468,34 +745,21 @@ async def build_next_segment_async(
         slide_meta = {"url": "/", "description": "Live Scoreboard & Scorecard"}
 
     if is_llm_configured():
-        news_item = None
-        story_item = None
-        if topic in ("crex_news",) or (is_break_or_done and topic == "info"):
-            news_list = get_news_items(limit=20)
-            if news_list:
-                news_item = deck.pick("crex_news", news_list)
-        elif topic == "db_story":
-            all_st = get_all_stories()
-            series_low = (state.series_name or "").lower()
-            stories = [
-                s for s in all_st
-                if (s.get("match_context") or "general") == "general"
-                or ((s.get("match_context") or "").lower() in series_low)
-            ] or [s for s in all_st if (s.get("match_context") or "general") == "general"]
-            if stories:
-                story_item = deck.pick("db_story", stories)
-
         llm_turns = await generate_llm_segment(
             state=state,
             topic_hint=topic,
             recent_lines=recent_lines or [],
-            news_cursor_item=news_item,
-            story_item=story_item,
             slide_on_screen=slide_meta,
             timeout_sec=40.0 if (is_break_or_done or is_prematch) else 25.0,
         )
         if llm_turns:
             return (llm_turns, spotlight_url)
+
+    if picked_slide is not None:
+        stories = list(picked_slide.get("stories") or [])
+        chosen = deck.pick(f"slide_story:{topic}", stories) if stories else None
+        if chosen:
+            return ([("expert", str(chosen), f"prematch:{topic}")], spotlight_url)
 
     # Deterministic fallback mapped to core 8 topics
     fallback_topic = {
@@ -515,11 +779,24 @@ _HINDI_TEAM_NAMES: dict[str, str] = {
     "IND-A": "इंडिया ए",
     "SL-A": "श्रीलंका ए",
     "IND": "इंडिया",
+    "NZ": "न्यूज़ीलैंड",
+    "AUS": "ऑस्ट्रेलिया",
+    "ENG": "इंग्लैंड",
+    "SA": "साउथ अफ्रीका",
     "SL": "श्रीलंका",
+    "PAK": "पाकिस्तान",
+    "BAN": "बांग्लादेश",
+    "AFG": "अफ़ग़ानिस्तान",
+    "WI": "वेस्ट इंडीज़",
     "BAN-A": "बांग्लादेश ए",
     "PAK-A": "पाकिस्तान ए",
     "AFG-A": "अफ़ग़ानिस्तान ए",
 }
+
+
+def _is_test_match(state: ScoreboardState) -> bool:
+    meta = f"{state.match_title} {state.series_name}".lower()
+    return "test" in meta
 
 
 def _spoken_team(code: str, default: str = "टीम") -> str:
@@ -533,10 +810,57 @@ def _spoken_form(items: list[str] | None) -> str:
 
 
 def build_next_segment(
-    state: ScoreboardState, deck: NoRepeatDeck, forced_topic: str | None = None
-) -> list[DirectedTurn]:
+    state: ScoreboardState,
+    deck: NoRepeatDeck,
+    forced_topic: str | None = None,
+    recent_lines: list[str] | None = None,
+    return_slide: bool = False,
+) -> list[DirectedTurn] | tuple[list[DirectedTurn], str]:
     """Generate a cohesive, natural solo Expert Hindi commentary segment (no host, no conversation)."""
+    recent_prefixes = {str(ln or "").strip()[:55] for ln in (recent_lines or [])[-14:] if ln}
+    if state.match_status == "prematch" and not forced_topic:
+        for _ in range(len(PREMATCH_SLIDE_CATALOG)):
+            picked = _pick_prematch_slide(deck)
+            stories = list(picked.get("stories") or [])
+            chosen = deck.pick(f"slide_story:{picked['topic']}", stories) if stories else None
+            if chosen:
+                txt = str(chosen)
+                if txt.strip()[:55] not in recent_prefixes:
+                    res = [("expert", txt, f"prematch:{picked['topic']}")]
+                    return (res, str(picked["url"])) if return_slide else res
+        picked = PREMATCH_SLIDE_CATALOG[0]
+        res = [("expert", str(picked["stories"][0]), f"prematch:{picked['topic']}")]
+        return (res, str(picked["url"])) if return_slide else res
+
+    candidate_topics = (
+        [forced_topic]
+        if forced_topic
+        else [
+            _choose_phase_topic(state, deck),
+            "rules_craft",
+            "form_h2h_poll",
+            "pitch_weather",
+            "points_series",
+            "matchup",
+            "situation",
+        ]
+    )
+    fallback_result: list[DirectedTurn] = []
+    for cand in candidate_topics:
+        res = _build_next_segment_for_topic(state, deck, cand)
+        if not fallback_result:
+            fallback_result = res
+        first_txt = (res[0][1].strip()[:55] if res else "")
+        if first_txt and first_txt not in recent_prefixes:
+            return (res, "/") if return_slide else res
+    return (fallback_result, "/") if return_slide else fallback_result
+
+
+def _build_next_segment_for_topic(
+    state: ScoreboardState, deck: NoRepeatDeck, topic: str
+) -> list[DirectedTurn]:
     ctx = analyze_context(None, state)
+    is_test = _is_test_match(state)
     team = _spoken_team(state.batting_team, "टीम")
     bowl_team = _spoken_team(state.bowling_team, "गेंदबाज़ी टीम")
     striker = state.striker.name.title()
@@ -544,28 +868,51 @@ def build_next_segment(
     bowler = state.bowler.name.title()
     venue = state.venue or "स्टेडियम"
 
-    topic = forced_topic or _choose_phase_topic(state, deck)
-
     # 1. MATCH SITUATION & MILESTONE / CHASE WATCH
     if topic == "situation":
         if ctx.striker_near_50:
             return [
-                ("expert", f"नज़रें इस वक्त {striker} पर टिकी हैं जो {state.striker.runs} रन बनाकर अपने अर्धशतक से सिर्फ {50 - state.striker.runs} रन दूर हैं। {striker} ने अब तक {state.striker.fours} चौके और {state.striker.sixes} छक्के जड़े हैं, और {team} को {state.overs} ओवर में {state.runs} पर {state.wickets} के स्कोर से आगे ले जाने की ज़िम्मेदारी इन्हीं के कंधों पर है।", "seg_situation"),
+                ("expert", f"नज़रें इस वक्त {striker} पर टिकी हैं, जो {state.striker.runs} रन बनाकर अपने अर्धशतक से बस {50 - state.striker.runs} रन दूर हैं। {striker} ने अब तक {state.striker.fours} चौके और {state.striker.sixes} छक्के लगाए हैं, और {team} को {state.overs} ओवर में {state.runs} पर {state.wickets} के स्कोर से आगे ले जाने की ज़िम्मेदारी उन्हीं के कंधों पर है।", "seg_situation"),
             ]
         angle = deck.pick("situation_angle", ["chase_math", "wicket_depth", "projected_window"])
         if ctx.is_chase and angle == "chase_math":
             return [
-                ("expert", f"समीकरण बिल्कुल साफ है — {team} को जीत के लिए {ctx.balls_remaining} गेंदों में {ctx.runs_needed} रन की ज़रूरत है। वर्तमान रन रेट {state.crr:.2f} और रिक्वायर्ड रन रेट {state.rrr:.2f} है, ऐसे में {striker} और {non_striker} की {state.partnership} की साझेदारी इस लक्ष्य की रीढ़ बन चुकी है, जबकि {bowl_team} एक विकेट चटकाकर दबाव वापस बनाना चाहेगी।", "seg_situation"),
+                ("expert", f"समीकरण बिल्कुल साफ है, {team} को जीत के लिए {ctx.balls_remaining} गेंदों में {ctx.runs_needed} रन चाहिए। करंट रन रेट {state.crr:.2f} और रिक्वायर्ड रन रेट {state.rrr:.2f} है, ऐसे में {striker} और {non_striker} की {state.partnership} की साझेदारी इस लक्ष्य की रीढ़ बन चुकी है, जबकि {bowl_team} एक विकेट चटकाकर दबाव वापस बनाना चाहेगी।", "seg_situation"),
+            ]
+        if is_test:
+            inn1 = state.first_innings or {}
+            inn1_team = _spoken_team(str(inn1.get("team") or state.bowling_team), bowl_team)
+            inn1_score_str = str(inn1.get("score") or "")
+            m_inn1 = re.match(r"(\d+)", inn1_score_str)
+            inn1_runs = int(m_inn1.group(1)) if m_inn1 else None
+            stumps_prefix = "दिन का खेल समाप्त होने पर " if "stumps" in (state.callout or "").lower() else ""
+            if inn1_runs is not None:
+                diff = inn1_runs - int(state.runs or 0)
+                if diff > 0:
+                    trail_note = f"{inn1_team} के {inn1_runs} रन के जवाब में {team} अभी {diff} रन पीछे है"
+                elif diff < 0:
+                    trail_note = f"{inn1_team} के {inn1_runs} रन से {team} ने {-diff} रन की बढ़त बना ली है"
+                else:
+                    trail_note = f"{team} ने {inn1_team} के {inn1_runs} रन की बराबरी कर ली है"
+            else:
+                trail_note = f"{team} का स्कोर {state.runs} पर {state.wickets} है"
+
+            if angle == "projected_window":
+                return [
+                    ("expert", f"{stumps_prefix}{trail_note}। {state.overs} ओवर में {state.runs} पर {state.wickets} के बाद क्रीज़ पर {striker} और {non_striker} के बीच {state.partnership} की साझेदारी बन चुकी है, और यहाँ से हर ओवर टिके रहना बेहद ज़रूरी है ताकि {bowl_team} के तेज़ गेंदबाज़ों का दबाव कम हो सके।", "seg_situation"),
+                ]
+            return [
+                ("expert", f"{stumps_prefix}स्कोरबोर्ड पर {trail_note}, और हाथ में अभी {10 - curr_wkts(state)} विकेट बाकी हैं। {striker} और {non_striker} की जोड़ी क्रीज़ पर डटी हुई है, क्योंकि टेस्ट मैच में एक मज़बूत साझेदारी पूरे सेशन का रुख पलट सकती है।", "seg_situation"),
             ]
         if angle == "wicket_depth":
             return [
-                ("expert", f"स्कोरकार्ड पर {team} का स्कोर {state.runs} पर {state.wickets} है और हाथ में अभी {10 - curr_wkts(state)} विकेट बाकी हैं। {striker} और {non_striker} के बीच {state.partnership} की साझेदारी टीम को मज़बूत आधार दे रही है, जिससे आने वाले ओवरों में तेज़ी से गियर बदलने का पूरा मौका रहेगा।", "seg_situation"),
+                ("expert", f"स्कोरकार्ड पर {team} का स्कोर {state.runs} पर {state.wickets} है, और हाथ में अभी {10 - curr_wkts(state)} विकेट बाकी हैं। {striker} और {non_striker} के बीच {state.partnership} की साझेदारी टीम को मज़बूत आधार दे रही है, जिससे आने वाले ओवरों में तेज़ी से गियर बदलने का पूरा मौका रहेगा।", "seg_situation"),
             ]
         rem_ov = max(0.0, (20.0 if ctx.overs_float <= 20.5 else 50.0) - ctx.overs_float)
         proj_curr = round(state.runs + rem_ov * state.crr)
         proj_plus = round(state.runs + rem_ov * (state.crr + 1.5))
         return [
-            ("expert", f"प्रोजेक्टेड स्कोर पर नज़र डालें तो {team} इसी {state.crr:.2f} के रन रेट से करीब {proj_curr} तक पहुँच सकती है, लेकिन रफ़्तार बढ़ने पर {proj_plus} भी मुमकिन है। यही कारण है कि {bowl_team} इस समय डॉट बॉल प्रतिशत बढ़ाकर रनों की गति पर लगाम लगाने की कोशिश कर रही है।", "seg_situation"),
+            ("expert", f"प्रोजेक्टेड स्कोर पर नज़र डालें तो {team} इसी {state.crr:.2f} के रन रेट से करीब {proj_curr} तक पहुँच सकती है, लेकिन रफ़्तार बढ़ने पर {proj_plus} भी मुमकिन है। यही कारण है कि {bowl_team} इस समय डॉट बॉल बढ़ाकर रनों की गति पर लगाम लगाने की कोशिश कर रही है।", "seg_situation"),
         ]
 
     # 2. BATTER vs BOWLER MATCHUP & LEADERS
@@ -596,8 +943,13 @@ def build_next_segment(
         if angle == "weather_dew":
             raw_temp = str(w.get("temp") or "").strip()
             safe_temp = "25°C" if not raw_temp or raw_temp.startswith("0") else raw_temp
+            weather_tail = (
+                "ओवरकास्ट और नमी वाले मौसम में तेज़ गेंदबाज़ों को सीम और स्विंग मूवमेंट मिलता है, जिससे बल्लेबाज़ों की कड़ी परीक्षा होती है।"
+                if is_test
+                else "नमी बढ़ने पर रात के मुकाबले में ओस का असर दिख सकता है, जिससे गेंद बल्ले पर थोड़ी फिसलकर आती है और बल्लेबाज़ों को शॉट खेलने में आसानी होती है।"
+            )
             return [
-                ("expert", f"{venue} में मौसम बिल्कुल साफ है — तापमान {safe_temp} और ह्यूमिडिटी {w.get('humidity', '68%')} के करीब है। नमी बढ़ने पर रात के मुकाबले में ओस का असर दिख सकता है, जिससे गेंद बल्ले पर थोड़ी फिसलकर आती है और बल्लेबाज़ों को शॉट खेलने में आसानी होती है।", "seg_pitch"),
+                ("expert", f"{venue} में मौसम बिल्कुल साफ है — तापमान {safe_temp} और ह्यूमिडिटी {w.get('humidity', '68%')} के करीब है। {weather_tail}", "seg_pitch"),
             ]
         if angle == "venue_par":
             return [
@@ -612,6 +964,20 @@ def build_next_segment(
         pt = state.points_table or []
         sl = state.series_leaders or []
         rk = state.icc_rankings or {}
+        if is_test:
+            angle = deck.pick("points_angle_test", ["standings", "series_caps"])
+            if angle == "series_caps" and sl:
+                leader_txt = ", ".join(f"{x.get('category', '')}, {x.get('player', '').title()}, {x.get('value', '')}" for x in sl[:3])
+                return [
+                    ("expert", f"इस टेस्ट सीरीज़ के प्रमुख स्टैट्स लीडर्स पर नज़र डालें तो {leader_txt} सबसे आगे चल रहे हैं। जब सीरीज़ के शीर्ष खिलाड़ी लय में हों, तो विपक्षी टीम उनके खिलाफ खास रणनीति बनाकर उतरती है।", "seg_points"),
+                ]
+            top_teams = ", ".join(
+                f"{_spoken_team(r.get('team', ''), r.get('team', ''))} {r.get('nrr', '')}"
+                for r in pt[:4]
+            )
+            return [
+                ("expert", f"वर्ल्ड टेस्ट चैंपियनशिप की पॉइंट्स टेबल में इस वक्त {top_teams or team} के बीच दिलचस्प दौड़ चल रही है। यहाँ हर टेस्ट मैच के अंक प्रतिशत यानी पीसीटी से डब्ल्यूटीसी फाइनल की राह तय होती है।", "seg_points"),
+            ]
         angle = deck.pick("points_angle", ["standings", "series_caps", "icc_ladder"])
         if angle == "icc_ladder":
             odi_top = ", ".join(f"#{x.get('rank')} {x.get('team')} ({x.get('rating')})" for x in rk.get("odi_teams", [])[:3])
@@ -680,5 +1046,6 @@ def build_next_segment(
                 return [("expert", combined, "seg_story")]
 
     # 8. RULES, BIOMECHANICS & CRAFT DEEP-DIVE
-    rule_id, rule_turns = deck.pick("rules_craft", RULES_AND_CRAFT_LIBRARY)
+    craft_pool = TEST_RULES_AND_CRAFT_LIBRARY if is_test else RULES_AND_CRAFT_LIBRARY
+    rule_id, rule_turns = deck.pick("rules_craft_test" if is_test else "rules_craft", craft_pool)
     return [("expert", txt, f"seg_rule:{rule_id}") for _, txt in rule_turns]

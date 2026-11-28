@@ -57,10 +57,16 @@ PERSONA:
 
 STRICT RULES:
 1. OUTPUT FORMAT: Return ONLY a valid JSON array of 1 to 3 objects: [{"speaker": "expert", "text": "..."}]. Every object MUST have "speaker": "expert". No markdown fences, no commentary outside JSON.
-2. NATURAL SPOKEN HINDI (DEVANAGARI ONLY): Write vivid, high-energy, conversational broadcast Hindi in pure Devanagari (transliterate English cricket terms/names like इंडिया ए, श्रीलंका ए, हेटमायर, चमीरा, नूर अहमद, पावरप्ले, नेट रन रेट). ALWAYS speak full team names like "इंडिया ए" / "भारत ए" and "श्रीलंका ए" (NEVER abbreviations like "आईएनडी-ए" or "एसएल-ए"), and ALWAYS say "जीत" or "हार" instead of "W" or "L". Use natural spoken rhythm ("अरे वाह!", "देखिए...", "कमाल!", commas, "...") instead of stiff bookish prose. Never mix Arabic/Urdu characters or raw English abbreviations.
+2. NATURAL SPOKEN HINDI (100% DEVANAGARI, ZERO ENGLISH LETTERS): Write crisp, vivid, conversational Star Sports Hindi in pure Devanagari ONLY. Transliterate EVERY English player name, venue, team name, and cricket term into natural Hindi phonetics (e.g., "ध्रुव जुरेल", "के एल राहुल", "शुभमन गिल", "टॉम लैथम", "हेगले ओवल, क्राइस्टचर्च", "इंडिया", "न्यूज़ीलैंड", "स्ट्राइक रेट", "सीम मूवमेंट"). NEVER output raw Latin/English letters, parentheses "( )", colons ":", slashes "/", or stiff bookish words ("वर्तमान", "सर्वश्रेष्ठ", "विश्लेषण", "संयम"). Write decimal numbers with "पॉइंट" (e.g., "दो पॉइंट पाँच दो", NOT "2.52"), and use short, natural clauses separated by commas and "।" so the TTS voice flows smoothly without awkward pauses.
 3. CONSISTENT SOLO FLOW: Keep sentences flowing smoothly from one thought to the next as one continuous commentator — no host/co-host handoffs, no "जैसा आपने कहा", no "continue what you were saying", and no mid-match greetings like "नमस्कार दोस्तों".
-4. CREX COMMENTARY REFINEMENT: Whenever live_feed_commentary (from CREX) is provided, refine and elevate those exact ball/ground insights into exciting, natural spoken Hindi broadcast commentary rather than reading raw text robotically.
-5. ZERO HALLUCINATION & NO REPETITION: Use ONLY numbers, scores, wickets, overs, player stats, team names, and news facts explicitly present in the provided JSON context. Never reuse openings/phrasings from recent_spoken_lines_avoid_repeating."""
+4. FORMAT & SITUATION ACCURACY:
+   - Check "match_format" carefully. When match_format is "Test", talk strictly in Test cricket terms (sessions, trail/lead, follow-on, new ball seam & swing, WTC points percentage) — NEVER mention T20/ODI terms like Powerplay, Death Overs, Net Run Rate, Semifinals, or Impact Player.
+   - Check "innings_trail_or_lead" and "first_innings" BEFORE talking about lead or trail. NEVER say a trailing team has a "lead" ("लीड"/"बढ़त").
+   - Check "callout". If callout includes "STUMPS", clearly frame the state as end-of-day Stumps (looking ahead to the next day's play), NOT live balls being bowled right now.
+5. ZERO REPETITION & FRESH ANGLE EVERY TURN:
+   - Read "recent_spoken_lines_avoid_repeating" carefully. NEVER reuse the same opening words ("स्क्रीन पर", "और लीजिए दोस्तों", "हेगले ओवल"), phrasing, or points you already spoke recently.
+   - DO NOT re-recite the full scoreboard (runs, wickets, overs, batters' scores) in every segment! Mention the full score ONLY when topic_focus is "situation". When topic_focus is "rules_craft", "pitch_weather", "points_series", or "form_h2h_poll", jump DIRECTLY into that match insight, cricket craft analysis, or stat without repeating the current score again. Never tell off-topic trivia stories or external news.
+   - Use ONLY numbers, scores, wickets, overs, player stats, team names, and news facts explicitly present in the provided JSON context. Never hallucinate."""
 
 
 def is_llm_configured() -> bool:
@@ -73,13 +79,23 @@ def _extract_json_array(raw: str) -> list[dict] | None:
         txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.S).strip()
     start = txt.find("[")
     end = txt.rfind("]")
-    if start == -1 or end <= start:
-        return None
-    try:
-        parsed = json.loads(txt[start : end + 1])
-        return parsed if isinstance(parsed, list) else None
-    except Exception:
-        return None
+    if start != -1 and end > start:
+        try:
+            parsed = json.loads(txt[start : end + 1])
+            if isinstance(parsed, list):
+                return parsed
+        except Exception:
+            pass
+    # Recover complete text fields if the LLM output truncated before closing ']'
+    recovered: list[dict] = []
+    for m in re.finditer(r'"text"\s*:\s*"((?:[^"\\]|\\.)*)"', txt):
+        try:
+            val = json.loads(f'"{m.group(1)}"')
+            if isinstance(val, str) and len(val.strip()) >= 12:
+                recovered.append({"speaker": "expert", "text": val.strip()})
+        except Exception:
+            continue
+    return recovered or None
 
 
 async def generate_llm_segment(
@@ -109,9 +125,28 @@ async def generate_llm_segment(
         bat_full: expand_form_list(raw_form.get("batting")),
         bowl_full: expand_form_list(raw_form.get("bowling")),
     }
+    meta_low = f"{state.match_title} {state.series_name}".lower()
+    match_format = "Test" if "test" in meta_low else ("ODI" if ("odi" in meta_low or "one day" in meta_low) else "T20")
+    inn1 = state.first_innings or {}
+    inn1_team = expand_team_name(str(inn1.get("team") or ""))
+    inn1_score_str = str(inn1.get("score") or "")
+    m_inn1 = re.match(r"(\d+)", inn1_score_str)
+    inn1_runs = int(m_inn1.group(1)) if m_inn1 else None
+    trail_or_lead = ""
+    if inn1_runs is not None and inn1_team:
+        diff = inn1_runs - int(state.runs or 0)
+        if diff > 0:
+            trail_or_lead = f"{bat_full} trail {inn1_team} by {diff} runs (opponent 1st innings: {inn1_score_str})"
+        elif diff < 0:
+            trail_or_lead = f"{bat_full} lead {inn1_team} by {-diff} runs (opponent 1st innings: {inn1_score_str})"
+        else:
+            trail_or_lead = f"Scores level with {inn1_team} ({inn1_score_str})"
+
     compact_ctx: dict[str, object] = {
         "topic_focus": topic_hint,
+        "match_format": match_format,
         "match_status": state.match_status,
+        "callout": state.callout,
         "match_result": state.match_result,
         "match": f"{bat_full} vs {bowl_full} — {state.match_title}",
         "series": state.series_name,
@@ -119,6 +154,7 @@ async def generate_llm_segment(
         "toss": state.toss,
         "teams": {"batting_team": bat_full, "bowling_team": bowl_full},
         "score": f"{bat_full} {state.runs}/{state.wickets} in {state.overs} ov (vs {bowl_full})",
+        "innings_trail_or_lead": trail_or_lead,
         "crr": state.crr,
         "rrr": state.rrr,
         "target": state.target,
@@ -146,10 +182,12 @@ async def generate_llm_segment(
         },
         "quiz_prompt": state.quiz_prompt,
         "recent_balls": [f"{b['overs']} -> {b['runs']}/{b['wickets']} ({b['callout']})" for b in recent_balls[:4]],
-        "recent_spoken_lines_avoid_repeating": recent_lines[-6:],
+        "recent_spoken_lines_avoid_repeating": recent_lines[-12:],
     }
     if state.live_commentary:
-        compact_ctx["live_feed_commentary"] = state.live_commentary[:900]
+        lc = state.live_commentary[:900]
+        if not any(kw in lc for kw in ("विदाई ले रहा", "अलविदा", "मेरे सहयोगियों")):
+            compact_ctx["live_feed_commentary"] = lc
     if slide_on_screen:
         compact_ctx["graphic_slide_currently_on_screen"] = slide_on_screen
     if news_cursor_item:
@@ -160,8 +198,9 @@ async def generate_llm_segment(
         compact_ctx["story_seed_to_retell_naturally"] = f"{story_item.get('host_line', '')} {story_item.get('expert_line', '')}"
 
     stage_note = (
-        f" The match/innings is {state.match_status} ({state.match_result or 'break'}). Analyze the full graphic shown in graphic_slide_currently_on_screen in deep conversational Hindi."
-        if is_break_or_done
+        f" The match is {state.match_status} ({state.match_result or 'pre-match buildup'}). "
+        f"DESCRIBE the exact slide currently on screen (graphic_slide_currently_on_screen), its featured players, their stats/performance, and an engaging story about this match in crisp conversational Hindi."
+        if (is_break_or_done or state.match_status == "prematch")
         else " Connect naturally to graphic_slide_currently_on_screen while live play continues."
     )
     if state.live_commentary:
@@ -178,7 +217,7 @@ async def generate_llm_segment(
             {"role": "user", "content": user_prompt},
         ],
         "temperature": 0.75,
-        "max_tokens": 1200 if is_break_or_done else 800,
+        "max_tokens": 1600,
         "reasoning": {"effort": "none"},
     }
     headers = {
@@ -186,7 +225,7 @@ async def generate_llm_segment(
         "Content-Type": "application/json",
     }
 
-    attempts = 2 if is_break_or_done else 1
+    attempts = 2
     for attempt in range(attempts):
         try:
             async with httpx.AsyncClient(timeout=effective_timeout) as client:

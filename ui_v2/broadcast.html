@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cricket Live — Interactive Broadcast Scoreboard</title>
+  <link rel="icon" href="/assets/innings_one_logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="broadcast.css?v=65" />
+  <link rel="stylesheet" href="broadcast.css?v=68" />
   <link rel="stylesheet" href="/fx.css?v=2" />
 </head>
 <body>
@@ -50,8 +51,8 @@
             <span class="overs-val" id="battingOvers">12.0</span>
           </div>
           <div class="prematch-panel-info" aria-hidden="true">
-            <div class="pm-top-kicker">2ND SEMI-FINAL</div>
-            <div class="pm-top-val" id="pmStartTimeTop">3:30 PM</div>
+            <div class="pm-top-kicker" id="pmMatchKickerTop">2ND TEST</div>
+            <div class="pm-top-val" id="pmStartTimeTop">3:30 AM</div>
           </div>
         </div>
 
@@ -352,6 +353,7 @@
       <!-- WICKET OUT OVERLAY (AUTO-CLOSES AFTER 5 SECONDS) -->
       <div class="wicket-out-backdrop" id="wicketOutOverlay" hidden>
         <div class="wicket-out-card" role="dialog" aria-modal="true" aria-labelledby="woHeadline">
+          <button type="button" class="modal-close wo-close-btn" id="btnCloseWicketOverlay" aria-label="Close Wicket Layout">&times;</button>
           <div class="wo-left">
             <img class="wo-portrait" id="woImg" alt="" />
             <div class="wo-initials" id="woInitials">SG</div>
@@ -760,6 +762,7 @@
 
     <!-- Floating Quick Controls (hover bottom-right or press C / ?controls=1) -->
     <div class="quick-controls" id="quickControls">
+      <button type="button" class="qc-btn" id="btnPrematchShow">Pre-Match Auto: OFF</button>
       <button type="button" class="qc-btn" id="btnTogglePrematch">Pre-Match: OFF</button>
       <button type="button" class="qc-btn" id="btnPitchReport">Pitch Report</button>
       <button type="button" class="qc-btn" id="btnWeatherReport">Weather</button>
@@ -773,6 +776,6 @@
   </main>
 
   <script src="/fx.js?v=2"></script>
-  <script src="broadcast.js?v=65"></script>
+  <script src="broadcast.js?v=75"></script>
 </body>
 </html>

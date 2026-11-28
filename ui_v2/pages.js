@@ -90,6 +90,50 @@ const PLAYER_PHOTO_MAP = {
   "F YOUSAF": "/assets/players/real/farhan_yousaf.png?v=58",
   "ALI RAZA": "/assets/players/real/ali_raza.png?v=58",
   "A RAZA": "/assets/players/real/ali_raza.png?v=58",
+  "ABDUL SAMAD": "/assets/players/real/abdul_samad.png?v=58",
+  "A SAMAD": "/assets/players/real/abdul_samad.png?v=58",
+  "HASAN NAWAZ": "/assets/players/real/hasan_nawaz.png?v=58",
+  "H NAWAZ": "/assets/players/real/hasan_nawaz.png?v=58",
+  "HAIDER ALI": "/assets/players/real/haider_ali.png?v=58",
+  "H ALI": "/assets/players/real/haider_ali.png?v=58",
+  "SHAMYL HUSSAIN": "/assets/players/real/shamyl_hussain.png?v=58",
+  "S HUSSAIN": "/assets/players/real/shamyl_hussain.png?v=58",
+  "SHAHZAIB KHAN": "/assets/players/real/shahzaib_khan.png?v=58",
+  "S KHAN": "/assets/players/real/shahzaib_khan.png?v=58",
+  "MAAZ SADAQAT": "/assets/players/real/maaz_sadaqat.png?v=58",
+  "M SADAQAT": "/assets/players/real/maaz_sadaqat.png?v=58",
+  "MUHAMMAD IMRAN RANDHAWA": "/assets/players/real/mohammad_imran_randhawa.png?v=58",
+  "M I RANDHAWA": "/assets/players/real/mohammad_imran_randhawa.png?v=58",
+  "DANISH AZIZ": "/assets/players/real/danish_aziz.png?v=58",
+  "D AZIZ": "/assets/players/real/danish_aziz.png?v=58",
+  "SAAD MASOOD": "/assets/players/real/saad_masood.png?v=58",
+  "S MASOOD": "/assets/players/real/saad_masood.png?v=58",
+  "SUFYAN MOQIM": "/assets/players/real/sufyan_moqim.png?v=58",
+  "S MOQIM": "/assets/players/real/sufyan_moqim.png?v=58",
+  "AHMED DANIYAL": "/assets/players/real/ahmed_daniyal.png?v=58",
+  "A DANIYAL": "/assets/players/real/ahmed_daniyal.png?v=58",
+  "LASITH CROOSPULLE": "/assets/players/real/lasith_croospulle.png?v=58",
+  "L CROOSPULLE": "/assets/players/real/lasith_croospulle.png?v=58",
+  "NISHAN MADUSHKA": "/assets/players/real/nishan_madushka.jpg?v=58",
+  "N MADUSHKA": "/assets/players/real/nishan_madushka.jpg?v=58",
+  "PAVAN RATHNAYAKE": "/assets/players/real/pavan_rathnayake.jpg?v=58",
+  "P RATHNAYAKE": "/assets/players/real/pavan_rathnayake.jpg?v=58",
+  "SINETH JAYAWARDENA": "/assets/players/real/sineth_jayawardena.jpg?v=58",
+  "S JAYAWARDENA": "/assets/players/real/sineth_jayawardena.jpg?v=58",
+  "NIPUN DHANANJAYA": "/assets/players/real/nipun_dhananjaya.jpg?v=58",
+  "N DHANANJAYA": "/assets/players/real/nipun_dhananjaya.jpg?v=58",
+  "JANITH LIYANAGE": "/assets/players/real/janith_liyanage.jpg?v=58",
+  "J LIYANAGE": "/assets/players/real/janith_liyanage.jpg?v=58",
+  "RAVINDU FERNANDO": "/assets/players/real/ravindu_fernando.jpg?v=58",
+  "R FERNANDO": "/assets/players/real/ravindu_fernando.jpg?v=58",
+  "WANUJA SAHAN": "/assets/players/real/wanuja_sahan.jpg?v=58",
+  "W SAHAN": "/assets/players/real/wanuja_sahan.jpg?v=58",
+  "LAHIRU SAMARAKOON": "/assets/players/real/lahiru_samarakoon.jpg?v=58",
+  "L SAMARAKOON": "/assets/players/real/lahiru_samarakoon.jpg?v=58",
+  "VIJAYAKANTH VIYASKANTH": "/assets/players/real/vijayakanth_viyaskanth.jpg?v=58",
+  "V VIYASKANTH": "/assets/players/real/vijayakanth_viyaskanth.jpg?v=58",
+  "GARUKA SANKETH": "/assets/players/real/garuka_sanketh.png?v=58",
+  "G SANKETH": "/assets/players/real/garuka_sanketh.png?v=58",
   "TOM LATHAM": "/assets/players/real/tom_latham.png?v=58",
   "T LATHAM": "/assets/players/real/tom_latham.png?v=58",
   "LATHAM": "/assets/players/real/tom_latham.png?v=58",
@@ -221,6 +265,30 @@ function renderIfChanged(key, slice, fn) {
   if (sectionCache[key] === sig) return;
   sectionCache[key] = sig;
   fn();
+}
+
+const FLAG_IMG_MAP = [
+  [/^IND|INDIA/, "/assets/flags/ind.png"],
+  [/^NZ|NEW ZEALAND/, "/assets/flags/nz.png"],
+  [/^AUS|AUSTRALIA/, "/assets/flags/aus.png"],
+  [/^ENG|ENGLAND/, "/assets/flags/eng.png"],
+  [/^SA\b|SOUTH AFRICA/, "/assets/flags/sa.png"],
+  [/^PAK|PAKISTAN/, "/assets/flags/pak.png"],
+  [/^SL|SRI LANKA/, "/assets/flags/sl.png"],
+  [/^BAN|BANGLADESH/, "/assets/flags/ban.jpg"],
+  [/^AFG|AFGHANISTAN/, "/assets/flags/afg.png"],
+  [/^NEP|NEPAL/, "/assets/flags/nep.png"],
+  [/^NED|NETHERLANDS/, "/assets/flags/ned.png"],
+];
+
+function flagSvg(teamName) {
+  const t = (teamName || "").trim().toUpperCase();
+  for (const [rx, imgSrc] of FLAG_IMG_MAP) {
+    if (rx.test(t)) {
+      return `<img class="v2-flag-img" src="${imgSrc}" alt="${t}" />`;
+    }
+  }
+  return `<svg viewBox="0 0 60 40" preserveAspectRatio="none"><rect width="60" height="40" fill="#1e293b"/><text x="30" y="25" text-anchor="middle" fill="#ffd426" font-size="14" font-weight="bold" font-family="sans-serif">${t.slice(0, 3)}</text></svg>`;
 }
 
 function renderPage(data) {
@@ -600,29 +668,6 @@ function renderPage(data) {
       `;
     }
   }
-const FLAG_IMG_MAP = [
-  [/^IND|INDIA/, "/assets/flags/ind.png"],
-  [/^NZ|NEW ZEALAND/, "/assets/flags/nz.png"],
-  [/^AUS|AUSTRALIA/, "/assets/flags/aus.png"],
-  [/^ENG|ENGLAND/, "/assets/flags/eng.png"],
-  [/^SA\b|SOUTH AFRICA/, "/assets/flags/sa.png"],
-  [/^PAK|PAKISTAN/, "/assets/flags/pak.png"],
-  [/^SL|SRI LANKA/, "/assets/flags/sl.png"],
-  [/^BAN|BANGLADESH/, "/assets/flags/ban.jpg"],
-  [/^AFG|AFGHANISTAN/, "/assets/flags/afg.png"],
-  [/^NEP|NEPAL/, "/assets/flags/nep.png"],
-  [/^NED|NETHERLANDS/, "/assets/flags/ned.png"],
-];
-
-function flagSvg(teamName) {
-  const t = (teamName || "").trim().toUpperCase();
-  for (const [rx, imgSrc] of FLAG_IMG_MAP) {
-    if (rx.test(t)) {
-      return `<img class="v2-flag-img" src="${imgSrc}" alt="${t}" />`;
-    }
-  }
-  return `<svg viewBox="0 0 60 40" preserveAspectRatio="none"><rect width="60" height="40" fill="#1e293b"/><text x="30" y="25" text-anchor="middle" fill="#ffd426" font-size="14" font-weight="bold" font-family="sans-serif">${t.slice(0, 3)}</text></svg>`;
-}
 
 function getTeamColors(teamName) {
   const t = (teamName || "").toUpperCase();
@@ -1719,6 +1764,10 @@ if (pageType === "projected") {
     renderStudioStoryPage(data);
   }
 
+  if (ADDED_SLIDE_SPECS[pageType]) {
+    renderAddedSlide(pageType, data);
+  }
+
   if (pageType === "audience") {
     renderIfChanged("audience", [data.batting_team, data.bowling_team, data.fan_poll, data.quiz_prompt, data.points_table, data.player_of_match], () => {
       const pBox = document.getElementById("audiencePollBox");
@@ -1767,6 +1816,382 @@ try {
   const savedTalk = localStorage.getItem("cricket_live_studio_talk");
   if (savedTalk) studioRecentLines = JSON.parse(savedTalk);
 } catch {}
+
+const ADDED_SLIDE_SPECS = {
+  final_preview: {
+    leftTitle: "FINAL MATCHUP • DOHA UNDER LIGHTS",
+    rightTitle: "GRAND FINAL STORYLINE",
+    players: [
+      { name: "A SAMAD", team: "PAK-A", role: "PAK-A CAPTAIN • FINISHER" },
+      { name: "P RATHNAYAKE", team: "SL-A", role: "SL-A CAPTAIN • ANCHOR" },
+      { name: "S MOQIM", team: "PAK-A", role: "10 WKTS • TOP BOWLER" },
+      { name: "N MADUSHKA", team: "SL-A", role: "WK-BATTER • TOP ORDER" },
+    ],
+    stats: (d) => [
+      ["TOURNAMENT", d.series_name || "ASIA CUP RISING STARS 2026"],
+      ["VENUE", d.venue || "WEST END PARK STADIUM, DOHA"],
+      ["SCHEDULE", d.match_date || "SUNDAY, 29 NOVEMBER, 3:30 PM"],
+      ["HEAD TO HEAD", d.head_to_head || "SL-A 0 - 1 PAK-A"],
+    ],
+    story: "Two in-form sides collide tomorrow at 3:30 PM in Doha for the Men's Asia Cup Rising Stars 2026 crown. Pakistan A enter off a clutch semi-final chase against Bangladesh A, while unbeaten Sri Lanka A bring a ruthless +2.512 net run rate.",
+  },
+  road_to_final_pak: {
+    leftTitle: "PAKISTAN A • SEMI-FINAL HEROES",
+    rightTitle: "CHALLENGE & COMEBACK STORY",
+    players: [
+      { name: "H NAWAZ", team: "PAK-A", role: "SEMI-FINAL STAR • 62*" },
+      { name: "S KHAN", team: "PAK-A", role: "ANCHOR FIFTY • TOP ORDER" },
+      { name: "S MOQIM", team: "PAK-A", role: "10 WKTS • TOURNAMENT LEADER" },
+      { name: "A SAMAD", team: "PAK-A", role: "CAPTAIN • MIDDLE ORDER" },
+    ],
+    stats: (d) => [
+      ["RECENT FORM", (d.team_form?.batting || ["W", "W", "W", "W", "L"]).join(" - ")],
+      ["SEMI-FINAL", "CHASED 233/5 (45.2 OV) VS BAN-A"],
+      ["BOWLING LEADER", "SUFYAN MOQIM • 10 WICKETS"],
+      ["POWERPLAY EDGE", "TOP-ORDER FLUENCY & LEFT-ARM SPIN"],
+    ],
+    story: "Chasing 233 in the semi-final against Bangladesh A, Hasan Nawaz's fearless 62 and Shahzaib Khan's composure guided Pakistan A home with 28 balls to spare, backed by Sufyan Moqim's 10-wicket tournament tally.",
+  },
+  road_to_final_sl: {
+    leftTitle: "SRI LANKA A • UNBEATEN CORE",
+    rightTitle: "DOMINANCE TO THE FINAL",
+    players: [
+      { name: "P RATHNAYAKE", team: "SL-A", role: "CAPTAIN • 3W-0L GROUP" },
+      { name: "L CROOSPULLE", team: "SL-A", role: "EXPLOSIVE OPENER" },
+      { name: "N MADUSHKA", team: "SL-A", role: "KEEPER-BATTER" },
+      { name: "V VIYASKANTH", team: "SL-A", role: "WRIST-SPIN CONTROL" },
+    ],
+    stats: (d) => [
+      ["GROUP RECORD", "3 WINS • 0 LOSSES • 6 PTS"],
+      ["NET RUN RATE", "+2.512 (TOURNAMENT BEST)"],
+      ["RECENT FORM", (d.team_form?.bowling || ["W", "W", "W", "W", "L"]).join(" - ")],
+      ["STRENGTH", "SPIN DEPTH + CLINICAL TOP ORDER"],
+    ],
+    story: "Sri Lanka A topped their group undefeated with a staggering +2.512 net run rate. Pavan Rathnayake's balanced unit mixes brisk starts from Croospulle and Madushka with a disciplined spin choke.",
+  },
+  captain_duel: {
+    leftTitle: "CAPTAINS HEAD-TO-HEAD",
+    rightTitle: "TACTICAL PHILOSOPHY",
+    players: [
+      { name: "A SAMAD", team: "PAK-A", role: "PAK-A SKIPPER • POWER HITTER" },
+      { name: "P RATHNAYAKE", team: "SL-A", role: "SL-A SKIPPER • CALM ANCHOR" },
+    ],
+    stats: () => [
+      ["PAK-A STYLE", "AGGRESSIVE PACE + WRIST SPIN"],
+      ["SL-A STYLE", "CLASSICAL ACCUMULATION + SPIN WEB"],
+      ["TOSS CALL", "EVENING DEW MAKES CHASING ATTRACTIVE"],
+      ["KEY MOMENT", "CAPTAINS' BOWLING ROTATION IN OVERS 15-35"],
+    ],
+    story: "Abdul Samad leads with high-tempo finishing and bold bowling changes, while Pavan Rathnayake thrives on structure, squeezing dot balls through spin and pacing 50-over chases clinically.",
+  },
+  opener_clash: {
+    leftTitle: "OPENERS • OVERS 1 TO 10",
+    rightTitle: "SETTING THE FINAL TEMPO",
+    players: [
+      { name: "R NAZIR", team: "PAK-A", role: "PAK-A WK-OPENER" },
+      { name: "H NAWAZ", team: "PAK-A", role: "ATTACKING OPENER" },
+      { name: "L CROOSPULLE", team: "SL-A", role: "SL-A OPENER" },
+      { name: "N MADUSHKA", team: "SL-A", role: "SL-A TOP ORDER" },
+    ],
+    stats: () => [
+      ["POWERPLAY PAR", "55 TO 65 RUNS FOR 1 WICKET"],
+      ["NEW BALL THREAT", "EARLY CARRY UNDER DOHA LIGHTS"],
+      ["PAK-A KEY", "ROHAIL & HASAN NAWAZ TIMING"],
+      ["SL-A KEY", "CROOSPULLE & MADUSHKA STROKEPLAY"],
+    ],
+    story: "In a 50-over final, the first ten overs decide whether the middle order attacks or rebuilds. Both opening pairs love pace on the ball, making the opening spell of seamers pivotal.",
+  },
+  middle_order_battle: {
+    leftTitle: "MIDDLE-ORDER ENGINE ROOM",
+    rightTitle: "OVERS 11 TO 40 BLUEPRINT",
+    players: [
+      { name: "F YOUSAF", team: "PAK-A", role: "PAK-A MIDDLE ORDER" },
+      { name: "H ALI", team: "PAK-A", role: "EXPERIENCED STROKE-MAKER" },
+      { name: "N DHANANJAYA", team: "SL-A", role: "SL-A ANCHOR" },
+      { name: "J LIYANAGE", team: "SL-A", role: "ALL-ROUND STABILIZER" },
+    ],
+    stats: () => [
+      ["TARGET PHASE RUNS", "145+ RUNS IN OVERS 11 TO 40"],
+      ["BOUNDARY DROUGHT", "ROTATING STRIKE VS SPIN IS KEY"],
+      ["PAK-A DEPTH", "SAMAD, YOUSAF, HAIDER, DANISH AZIZ"],
+      ["SL-A DEPTH", "RATHNAYAKE, DHANANJAYA, LIYANAGE"],
+    ],
+    story: "Between overs 11 and 40, Doha's pitch offers turn and variable pace. Farhan Yousaf and Haider Ali face a huge tactical battle against Sri Lanka A's middle-over spin trio.",
+  },
+  pace_attack: {
+    leftTitle: "PACE ARSENAL • SEAM & YORKERS",
+    rightTitle: "50% WICKET SHARE FOR QUICKS",
+    players: [
+      { name: "A RAZA", team: "PAK-A", role: "PAK-A PACE SPEARHEAD" },
+      { name: "A DANIYAL", team: "PAK-A", role: "HIT-THE-DECK SEAMER" },
+      { name: "L SAMARAKOON", team: "SL-A", role: "SL-A PACE & LOWER-ORDER" },
+      { name: "G SANKETH", team: "SL-A", role: "SL-A RIGHT-ARM QUICK" },
+    ],
+    stats: (d) => [
+      ["DOHA PACE SHARE", `${d.venue_stats?.pace_pct ?? 50}% (${d.venue_stats?.pace_wkts ?? 76} WKTS)`],
+      ["NEW BALL PLAN", "HARD LENGTHS + TOP OF OFF-STUMP"],
+      ["DEATH PLAN", "WIDE YORKERS & SLOWER CUTTERS"],
+      ["EARLY SWING", "FIRST 6 OVERS UNDER FLOODLIGHTS"],
+    ],
+    story: "With 50% of Doha wickets falling to pace, Ali Raza and Ahmed Daniyal for Pakistan A, and Lahiru Samarakoon and Garuka Sanketh for Sri Lanka A, will hunt early breakthroughs and execute death cutters.",
+  },
+  spin_trap: {
+    leftTitle: "SPIN WIZARDS • MIDDLE-OVER CHOKE",
+    rightTitle: "50% SPIN WICKET SHARE IN DOHA",
+    players: [
+      { name: "S MOQIM", team: "PAK-A", role: "10 WKTS • LEFT-ARM WRIST SPIN" },
+      { name: "M SADAQAT", team: "PAK-A", role: "LEFT-ARM ORTHODOX" },
+      { name: "V VIYASKANTH", team: "SL-A", role: "LEG-SPIN ECONOMY" },
+      { name: "W SAHAN", team: "SL-A", role: "SLOW LEFT-ARM CONTROL" },
+    ],
+    stats: (d) => [
+      ["DOHA SPIN SHARE", `${d.venue_stats?.spin_pct ?? 50}% (${d.venue_stats?.spin_wkts ?? 77} WKTS)`],
+      ["TOP WICKET-TAKER", "SUFYAN MOQIM • 10 SCALPS"],
+      ["KEY MATCHUP", "LEFT-ARM WRIST SPIN VS RIGHT-HANDERS"],
+      ["DEW IMPACT", "BOWLING 1ST INNING GRIP IS SHARPEST"],
+    ],
+    story: "Spinners claim half of all wickets at West End Park Stadium. Sufyan Moqim's 10 wickets lead the tournament, while Vijayakanth Viyaskanth and Wanuja Sahan tighten scoring windows relentlessly.",
+  },
+  wicketkeeper_spotlight: {
+    leftTitle: "WICKETKEEPERS IN FOCUS",
+    rightTitle: "GLOVES, DRS & TOP-ORDER RUNS",
+    players: [
+      { name: "R NAZIR", team: "PAK-A", role: "PAK-A KEEPER • CAPTAINcy EXP" },
+      { name: "N MADUSHKA", team: "SL-A", role: "SL-A KEEPER • CLASSICAL OPENER" },
+    ],
+    stats: () => [
+      ["ROHAIL NAZIR", "SHARP UP TO STUMPS FOR MOQIM"],
+      ["NISHAN MADUSHKA", "SOLID TECHNIQUE AGAINST NEW BALL"],
+      ["CRITICAL SKILL", "READING WRONG-UNS OFF DRY PITCH"],
+      ["BONUS IMPACT", "FAST GLOVEWORK + RUN-OUT ANGLES"],
+    ],
+    story: "Both wicketkeepers open or anchor at the top while standing up to world-class spin. One sharp stumping by Rohail Nazir or Nishan Madushka could swing the final.",
+  },
+  doha_weather_dew: {
+    leftTitle: "DOHA WEATHER & EVENING DEW",
+    rightTitle: "HOW NIGHT CONDITIONS SHAPE THE FINAL",
+    players: [
+      { name: "A SAMAD", team: "PAK-A", role: "TOSS DECISION KEY" },
+      { name: "P RATHNAYAKE", team: "SL-A", role: "CHASE vs DEFEND PLAN" },
+    ],
+    stats: (d) => [
+      ["TEMPERATURE", d.weather?.temp || "26.1°C"],
+      ["HUMIDITY", d.weather?.humidity || "57%"],
+      ["RAIN THREAT", d.weather?.rain_chance || "1% (CLEAR SKIES)"],
+      ["DEW FACTOR", "BALL SKIDS ON IN 2ND INNINGS"],
+    ],
+    story: "With clear Doha skies, 26°C warmth, and 57% humidity, zero rain interruptions are expected. Under lights in the second innings, light dew helps the ball come cleanly onto the bat.",
+  },
+  doha_pitch_dna: {
+    leftTitle: "WEST END PARK STADIUM • PITCH DNA",
+    rightTitle: "PAR SCORES & CHASING RECORD",
+    players: [],
+    stats: (d) => [
+      ["1ST INNINGS AVG", `${d.venue_stats?.avg_1st ?? 268} RUNS`],
+      ["2ND INNINGS AVG", `${d.venue_stats?.avg_2nd ?? 234} RUNS`],
+      ["HIGHEST CHASED", `${d.venue_stats?.highest_chased ?? "319/7"}`],
+      ["WIN SPLITS", `${d.venue_stats?.win_bat_first ?? 48}% BAT 1ST • ${d.venue_stats?.win_bowl_first ?? 52}% CHASE`],
+    ],
+    story: "Across 45 One Day fixtures in Doha, par first-innings total sits near 268, with 319/7 the highest chase. Pacers and spinners share wickets 50-50, rewarding disciplined 50-over cricket.",
+  },
+  h2h_rivalry: {
+    leftTitle: "HEAD-TO-HEAD HISTORY • PAK-A vs SL-A",
+    rightTitle: "EMERGING ASIA CUP MEMORIES",
+    players: [
+      { name: "A SAMAD", team: "PAK-A", role: "PAK-A LEAD 1-0" },
+      { name: "P RATHNAYAKE", team: "SL-A", role: "SL-A EYEING REVENGE" },
+    ],
+    stats: (d) => [
+      ["OVERALL H2H", d.head_to_head || "SL-A 0 - 1 PAK-A"],
+      ["2023 SEMI-FINAL", "PAK-A WON (322 vs 262)"],
+      ["LAST MEETING", d.recent_h2h?.[0]?.result || "PAK-A WON"],
+      ["STAKES", "2026 RISING STARS TROPHY"],
+    ],
+    story: "Pakistan A hold the historical edge from the 2023 Emerging Asia Cup semi-final where they defended 322. Tomorrow in Doha, Sri Lanka A have the chance to level the rivalry on the biggest stage.",
+  },
+  player_spotlight_moqim: {
+    leftTitle: "TOURNAMENT WICKET KING • SUFYAN MOQIM",
+    rightTitle: "WHY MOQIM IS THE X-FACTOR",
+    players: [
+      { name: "S MOQIM", team: "PAK-A", role: "10 WICKETS • LEADING BOWLER" },
+    ],
+    stats: () => [
+      ["TOURNAMENT WICKETS", "10 WICKETS (NO. 1 IN SERIES)"],
+      ["BOWLING STYLE", "LEFT-ARM WRIST SPIN (CHINAMAN)"],
+      ["DANGER BALL", "SHARP WRONG-UN & QUICK SLIDER"],
+      ["ROLE IN FINAL", "BREAK MIDDLE-OVER PARTNERSHIPS"],
+    ],
+    story: "Left-arm wrist spinners are rare match-winners in 50-over cricket. With 10 wickets already in Asia Cup Rising Stars 2026, Sufyan Moqim's 10 overs against Sri Lanka A's right-handers could decide the trophy.",
+  },
+  player_spotlight_nawaz: {
+    leftTitle: "SEMI-FINAL HEROES • HASAN NAWAZ & SHAHZAIB",
+    rightTitle: "FEARLESS PAK-A BATTING CORE",
+    players: [
+      { name: "H NAWAZ", team: "PAK-A", role: "62* IN SEMI-FINAL CHASE" },
+      { name: "S KHAN", team: "PAK-A", role: "SEMI-FINAL FIFTY • CALM ANCHOR" },
+    ],
+    stats: () => [
+      ["SEMI-FINAL TARGET", "CHASED 233/5 IN 45.2 OVERS"],
+      ["HASAN NAWAZ", "62* MATCH-WINNING KNOCK"],
+      ["SHAHZAIB KHAN", "COMPOSING HALF-CENTURY"],
+      ["TEMPERAMENT", "THRIVES IN KNOCKOUT PRESSURE"],
+    ],
+    story: "When Pakistan A needed composure in the semi-final against Bangladesh A, Hasan Nawaz and Shahzaib Khan absorbed pressure early and unleashed clean lofted strokes to seal a 5-wicket victory.",
+  },
+  player_spotlight_rathnayake: {
+    leftTitle: "SL-A SKIPPER • PAVAN RATHNAYAKE",
+    rightTitle: "THE UNBEATEN CAPTAINCY STORY",
+    players: [
+      { name: "P RATHNAYAKE", team: "SL-A", role: "CAPTAIN • SRI LANKA A" },
+    ],
+    stats: () => [
+      ["CAMPAIGN RECORD", "UNBEATEN GROUP TOPPERS (3W-0L)"],
+      ["TEAM NRR", "+2.512 NET RUN RATE"],
+      ["BATTING ROLE", "NO. 3/4 TEMPO CONTROLLER"],
+      ["LEADERSHIP", "CALM FIELD SETTINGS UNDER PRESSURE"],
+    ],
+    story: "Pavan Rathnayake has marshaled a clinical Sri Lanka A squad throughout the tournament, keeping every bowler sharp and guiding the batting group with smart rotation and calm leadership.",
+  },
+  player_spotlight_viyaskanth: {
+    leftTitle: "SL-A CONTROL PAIR • VIYASKANTH & LIYANAGE",
+    rightTitle: "SPIN ACCURACY + ALL-ROUND MUSCLE",
+    players: [
+      { name: "V VIYASKANTH", team: "SL-A", role: "LEG-SPIN CONTROLLER" },
+      { name: "J LIYANAGE", team: "SL-A", role: "SEAM ALL-ROUNDER" },
+    ],
+    stats: () => [
+      ["VIYASKANTH", "HIGH ACCURACY LEG-BREAK & GOOGLY"],
+      ["JANITH LIYANAGE", "MIDDLE-OVERS SEAM + FINISHING"],
+      ["PHASE IMPACT", "OVERS 15 TO 40 ECONOMY SQUEEZE"],
+      ["DUEL", "AGAINST PAK-A POWER HITTERS"],
+    ],
+    story: "Sri Lanka A's balance hinges on Vijayakanth Viyaskanth drying up runs through the middle overs and Janith Liyanage providing crucial seam overs plus late-innings acceleration.",
+  },
+  powerplay_blueprint: {
+    leftTitle: "ONE DAY FINAL • OVERS 1 TO 10",
+    rightTitle: "ATTACK vs SURVIVAL BLUEPRINT",
+    players: [
+      { name: "H NAWAZ", team: "PAK-A", role: "PAK-A POWERPLAY" },
+      { name: "L CROOSPULLE", team: "SL-A", role: "SL-A POWERPLAY" },
+    ],
+    stats: () => [
+      ["FIELD RESTRICTION", "MAX 2 FIELDERS OUTSIDE 30-YARD"],
+      ["IDEAL SCORE", "55 TO 65 RUNS AT <2 WICKETS"],
+      ["NEW BALL KEY", "FULL LENGTHS IN CHANNEL"],
+      ["TEMPO SHIFT", "CAPITALIZE ON WIDTH OUTSIDE OFF"],
+    ],
+    story: "In 50-over finals, teams that lose fewer than two wickets in the first 10 overs win over 68% of the time. Patience against the swinging new ball unlocks massive acceleration later.",
+  },
+  death_overs_x_factor: {
+    leftTitle: "OVERS 41 TO 50 • DEATH SHOWDOWN",
+    rightTitle: "FINISHERS vs YORKER SPECIALISTS",
+    players: [
+      { name: "A SAMAD", team: "PAK-A", role: "PAK-A POWER FINISHER" },
+      { name: "D AZIZ", team: "PAK-A", role: "LEFT-HAND FINISHER" },
+      { name: "A RAZA", team: "PAK-A", role: "DEATH YORKERS" },
+      { name: "L SAMARAKOON", team: "SL-A", role: "DEATH BOWLING & HITTING" },
+    ],
+    stats: () => [
+      ["DEATH PAR TARGET", "85 TO 100 RUNS IN FINAL 10 OVERS"],
+      ["WINNING BALL", "WIDE YORKER + OFF-CUTTER INTO PITCH"],
+      ["FINISHING EDGE", "SAMAD & LIYANAGE DOWN THE GROUND"],
+      ["BOUNDARY SIZE", "BIG STRAIGHT HITS KEY AT DOHA"],
+    ],
+    story: "With 5 fielders outside the circle in the final 10 overs, yorkers and slower cutters rule Doha. Whoever executes cleaner in overs 41-50 lifts the Asia Cup Rising Stars trophy.",
+  },
+  fan_poll_prediction: {
+    leftTitle: "FAN POLL & TEAM COMPARISON",
+    rightTitle: "WHO LIFTS THE TROPHY TOMORROW?",
+    players: [
+      { name: "A SAMAD", team: "PAK-A", role: "PAK-A FANS" },
+      { name: "P RATHNAYAKE", team: "SL-A", role: "SL-A FANS" },
+    ],
+    stats: (d) => [
+      ["CROWD VOTES", `${Number(d.fan_poll?.total_votes || 207850).toLocaleString()} VOTES`],
+      [`${d.batting_team || "PAK-A"} VOTE`, `${d.fan_poll?.batting_pct ?? 52}%`],
+      [`${d.bowling_team || "SL-A"} VOTE`, `${d.fan_poll?.bowling_pct ?? 48}%`],
+      ["TOSS VERDICT", "BATTERS EYE CHASE UNDER LIGHTS"],
+    ],
+    story: "Fans around the world are split right down the middle ahead of tomorrow's Doha showdown! Tell us in live chat: does Pakistan A's firepower prevail, or Sri Lanka A's unbeaten spin machine?",
+  },
+  stream_schedule_tomorrow: {
+    leftTitle: "FINAL BROADCAST SCHEDULE",
+    rightTitle: "STREAMING NON-STOP UNTIL FIRST BALL",
+    players: [
+      { name: "A SAMAD", team: "PAK-A", role: "PAKISTAN A" },
+      { name: "P RATHNAYAKE", team: "SL-A", role: "SRI LANKA A" },
+    ],
+    stats: (d) => [
+      ["MATCH DATE", d.match_date || "SUNDAY, 29 NOVEMBER, 3:30 PM"],
+      ["TOSS TIME", "3:00 PM IST • LIVE ON STREAM"],
+      ["FIRST BALL", "3:30 PM IST • DOHA"],
+      ["BROADCASTER", d.team_comparison?.broadcast || "SONY SPORTS TEN • SONY LIV"],
+    ],
+    story: "We are live from tonight straight through tomorrow's 3:00 PM toss and 3:30 PM first ball! Stay tuned for full squad analysis, player stories, pitch updates, and ball-by-ball Hindi commentary.",
+  },
+};
+
+function renderAddedSlide(key, data) {
+  const spec = ADDED_SLIDE_SPECS[key];
+  if (!spec) return;
+  const d = data || __latestPageData || {};
+  const leftEl = document.getElementById("addedSlideLeft");
+  const rightEl = document.getElementById("addedSlideRight");
+  const latest = studioRecentLines.length ? studioRecentLines[studioRecentLines.length - 1] : null;
+
+  if (leftEl && data) {
+    const playersHtml = (spec.players || []).map((pl) => `
+      <div class="battle-card anim-card" style="padding:10px 12px;">
+        <div class="player-avatar" style="width:68px;height:68px;flex-shrink:0;">
+          <img src="${playerPhoto(pl.name)}" alt="${pl.name}" style="width:100%;height:100%;object-fit:cover;object-position:top center;" />
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="flag-mini" style="width:26px;height:17px;display:inline-flex;overflow:hidden;border-radius:3px;">${flagSvg(pl.team)}</span>
+            <span style="font-size:12px;font-weight:800;color:var(--gold);letter-spacing:0.08em;">${pl.team}</span>
+          </div>
+          <div style="font-size:22px;font-weight:800;color:#fff;line-height:1.1;margin-top:2px;">${pl.name}</div>
+          <div style="font-family:var(--font-ui);font-size:11px;font-weight:700;color:#93c5fd;margin-top:2px;">${pl.role}</div>
+        </div>
+      </div>`).join("");
+
+    const squadFallback = !playersHtml ? `
+      <div class="crex-subhead">KEY TOURNAMENT LEADERS</div>
+      ${(d.series_leaders || []).slice(0, 4).map((l) => `
+        <div class="meter-row anim-card">
+          <div class="meter-head"><span>${l.category}: ${l.player}</span><span style="color:var(--gold)">${l.value}</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:82%"></div></div>
+        </div>`).join("")}` : "";
+
+    leftEl.innerHTML = `
+      <div class="crex-subhead">${spec.leftTitle}</div>
+      <div style="display:grid;grid-template-columns:1fr;gap:10px;">
+        ${playersHtml || squadFallback}
+      </div>`;
+  }
+
+  if (rightEl) {
+    const statsHtml = (spec.stats ? spec.stats(d) : []).map(([k, v]) => `
+      <div class="info-tile anim-card" style="padding:10px 12px;">
+        <div class="info-k" style="font-size:11px;color:#93c5fd;font-weight:800;letter-spacing:0.08em;">${k}</div>
+        <div class="info-v" style="font-size:18px;font-weight:800;color:#fff;margin-top:3px;">${v}</div>
+      </div>`).join("");
+
+    rightEl.innerHTML = `
+      <div class="crex-subhead">${spec.rightTitle}</div>
+      <div class="onair-card anim-card" style="margin-bottom:12px;background:rgba(15,23,42,0.72);border-color:rgba(255,212,38,0.35);">
+        <div style="font-family:var(--font-ui);font-size:15px;font-weight:600;color:#f8fafc;line-height:1.45;">${spec.story}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;">
+        ${statsHtml}
+      </div>
+      <div class="crex-subhead">LIVE EXPERT COMMENTARY</div>
+      <div class="onair-card anim-card" style="padding:10px 12px;">
+        <span class="speaker-tag expert">EXPERT ANALYST <span class="eq-bars"><span></span><span></span><span></span><span></span></span></span>
+        <div class="caption-hindi" style="font-size:15px;margin-top:6px;">${latest ? latest.text : "फ़ाइनल मुकाबले पर लगातार प्री-मैच विश्लेषण जारी है..."}</div>
+      </div>`;
+  }
+}
 
 function renderStudioStoryPage(data) {
   const airBox = document.getElementById("storyOnAirBox");
@@ -1853,6 +2278,26 @@ if (navEl) {
     ["/stories_hub.html", "Small Stories", "stories_hub"],
     ["/experience.html", "Experience", "experience"],
     ["/stats_deep.html", "Deep Stats", "stats_deep"],
+    ["/final_preview.html", "1. Final Preview", "final_preview"],
+    ["/road_to_final_pak.html", "2. PAK-A Road", "road_to_final_pak"],
+    ["/road_to_final_sl.html", "3. SL-A Road", "road_to_final_sl"],
+    ["/captain_duel.html", "4. Captains", "captain_duel"],
+    ["/opener_clash.html", "5. Openers", "opener_clash"],
+    ["/middle_order_battle.html", "6. Middle Order", "middle_order_battle"],
+    ["/pace_attack.html", "7. Pace Attack", "pace_attack"],
+    ["/spin_trap.html", "8. Spin Trap", "spin_trap"],
+    ["/wicketkeeper_spotlight.html", "9. Keepers", "wicketkeeper_spotlight"],
+    ["/doha_weather_dew.html", "10. Doha Dew", "doha_weather_dew"],
+    ["/doha_pitch_dna.html", "11. Doha Pitch", "doha_pitch_dna"],
+    ["/h2h_rivalry.html", "12. H2H Rivalry", "h2h_rivalry"],
+    ["/player_spotlight_moqim.html", "13. Moqim Story", "player_spotlight_moqim"],
+    ["/player_spotlight_nawaz.html", "14. Nawaz Story", "player_spotlight_nawaz"],
+    ["/player_spotlight_rathnayake.html", "15. Pavan Story", "player_spotlight_rathnayake"],
+    ["/player_spotlight_viyaskanth.html", "16. Viyaskanth", "player_spotlight_viyaskanth"],
+    ["/powerplay_blueprint.html", "17. Powerplay", "powerplay_blueprint"],
+    ["/death_overs_x_factor.html", "18. Death Overs", "death_overs_x_factor"],
+    ["/fan_poll_prediction.html", "19. Fan Poll", "fan_poll_prediction"],
+    ["/stream_schedule_tomorrow.html", "20. Schedule", "stream_schedule_tomorrow"],
   ];
   navEl.innerHTML = `<span class="nav-label">Pages:</span>` + links.map(([href, label, key]) =>
     `<a class="nav-link ${pageType === key ? "active" : ""}" href="${href}">${label}</a>`
@@ -1866,10 +2311,11 @@ function connect() {
     try {
       const payload = JSON.parse(ev.data);
       if (payload.type === "commentary") {
-        studioRecentLines.push({ speaker: payload.speaker || "host", text: payload.text || "" });
+        studioRecentLines.push({ speaker: payload.speaker || "expert", text: payload.text || "" });
         if (studioRecentLines.length > 12) studioRecentLines.shift();
         try { localStorage.setItem("cricket_live_studio_talk", JSON.stringify(studioRecentLines)); } catch {}
         if (pageType === "story") renderStudioStoryPage(null);
+        if (ADDED_SLIDE_SPECS[pageType]) renderAddedSlide(pageType, null);
         return;
       }
       if (payload.type) return;

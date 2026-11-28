@@ -131,13 +131,20 @@ async def sync_crex_match_once(url: str, state: ScoreboardState) -> dict[str, An
                         try:
                             opp_header = await page.evaluate(
                                 """(code) => {
-                                    const rx = new RegExp('^' + code + '[\\\\s\\\\n]+\\\\d+-\\\\d+', 'i');
+                                    const rxScore = new RegExp('^' + code + '[\\\\s\\\\n]+\\\\d+-\\\\d+', 'i');
+                                    const rxTest = new RegExp('^' + code + '[\\\\s\\\\n]+(?:1st|2nd)\\\\s+Innings$', 'i');
                                     const els = Array.from(document.querySelectorAll('div, button, a, span, li'));
-                                    // Pick deepest compact tab matching e.g. "DC\\n164-7(20.0)"
-                                    const hits = els.filter(el => {
+                                    // Pick deepest compact tab matching e.g. "DC\\n164-7(20.0)" or "NZ\\n1st Innings"
+                                    let hits = els.filter(el => {
                                         const t = (el.innerText || '').trim();
-                                        return t.length > 0 && t.length < 36 && rx.test(t);
+                                        return t.length > 0 && t.length < 36 && rxScore.test(t);
                                     });
+                                    if (!hits.length) {
+                                        hits = els.filter(el => {
+                                            const t = (el.innerText || '').trim();
+                                            return t.length > 0 && t.length < 36 && rxTest.test(t);
+                                        });
+                                    }
                                     if (!hits.length) return '';
                                     const target = hits[hits.length - 1];
                                     const txt = target.innerText.trim().replace(/\\s+/g, ' ');
@@ -156,7 +163,14 @@ async def sync_crex_match_once(url: str, state: ScoreboardState) -> dict[str, An
                                     )"""
                                 )
                                 first_bat, first_bowl = _parse_tables_raw(t1_tables)
-                                m_hd = re.search(r"(\d+-\d+)\s+(?:\()?(\d+\.\d+)\)?", opp_header)
+                                m_hd = re.search(r"(\d+-\d+)\s*(?:\()?(\d+\.\d+)\)?", opp_header)
+                                if not m_hd:
+                                    t1_text = await page.evaluate("() => document.body.innerText")
+                                    m_hd = re.search(
+                                        r"Total\s+Score\s+(\d+-\d+)\s*\((\d+\.\d+)\)",
+                                        t1_text,
+                                        re.I,
+                                    )
                                 state.first_innings = {
                                     "team": opp_code,
                                     "score": m_hd.group(1) if m_hd else "",
@@ -265,11 +279,27 @@ async def sync_crex_match_once(url: str, state: ScoreboardState) -> dict[str, An
                     summary["news_added"] = upsert_news_items(news_raw)
                     # Add top 3 news headlines into ticker_items
                     news_tickers = [f"NEWS: {n['title'][:78].upper()}" for n in news_raw[:3]]
-                    base_tickers = [
-                        f"{state.batting_team} {state.runs}/{state.wickets} ({state.overs})",
-                        f"{state.striker.name} {state.striker.runs}* ({state.striker.balls})",
-                        f"{state.bowler.name} {state.bowler.wickets}-{state.bowler.runs_conceded} ({state.bowler.overs})",
-                    ]
+                    if state.match_status == "prematch":
+                        clean_xi_bat = [re.sub(r"\((?:C|WK|VC)\)", "", n, flags=re.I).strip() for n in state.batting_xi]
+                        clean_xi_bowl = [re.sub(r"\((?:C|WK|VC)\)", "", n, flags=re.I).strip() for n in state.bowling_xi]
+                        if len(clean_xi_bat) >= 2:
+                            state.striker = BatsmanState(name=clean_xi_bat[0], on_strike=True)
+                            state.non_striker = BatsmanState(name=clean_xi_bat[1], on_strike=False)
+                        if clean_xi_bowl:
+                            state.bowler = BowlerState(name=clean_xi_bowl[-1])
+                    base_tickers = (
+                        [
+                            f"{state.batting_team} VS {state.bowling_team} • {state.series_name.upper()}",
+                            state.venue.upper(),
+                            (state.match_date or state.callout).upper(),
+                        ]
+                        if state.match_status == "prematch"
+                        else [
+                            f"{state.batting_team} {state.runs}/{state.wickets} ({state.overs})",
+                            f"{state.striker.name} {state.striker.runs}* ({state.striker.balls})",
+                            f"{state.bowler.name} {state.bowler.wickets}-{state.bowler.runs_conceded} ({state.bowler.overs})",
+                        ]
+                    )
                     state.ticker_items = base_tickers + news_tickers
                 db_news = get_news_items(limit=6)
                 if db_news:
@@ -371,6 +401,9 @@ def _apply_live_lines(lines: list[str], state: ScoreboardState) -> None:
             state.player_of_match = {"name": "", "team": "", "figures": ""}
             state.toss = "TOSS COMING UP SOON"
             state.live_commentary = ""
+            state.striker = BatsmanState(name=state.batting_team or "OPENER 1", on_strike=True)
+            state.non_striker = BatsmanState(name="OPENER 2", on_strike=False)
+            state.bowler = BowlerState(name=state.bowling_team or "LEAD BOWLER")
 
     # Reset chase-only fields unless the current CREX snapshot reports an active target / RRR
     state.target = 0
@@ -691,7 +724,7 @@ def _apply_match_info_lines(lines: list[str], state: ScoreboardState) -> None:
 
     # Series, date, venue near top after "News"
     for i, ln in enumerate(lines[:35]):
-        if re.match(r"^\d+(?:st|nd|rd|th)\s+(?:T20|ODI|Test|Match|Semi|Final|One Day|Qualifier|Eliminator)", ln, re.I) and i + 3 < len(lines):
+        if re.match(r"^(?:\d+(?:st|nd|rd|th)\s+(?:T20|ODI|Test|Match|Semi|Final|One Day|Qualifier|Eliminator)|(?:Final|Qualifier|Eliminator|Semi[- ]?Final)(?:\s+(?:One Day|T20|Test|Match))?)$", ln, re.I) and i + 3 < len(lines):
             state.series_name = lines[i + 1]
             state.match_date = lines[i + 2]
             state.venue = lines[i + 3]
